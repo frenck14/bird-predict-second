@@ -1,7 +1,7 @@
 {
   "product": "Rarity Index",
   "description": "Weighted potential for unusually rare seabird records.",
-  "generated_at": "2026-11-30T15:40:15.898470+00:00",
+  "generated_at": "2026-12-01T23:26:53.700527+00:00",
   "rarity_weights": {
     "Northern Fulmar": 0.5,
     "Manx Shearwater": 1.0,
@@ -30,102 +30,102 @@
     {
       "label": "Tomorrow",
       "forecast_day": 1,
-      "date": "2026-12-01",
-      "rarity_raw": 0.36215674603174597,
-      "rarity_index": 16.2,
+      "date": "2026-12-02",
+      "rarity_raw": 0.375625,
+      "rarity_index": 16.8,
       "leading_rarity_species": "Sooty Shearwater",
       "species_probabilities": {
-        "Northern Fulmar": 0.010686507936507937,
+        "Northern Fulmar": 0.017321428571428574,
         "Manx Shearwater": 0.0,
-        "European Storm-petrel": 0.007174603174603175,
-        "Sooty Shearwater": 0.10471031746031745,
-        "Great Shearwater": 0.004722222222222221
+        "European Storm-petrel": 0.009746031746031747,
+        "Sooty Shearwater": 0.1041574074074074,
+        "Great Shearwater": 0.005833333333333334
       },
       "rarity_contributions": {
-        "Northern Fulmar": 0.005343253968253968,
+        "Northern Fulmar": 0.008660714285714287,
         "Manx Shearwater": 0.0,
-        "European Storm-petrel": 0.01434920634920635,
-        "Sooty Shearwater": 0.31413095238095234,
-        "Great Shearwater": 0.02833333333333333
+        "European Storm-petrel": 0.019492063492063495,
+        "Sooty Shearwater": 0.3124722222222222,
+        "Great Shearwater": 0.035
       },
-      "historical_percentile": 58.0,
+      "historical_percentile": 59.0,
       "historical_label": "Above Average",
-      "historical_rank_text": "Higher than 58% of historical forecast days"
+      "historical_rank_text": "Higher than 59% of historical forecast days"
     },
     {
       "label": "+3 days",
       "forecast_day": 3,
-      "date": "2026-12-03",
-      "rarity_raw": 0.27102958152958156,
-      "rarity_index": 12.0,
+      "date": "2026-12-04",
+      "rarity_raw": 0.35876647426647423,
+      "rarity_index": 16.0,
       "leading_rarity_species": "Sooty Shearwater",
       "species_probabilities": {
-        "Northern Fulmar": 0.013833333333333335,
-        "Manx Shearwater": 0.0016666666666666668,
-        "European Storm-petrel": 0.003444444444444444,
-        "Sooty Shearwater": 0.06550324675324676,
-        "Great Shearwater": 0.00984126984126984
+        "Northern Fulmar": 0.03825517075517076,
+        "Manx Shearwater": 0.0022222222222222222,
+        "European Storm-petrel": 0.007011904761904762,
+        "Sooty Shearwater": 0.09113095238095237,
+        "Great Shearwater": 0.008333333333333333
       },
       "rarity_contributions": {
-        "Northern Fulmar": 0.006916666666666667,
-        "Manx Shearwater": 0.0016666666666666668,
-        "European Storm-petrel": 0.006888888888888888,
-        "Sooty Shearwater": 0.19650974025974027,
-        "Great Shearwater": 0.05904761904761904
+        "Northern Fulmar": 0.01912758537758538,
+        "Manx Shearwater": 0.0022222222222222222,
+        "European Storm-petrel": 0.014023809523809523,
+        "Sooty Shearwater": 0.2733928571428571,
+        "Great Shearwater": 0.05
       },
-      "historical_percentile": 50.5,
+      "historical_percentile": 57.8,
       "historical_label": "Above Average",
-      "historical_rank_text": "Higher than 50% of historical forecast days"
+      "historical_rank_text": "Higher than 58% of historical forecast days"
     },
     {
       "label": "+7 days",
       "forecast_day": 7,
-      "date": "2026-12-07",
-      "rarity_raw": 0.19695238095238093,
-      "rarity_index": 8.6,
+      "date": "2026-12-08",
+      "rarity_raw": 0.3262756132756132,
+      "rarity_index": 14.5,
       "leading_rarity_species": "Sooty Shearwater",
       "species_probabilities": {
-        "Northern Fulmar": 0.024968253968253973,
-        "Manx Shearwater": 0.0,
-        "European Storm-petrel": 0.0047777777777777775,
-        "Sooty Shearwater": 0.051915343915343914,
-        "Great Shearwater": 0.003194444444444444
+        "Northern Fulmar": 0.12996657046657045,
+        "Manx Shearwater": 0.002916666666666667,
+        "European Storm-petrel": 0.014148148148148148,
+        "Sooty Shearwater": 0.07669312169312167,
+        "Great Shearwater": 0.0
       },
       "rarity_contributions": {
-        "Northern Fulmar": 0.012484126984126986,
-        "Manx Shearwater": 0.0,
-        "European Storm-petrel": 0.009555555555555555,
-        "Sooty Shearwater": 0.15574603174603174,
-        "Great Shearwater": 0.019166666666666665
+        "Northern Fulmar": 0.06498328523328523,
+        "Manx Shearwater": 0.002916666666666667,
+        "European Storm-petrel": 0.028296296296296295,
+        "Sooty Shearwater": 0.23007936507936502,
+        "Great Shearwater": 0.0
       },
-      "historical_percentile": 44.2,
-      "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 44% of historical forecast days"
+      "historical_percentile": 55.1,
+      "historical_label": "Above Average",
+      "historical_rank_text": "Higher than 55% of historical forecast days"
     },
     {
       "label": "+14 days",
       "forecast_day": 14,
-      "date": "2026-12-14",
-      "rarity_raw": 0.20763888888888893,
-      "rarity_index": 9.1,
+      "date": "2026-12-15",
+      "rarity_raw": 0.14399074074074075,
+      "rarity_index": 6.1,
       "leading_rarity_species": "Sooty Shearwater",
       "species_probabilities": {
-        "Northern Fulmar": 0.026246031746031746,
-        "Manx Shearwater": 0.001976190476190476,
-        "European Storm-petrel": 0.00488888888888889,
-        "Sooty Shearwater": 0.04480952380952381,
-        "Great Shearwater": 0.008055555555555557
+        "Northern Fulmar": 0.018587301587301586,
+        "Manx Shearwater": 0.004166666666666667,
+        "European Storm-petrel": 0.008925925925925926,
+        "Sooty Shearwater": 0.037559523809523813,
+        "Great Shearwater": 0.0
       },
       "rarity_contributions": {
-        "Northern Fulmar": 0.013123015873015873,
-        "Manx Shearwater": 0.001976190476190476,
-        "European Storm-petrel": 0.00977777777777778,
-        "Sooty Shearwater": 0.13442857142857145,
-        "Great Shearwater": 0.04833333333333334
+        "Northern Fulmar": 0.009293650793650793,
+        "Manx Shearwater": 0.004166666666666667,
+        "European Storm-petrel": 0.01785185185185185,
+        "Sooty Shearwater": 0.11267857142857143,
+        "Great Shearwater": 0.0
       },
-      "historical_percentile": 45.2,
+      "historical_percentile": 39.2,
       "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 45% of historical forecast days"
+      "historical_rank_text": "Higher than 39% of historical forecast days"
     }
   ],
   "historical_context": {
