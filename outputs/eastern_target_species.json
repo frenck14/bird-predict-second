@@ -12,77 +12,77 @@
     {
       "horizon_days": 1,
       "label": "Tomorrow",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "species": [
         {
           "rank": 1,
           "species": "Rustic Bunting",
-          "probability": 0.024731860231343546,
-          "historical_percentile": 87.2,
+          "probability": 0.04496834850361309,
+          "historical_percentile": 88.8,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
           "species": "Two-barred Warbler",
-          "probability": 0.02371648294826975,
-          "historical_percentile": 92.1,
+          "probability": 0.0410355975801044,
+          "historical_percentile": 93.2,
           "historical_label": "Exceptional",
           "star_rating": 4
         },
         {
           "rank": 3,
           "species": "Dusky Warbler",
-          "probability": 0.0205743680835553,
-          "historical_percentile": 85.0,
+          "probability": 0.03406573541464848,
+          "historical_percentile": 87.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 4,
           "species": "Siberian Chiffchaff",
-          "probability": 0.016310064758116978,
-          "historical_percentile": 83.6,
+          "probability": 0.029364609577362453,
+          "historical_percentile": 87.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 5,
-          "species": "Red-flanked Bluetail",
-          "probability": 0.00823125086282004,
-          "historical_percentile": 85.5,
+          "species": "Pallas's Leaf Warbler",
+          "probability": 0.009674662393483312,
+          "historical_percentile": 85.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
-          "species": "Pallas's Leaf Warbler",
-          "probability": 0.005440793415743475,
-          "historical_percentile": 81.7,
+          "species": "Red-flanked Bluetail",
+          "probability": 0.005970946174921204,
+          "historical_percentile": 84.0,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Olive-backed Pipit",
-          "probability": 0.001577213875004872,
-          "historical_percentile": 76.8,
+          "probability": 0.002728984479428424,
+          "historical_percentile": 79.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
           "species": "Yellow-browed Warbler",
-          "probability": 0.0015474751622101676,
-          "historical_percentile": 80.9,
+          "probability": 0.0026775288798163055,
+          "historical_percentile": 82.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
           "species": "Radde's Warbler",
-          "probability": 0.0011855619369537038,
-          "historical_percentile": 80.4,
+          "probability": 0.0020513261876660594,
+          "historical_percentile": 81.8,
           "historical_label": "Strong",
           "star_rating": 3
         }
@@ -91,77 +91,77 @@
     {
       "horizon_days": 3,
       "label": "+3 days",
-      "date": "2026-12-04",
+      "date": "2026-12-06",
       "species": [
         {
           "rank": 1,
-          "species": "Rustic Bunting",
-          "probability": 0.03317645094500776,
-          "historical_percentile": 88.0,
-          "historical_label": "Strong",
-          "star_rating": 3
-        },
-        {
-          "rank": 2,
           "species": "Two-barred Warbler",
-          "probability": 0.030274971961801688,
-          "historical_percentile": 92.8,
+          "probability": 0.036854987222314145,
+          "historical_percentile": 93.1,
           "historical_label": "Exceptional",
           "star_rating": 4
         },
         {
+          "rank": 2,
+          "species": "Rustic Bunting",
+          "probability": 0.035296473212277725,
+          "historical_percentile": 88.2,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
           "rank": 3,
-          "species": "Dusky Warbler",
-          "probability": 0.025132793120007334,
-          "historical_percentile": 86.0,
+          "species": "Siberian Chiffchaff",
+          "probability": 0.031075860748825297,
+          "historical_percentile": 87.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 4,
-          "species": "Siberian Chiffchaff",
-          "probability": 0.02163604855279276,
-          "historical_percentile": 85.4,
+          "species": "Dusky Warbler",
+          "probability": 0.02853097463663634,
+          "historical_percentile": 86.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 5,
           "species": "Pallas's Leaf Warbler",
-          "probability": 0.0071377084769106295,
-          "historical_percentile": 83.6,
+          "probability": 0.010687565324232564,
+          "historical_percentile": 86.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
           "species": "Red-flanked Bluetail",
-          "probability": 0.0044052052045371135,
-          "historical_percentile": 82.5,
+          "probability": 0.0041139622863079085,
+          "historical_percentile": 82.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Olive-backed Pipit",
-          "probability": 0.002013372132271439,
-          "historical_percentile": 77.8,
+          "probability": 0.0024146513991085477,
+          "historical_percentile": 78.7,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
           "species": "Yellow-browed Warbler",
-          "probability": 0.0019754095600804625,
-          "historical_percentile": 81.7,
+          "probability": 0.0023691226185192957,
+          "historical_percentile": 82.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
           "species": "Radde's Warbler",
-          "probability": 0.0015134138766925078,
-          "historical_percentile": 81.0,
+          "probability": 0.0018150479368476628,
+          "historical_percentile": 81.5,
           "historical_label": "Strong",
           "star_rating": 3
         }
@@ -170,77 +170,77 @@
     {
       "horizon_days": 7,
       "label": "+7 days",
-      "date": "2026-12-08",
+      "date": "2026-12-10",
       "species": [
         {
           "rank": 1,
           "species": "Siberian Chiffchaff",
-          "probability": 0.036168490895381405,
-          "historical_percentile": 88.1,
+          "probability": 0.017359775724423293,
+          "historical_percentile": 84.0,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
-          "species": "Rustic Bunting",
-          "probability": 0.03235348109481561,
-          "historical_percentile": 87.9,
+          "species": "Dusky Warbler",
+          "probability": 0.016043470218475304,
+          "historical_percentile": 83.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 3,
-          "species": "Dusky Warbler",
-          "probability": 0.03117587301921384,
-          "historical_percentile": 86.9,
+          "species": "Rustic Bunting",
+          "probability": 0.00929331343458236,
+          "historical_percentile": 82.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 4,
-          "species": "Two-barred Warbler",
-          "probability": 0.02263923039326269,
-          "historical_percentile": 92.1,
-          "historical_label": "Exceptional",
-          "star_rating": 4
+          "species": "Pallas's Leaf Warbler",
+          "probability": 0.006383709787707279,
+          "historical_percentile": 82.9,
+          "historical_label": "Strong",
+          "star_rating": 3
         },
         {
           "rank": 5,
-          "species": "Pallas's Leaf Warbler",
-          "probability": 0.013932176381458595,
-          "historical_percentile": 87.2,
+          "species": "Two-barred Warbler",
+          "probability": 0.0025477097058999483,
+          "historical_percentile": 82.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
           "species": "Red-flanked Bluetail",
-          "probability": 0.004366355461718321,
-          "historical_percentile": 82.4,
+          "probability": 0.001902211484641788,
+          "historical_percentile": 76.0,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Olive-backed Pipit",
-          "probability": 0.002646360473281412,
-          "historical_percentile": 79.2,
+          "probability": 0.0012443715750312095,
+          "historical_percentile": 75.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
           "species": "Yellow-browed Warbler",
-          "probability": 0.0025964627673878905,
-          "historical_percentile": 82.5,
+          "probability": 0.0011435844604591532,
+          "historical_percentile": 79.1,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
           "species": "Radde's Warbler",
-          "probability": 0.0019892192798339025,
-          "historical_percentile": 81.7,
+          "probability": 0.0008761305131875038,
+          "historical_percentile": 78.9,
           "historical_label": "Strong",
           "star_rating": 3
         }
@@ -249,79 +249,79 @@
     {
       "horizon_days": 14,
       "label": "+14 days",
-      "date": "2026-12-15",
+      "date": "2026-12-17",
       "species": [
         {
           "rank": 1,
           "species": "Siberian Chiffchaff",
-          "probability": 0.018198884562100233,
-          "historical_percentile": 84.4,
+          "probability": 0.009327195452803689,
+          "historical_percentile": 79.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
           "species": "Dusky Warbler",
-          "probability": 0.014058299929251984,
-          "historical_percentile": 82.9,
+          "probability": 0.00735854824742562,
+          "historical_percentile": 77.7,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 3,
           "species": "Rustic Bunting",
-          "probability": 0.005868967037151978,
-          "historical_percentile": 78.2,
-          "historical_label": "Strong",
-          "star_rating": 3
+          "probability": 0.0034768629220581853,
+          "historical_percentile": 72.3,
+          "historical_label": "Above Average",
+          "star_rating": 2
         },
         {
           "rank": 4,
           "species": "Pallas's Leaf Warbler",
-          "probability": 0.005217685507375274,
-          "historical_percentile": 81.3,
-          "historical_label": "Strong",
-          "star_rating": 3
+          "probability": 0.0027130140096117143,
+          "historical_percentile": 73.0,
+          "historical_label": "Above Average",
+          "star_rating": 2
         },
         {
           "rank": 5,
-          "species": "Two-barred Warbler",
-          "probability": 0.0013025936389533198,
-          "historical_percentile": 79.7,
+          "species": "Olive-backed Pipit",
+          "probability": 0.0014196741055708332,
+          "historical_percentile": 76.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
-          "species": "Olive-backed Pipit",
-          "probability": 0.0011226467606038452,
-          "historical_percentile": 74.4,
-          "historical_label": "Above Average",
-          "star_rating": 2
+          "species": "Two-barred Warbler",
+          "probability": 0.0006636741204956556,
+          "historical_percentile": 75.1,
+          "historical_label": "Strong",
+          "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Red-flanked Bluetail",
-          "probability": 0.001102345113065067,
-          "historical_percentile": 68.1,
+          "probability": 0.0005776941470496677,
+          "historical_percentile": 54.3,
           "historical_label": "Above Average",
           "star_rating": 2
         },
         {
           "rank": 8,
           "species": "Yellow-browed Warbler",
-          "probability": 0.0009420040057101484,
-          "historical_percentile": 77.4,
-          "historical_label": "Strong",
-          "star_rating": 3
+          "probability": 0.0004936659074788071,
+          "historical_percentile": 65.5,
+          "historical_label": "Above Average",
+          "star_rating": 2
         },
         {
           "rank": 9,
           "species": "Radde's Warbler",
-          "probability": 0.0007216943579454974,
-          "historical_percentile": 77.0,
-          "historical_label": "Strong",
-          "star_rating": 3
+          "probability": 0.00037821059993148684,
+          "historical_percentile": 65.3,
+          "historical_label": "Above Average",
+          "star_rating": 2
         }
       ]
     }
