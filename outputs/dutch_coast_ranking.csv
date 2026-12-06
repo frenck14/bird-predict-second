@@ -1,17 +1,17 @@
 date,horizon_days,coast,score,rank
-2026-12-06,1,Wadden Islands,2.0,1
-2026-12-06,1,Delta Coast,1.5,2
-2026-12-06,1,North Holland Coast,1.2,3
-2026-12-06,1,South Holland Coast,1.0,4
-2026-12-08,3,Wadden Islands,5.2,1
-2026-12-08,3,Delta Coast,5.0,2
-2026-12-08,3,North Holland Coast,5.0,3
-2026-12-08,3,South Holland Coast,5.0,4
-2026-12-12,7,Delta Coast,0.0,1
-2026-12-12,7,North Holland Coast,0.0,2
-2026-12-12,7,South Holland Coast,0.0,3
-2026-12-12,7,Wadden Islands,0.0,4
-2026-12-19,14,Delta Coast,5.0,1
-2026-12-19,14,North Holland Coast,5.0,2
-2026-12-19,14,South Holland Coast,5.0,3
-2026-12-19,14,Wadden Islands,5.0,4
+2026-12-07,1,Delta Coast,2.0,1
+2026-12-07,1,South Holland Coast,2.0,2
+2026-12-07,1,Wadden Islands,2.0,3
+2026-12-07,1,North Holland Coast,1.2,4
+2026-12-09,3,Delta Coast,5.0,1
+2026-12-09,3,North Holland Coast,5.0,2
+2026-12-09,3,South Holland Coast,5.0,3
+2026-12-09,3,Wadden Islands,5.0,4
+2026-12-13,7,Delta Coast,0.0,1
+2026-12-13,7,North Holland Coast,0.0,2
+2026-12-13,7,South Holland Coast,0.0,3
+2026-12-13,7,Wadden Islands,0.0,4
+2026-12-20,14,Delta Coast,5.0,1
+2026-12-20,14,North Holland Coast,5.0,2
+2026-12-20,14,South Holland Coast,5.0,3
+2026-12-20,14,Wadden Islands,5.0,4

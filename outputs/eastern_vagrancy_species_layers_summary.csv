@@ -1,10 +1,10 @@
 species,slug,records,records_since_start,record_years,top_cell,top_probability,status,data_quality
-Yellow-browed Warbler,eastern_yellow_browed_warbler,70659,67031,27,3660000-4100000,0.002974243292669119,OK,sufficient
-Pallas's Leaf Warbler,eastern_pallass_leaf_warbler,13808,12164,27,4200000-3600000,0.013417380439526989,OK,sufficient
-Dusky Warbler,eastern_dusky_warbler,11513,10908,27,3670000-3430000,0.035818348650676755,OK,sufficient
-Radde's Warbler,eastern_raddes_warbler,3175,2664,27,3670000-3430000,0.0022786470019926976,OK,sufficient
-Two-barred Warbler,eastern_two_barred_warbler,1398,1356,10,3660000-3430000,0.04626847833477014,OK,sufficient
-Siberian Chiffchaff,eastern_siberian_chiffchaff,9522,9405,27,4200000-3600000,0.039013248902194965,OK,sufficient
-Red-flanked Bluetail,eastern_red_flanked_bluetail,6495,6258,26,3660000-4100000,0.005164749448043546,OK,sufficient
-Olive-backed Pipit,eastern_olive_backed_pipit,4967,4418,26,3660000-4100000,0.0030314010223841054,OK,sufficient
-Rustic Bunting,eastern_rustic_bunting,1130,706,27,3660000-4100000,0.044311889087490564,OK,sufficient
+Yellow-browed Warbler,eastern_yellow_browed_warbler,70659,67031,27,3660000-4100000,0.0029702590214500096,OK,sufficient
+Pallas's Leaf Warbler,eastern_pallass_leaf_warbler,13808,12164,27,4200000-3600000,0.015070315849937661,OK,sufficient
+Dusky Warbler,eastern_dusky_warbler,11513,10908,27,3670000-3430000,0.032847082639381846,OK,sufficient
+Radde's Warbler,eastern_raddes_warbler,3175,2664,27,3670000-3430000,0.002275594545695351,OK,sufficient
+Two-barred Warbler,eastern_two_barred_warbler,1398,1356,10,3660000-3430000,0.047119218409302534,OK,sufficient
+Siberian Chiffchaff,eastern_siberian_chiffchaff,9522,9405,27,4200000-3600000,0.03960603653816639,OK,sufficient
+Red-flanked Bluetail,eastern_red_flanked_bluetail,6495,6258,26,3660000-4100000,0.005049244881824429,OK,sufficient
+Olive-backed Pipit,eastern_olive_backed_pipit,4967,4418,26,3660000-4100000,0.0030273401831525494,OK,sufficient
+Rustic Bunting,eastern_rustic_bunting,1130,706,27,3660000-4100000,0.03942498060878534,OK,sufficient
