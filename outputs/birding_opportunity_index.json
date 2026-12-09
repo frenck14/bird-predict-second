@@ -20,53 +20,22 @@
     {
       "horizon_days": 1,
       "label": "Tomorrow",
-      "date": "2026-12-08",
-      "boi_score": 71.4,
-      "historical_percentile": 80.8,
-      "rating_category": "Good",
-      "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
-      "main_module": "Eastern",
-      "module_percentiles": {
-        "Atlantic": 79.1,
-        "Eastern": 85.7,
-        "Seawatch": 20.3,
-        "Goose": null
-      },
-      "weighted_contributions": {
-        "Atlantic": 32.59,
-        "Eastern": 35.28,
-        "Seawatch": 3.58
-      },
-      "best_hotspots": [
-        "Shetland Mainland (15%)",
-        "Fair Isle (15%)",
-        "Shetland Mainland (S) (15%)"
-      ],
-      "target_species": [
-        "Siberian Chiffchaff (4%)",
-        "Rustic Bunting (3%)",
-        "Dusky Warbler (3%)"
-      ]
-    },
-    {
-      "horizon_days": 3,
-      "label": "+3 days",
       "date": "2026-12-10",
-      "boi_score": 71.8,
-      "historical_percentile": 81.1,
+      "boi_score": 65.9,
+      "historical_percentile": 75.7,
       "rating_category": "Good",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 71.1,
-        "Eastern": 83.3,
-        "Seawatch": 46.5,
+        "Atlantic": 68.6,
+        "Eastern": 83.4,
+        "Seawatch": 18.7,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 29.28,
-        "Eastern": 34.32,
-        "Seawatch": 8.21
+        "Atlantic": 28.24,
+        "Eastern": 34.33,
+        "Seawatch": 3.3
       },
       "best_hotspots": [
         "Shetland Mainland (10%)",
@@ -80,63 +49,94 @@
       ]
     },
     {
-      "horizon_days": 7,
-      "label": "+7 days",
-      "date": "2026-12-14",
-      "boi_score": 55.3,
-      "historical_percentile": 61.6,
+      "horizon_days": 3,
+      "label": "+3 days",
+      "date": "2026-12-12",
+      "boi_score": 58.8,
+      "historical_percentile": 66.7,
       "rating_category": "Average",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 55.6,
-        "Eastern": 62.1,
-        "Seawatch": 38.5,
+        "Atlantic": 61.2,
+        "Eastern": 74.8,
+        "Seawatch": 16.2,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 22.91,
-        "Eastern": 25.56,
-        "Seawatch": 6.79
+        "Atlantic": 25.19,
+        "Eastern": 30.79,
+        "Seawatch": 2.86
       },
       "best_hotspots": [
-        "Shetland Mainland (3%)",
-        "Fair Isle (3%)",
-        "Shetland Mainland (S) (3%)"
+        "Shetland Mainland (4%)",
+        "Fair Isle (4%)",
+        "Shetland Mainland (S) (4%)"
       ],
       "target_species": [
         "Siberian Chiffchaff (1%)",
         "Dusky Warbler (1%)",
-        "Rustic Bunting (0%)"
+        "Rustic Bunting (1%)"
+      ]
+    },
+    {
+      "horizon_days": 7,
+      "label": "+7 days",
+      "date": "2026-12-16",
+      "boi_score": 65.0,
+      "historical_percentile": 74.7,
+      "rating_category": "Good",
+      "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
+      "main_module": "Eastern",
+      "module_percentiles": {
+        "Atlantic": 58.5,
+        "Eastern": 83.8,
+        "Seawatch": 36.3,
+        "Goose": null
+      },
+      "weighted_contributions": {
+        "Atlantic": 24.07,
+        "Eastern": 34.52,
+        "Seawatch": 6.41
+      },
+      "best_hotspots": [
+        "Shetland Mainland (11%)",
+        "Fair Isle (10%)",
+        "Shetland Mainland (S) (10%)"
+      ],
+      "target_species": [
+        "Siberian Chiffchaff (3%)",
+        "Dusky Warbler (3%)",
+        "Rustic Bunting (1%)"
       ]
     },
     {
       "horizon_days": 14,
       "label": "+14 days",
-      "date": "2026-12-21",
-      "boi_score": 53.4,
-      "historical_percentile": 59.0,
+      "date": "2026-12-23",
+      "boi_score": 59.0,
+      "historical_percentile": 66.9,
       "rating_category": "Average",
       "recommended_style": "Island and west-coast vagrant hunting: headlands and migration traps for Nearctic passerines",
       "main_module": "Atlantic",
       "module_percentiles": {
-        "Atlantic": 62.3,
-        "Eastern": 60.1,
-        "Seawatch": 17.3,
+        "Atlantic": 87.4,
+        "Eastern": 49.0,
+        "Seawatch": 16.0,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 25.65,
-        "Eastern": 24.74,
-        "Seawatch": 3.05
+        "Atlantic": 35.99,
+        "Eastern": 20.17,
+        "Seawatch": 2.82
       },
       "best_hotspots": [
-        "Scilly Isles (2%)",
-        "Fair Isle (2%)",
-        "Scilly Isles (SW) (2%)"
+        "Scilly Isles (10%)",
+        "Fair Isle (10%)",
+        "Scilly Isles (SW) (9%)"
       ],
       "target_species": [
-        "American Robin (0%)",
+        "American Robin (1%)",
         "Bobolink (0%)",
         "Blackpoll Warbler (0%)"
       ]
