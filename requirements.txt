@@ -1,6 +1,6 @@
 matplotlib
 pandas
-scikit-learn
+scikit-learn==1.9.1
 shap
 streamlit>=1.66.0
 altair
