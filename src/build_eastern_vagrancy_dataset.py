@@ -96,14 +96,44 @@ def load_all_occurrences(
             LOGGER.info(
                 "Retrieving %s in %s (%s)", common_name, country_name, country_code
             )
-            occurrences = shared.download_species_country(
-                common_name,
-                scientific_name,
-                country_code,
-                taxon_key,
-                compact,
-                year_range,
-            )
+            try:
+                occurrences = shared.download_species_country(
+                    common_name,
+                    scientific_name,
+                    country_code,
+                    taxon_key,
+                    compact,
+                    year_range,
+                )
+            except shared.GBIFTransientError as error:
+                if year_range is None:
+                    raise
+                fallback_path = shared._cache_path(
+                    scientific_name, country_code
+                )
+                if not fallback_path.is_file():
+                    raise
+                LOGGER.warning(
+                    "GBIF download failed for %s in %s; using the complete "
+                    "all-years cache %s: %s",
+                    common_name,
+                    country_name,
+                    fallback_path,
+                    error,
+                )
+                occurrences = shared._read_cached_occurrences(
+                    fallback_path,
+                    common_name,
+                    country_code,
+                    taxon_key,
+                    compact,
+                )
+                first_day = pd.Timestamp(year_range[0], 1, 1)
+                last_day = pd.Timestamp(year_range[1], 12, 31)
+                dates = pd.to_datetime(occurrences["date"], errors="raise")
+                occurrences = occurrences.loc[
+                    dates.between(first_day, last_day)
+                ].reset_index(drop=True)
             if not occurrences.empty:
                 occurrences["species"] = common_name
                 occurrences["scientific_name"] = scientific_name

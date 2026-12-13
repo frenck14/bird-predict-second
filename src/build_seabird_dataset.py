@@ -56,11 +56,19 @@ def load_all_occurrences(
     species_registry: list[dict[str, object]] = SEABIRD_SPECIES,
 ) -> pd.DataFrame:
     """Download (or read from cache) the seabird guild, keeping memory small."""
-    return eastern.load_all_occurrences(
-        species_registry,
-        compact=True,
-        year_range=OCCURRENCE_YEAR_RANGE,
-    )
+    try:
+        return eastern.load_all_occurrences(
+            species_registry,
+            compact=True,
+            year_range=OCCURRENCE_YEAR_RANGE,
+        )
+    except shared.GBIFError:
+        raise
+    except (RuntimeError, ValueError) as error:
+        LOGGER.exception("Failed to load or validate seabird occurrence data.")
+        raise shared.GBIFError(
+            f"Could not load seabird occurrence data from GBIF: {error}"
+        ) from error
 
 
 def build_outputs(

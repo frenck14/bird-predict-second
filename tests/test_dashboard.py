@@ -11,6 +11,22 @@ import app
 
 
 class LocationDashboardTests(unittest.TestCase):
+    def test_transient_gbif_failure_is_reported_without_marking_run_successful(self) -> None:
+        with (
+            patch.object(
+                app, "run_daily_forecast", side_effect=app.GBIFError("timeout")
+            ),
+            patch.object(app.st, "spinner"),
+            patch.object(app.st.sidebar, "error") as show_error,
+            patch.object(app.st.sidebar, "success") as show_success,
+            patch.object(app.LOGGER, "exception") as log_exception,
+        ):
+            app._run_daily_forecast_from_ui()
+
+        show_error.assert_called_once()
+        show_success.assert_not_called()
+        log_exception.assert_called_once()
+
     def test_nearest_location_name_uses_nearest_reference_town(self) -> None:
         self.assertEqual(
             app.nearest_location_name(52.0907, 5.1214),

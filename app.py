@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from datetime import date, timedelta
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
@@ -17,6 +18,7 @@ from src.atmospheric_indices import (
     SignalScore,
     calculate_atmospheric_indices,
 )
+from src.build_atlantic_vagrancy_dataset import GBIFError
 from src.forecast_atlantic_locations import (
     ATLANTIC_LOCATION_FORECAST_FILE,
     LOCATION_MAP_FILE as ATLANTIC_LOCATION_MAP_FILE,
@@ -114,6 +116,7 @@ from src.seabird_validation import (
 
 
 ROOT = Path(__file__).resolve().parent
+LOGGER = logging.getLogger(__name__)
 FORECAST_FILE = ROOT / "outputs/yellow_browed_forecast.csv"
 LOCATION_FORECAST_FILE = ROOT / "outputs/yellow_browed_location_forecast.csv"
 PLOT_FILE = ROOT / "outputs/yellow_browed_forecast.png"
@@ -4355,6 +4358,22 @@ def show_methods() -> None:
             st.markdown(f"- `{status}` **{name}**: {purpose}")
 
 
+def _run_daily_forecast_from_ui() -> None:
+    try:
+        with st.spinner(
+            "Downloading weather and GBIF location data, then generating forecasts..."
+        ):
+            run_daily_forecast()
+    except GBIFError:
+        LOGGER.exception("Forecast update stopped during GBIF occurrence retrieval.")
+        st.sidebar.error(
+            "GBIF occurrence data could not be retrieved or validated. Any "
+            "existing forecasts remain available; see the logs and try again."
+        )
+    else:
+        st.sidebar.success("Forecasts, charts and daily report generated.")
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Dutch BirdCast",
@@ -4375,9 +4394,7 @@ def main() -> None:
     selected = st.sidebar.radio("Navigation", list(pages))
     st.sidebar.divider()
     if st.sidebar.button("Download forecasts and run prediction", type="primary"):
-        with st.spinner("Downloading weather and GBIF location data, then generating forecasts..."):
-            run_daily_forecast()
-        st.sidebar.success("Forecasts, charts and daily report generated.")
+        _run_daily_forecast_from_ui()
     metadata = read_last_run()
     if metadata:
         st.sidebar.caption(

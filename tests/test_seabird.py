@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import pandas as pd
 
+from src import build_atlantic_vagrancy_dataset as shared
+from src import build_seabird_dataset
 from src.build_dataset_v2 import STATION_FILES
 from src.build_seabird_dataset import threshold_summary
 from src.forecast_seabird_locations import (
@@ -34,6 +36,21 @@ def _toy_weather() -> pd.DataFrame:
 
 
 class SeabirdFeatureTests(unittest.TestCase):
+    def test_gbif_runtime_errors_are_reported_as_occurrence_failures(self) -> None:
+        cause = RuntimeError("occurrence page count did not match")
+        with (
+            patch.object(
+                build_seabird_dataset.eastern,
+                "load_all_occurrences",
+                side_effect=cause,
+            ),
+            patch.object(build_seabird_dataset.LOGGER, "exception"),
+        ):
+            with self.assertRaises(shared.GBIFError) as raised:
+                build_seabird_dataset.load_all_occurrences()
+
+        self.assertIs(raised.exception.__cause__, cause)
+
     def test_add_seabird_features_adds_expected_columns(self) -> None:
         engineered = add_seabird_features(_toy_weather())
         for column in (

@@ -9,6 +9,7 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -33,7 +34,7 @@ REQUEST_TIMEOUT_SECONDS = 60
 PAGE_WORKERS = 1
 CACHE_READ_CHUNK_ROWS = 10_000
 RETRY_ATTEMPTS = 5
-RETRY_STATUS_CODES = {429, *range(500, 600)}
+RETRY_STATUS_CODES = {408, 429, *range(500, 600)}
 RAW_DIRECTORY = ROOT / "data/raw/atlantic_vagrancy_occurrences"
 SPECIES_SUMMARY_OUTPUT = ROOT / "outputs/atlantic_vagrancy_species_summary.csv"
 EVENTS_OUTPUT = ROOT / "outputs/atlantic_vagrancy_events.csv"
@@ -103,6 +104,14 @@ EXCLUDED_SPECIES = {"Junco hyemalis"}
 LOGGER = logging.getLogger(__name__)
 
 
+class GBIFError(RuntimeError):
+    """Raised when GBIF occurrence data cannot be retrieved or validated."""
+
+
+class GBIFTransientError(GBIFError):
+    """Raised when a retryable GBIF request fails after all attempts."""
+
+
 def _fetch_json(url: str) -> dict[str, object]:
     request = Request(
         url,
@@ -124,10 +133,17 @@ def _fetch_json(url: str) -> dict[str, object]:
                 )
                 time.sleep(2**attempt)
                 continue
+            if error.code in RETRY_STATUS_CODES:
+                message = (
+                    f"GBIF API returned HTTP {error.code} after "
+                    f"{RETRY_ATTEMPTS} attempts: {url}"
+                )
+                LOGGER.error(message)
+                raise GBIFTransientError(message) from error
             raise RuntimeError(
                 f"GBIF API returned HTTP {error.code}: {url}"
             ) from error
-        except (URLError, TimeoutError) as error:
+        except (URLError, TimeoutError, OSError, HTTPException) as error:
             if attempt < RETRY_ATTEMPTS - 1:
                 LOGGER.warning(
                     "GBIF request failed; retrying attempt %s/%s: %s",
@@ -137,9 +153,27 @@ def _fetch_json(url: str) -> dict[str, object]:
                 )
                 time.sleep(2**attempt)
                 continue
-            raise RuntimeError(f"Could not reach the GBIF API: {error}") from error
-        except ValueError as error:
-            raise ValueError(f"GBIF returned invalid JSON for {url}.") from error
+            message = (
+                f"Could not retrieve a complete response from the GBIF API "
+                f"after {RETRY_ATTEMPTS} attempts: {error}"
+            )
+            LOGGER.error(message)
+            raise GBIFTransientError(message) from error
+        except json.JSONDecodeError as error:
+            if attempt < RETRY_ATTEMPTS - 1:
+                LOGGER.warning(
+                    "GBIF returned invalid JSON; retrying attempt %s/%s",
+                    attempt + 2,
+                    RETRY_ATTEMPTS,
+                )
+                time.sleep(2**attempt)
+                continue
+            message = (
+                f"GBIF returned invalid JSON after {RETRY_ATTEMPTS} attempts "
+                f"for {url}."
+            )
+            LOGGER.error(message)
+            raise GBIFTransientError(message) from error
     if not isinstance(payload, dict):
         raise ValueError(f"GBIF returned an unexpected response for {url}.")
     return payload

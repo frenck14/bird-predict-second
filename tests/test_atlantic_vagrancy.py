@@ -3,6 +3,7 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 import numpy as np
@@ -141,6 +142,36 @@ class AtlanticVagrancyDatasetTests(unittest.TestCase):
         self.assertEqual(len(downloaded), 3)
         self.assertEqual(len(cached), 3)
         self.assertEqual(fetch_json.call_count, 2)
+
+    def test_exhausted_network_retries_raise_transient_gbif_error(self) -> None:
+        with (
+            patch.object(dataset_builder, "RETRY_ATTEMPTS", 2),
+            patch.object(dataset_builder.time, "sleep"),
+            patch.object(
+                dataset_builder, "urlopen", side_effect=URLError("temporary outage")
+            ) as urlopen,
+        ):
+            with self.assertRaises(dataset_builder.GBIFTransientError):
+                dataset_builder._fetch_json("https://api.gbif.org/test")
+
+        self.assertEqual(urlopen.call_count, 2)
+
+    def test_exhausted_server_retries_raise_transient_gbif_error(self) -> None:
+        errors = [
+            HTTPError(
+                "https://api.gbif.org/test", 503, "Unavailable", {}, None
+            )
+            for _ in range(2)
+        ]
+        with (
+            patch.object(dataset_builder, "RETRY_ATTEMPTS", 2),
+            patch.object(dataset_builder.time, "sleep"),
+            patch.object(dataset_builder, "urlopen", side_effect=errors) as urlopen,
+        ):
+            with self.assertRaises(dataset_builder.GBIFTransientError):
+                dataset_builder._fetch_json("https://api.gbif.org/test")
+
+        self.assertEqual(urlopen.call_count, 2)
 
     def test_build_outputs_reports_species_and_distinct_species_by_day(self) -> None:
         registry = [

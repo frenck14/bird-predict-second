@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
+from src import build_atlantic_vagrancy_dataset as shared
 from src import build_eastern_vagrancy_dataset as dataset
 from src import forecast_eastern_locations as locations
 from src import predict_eastern_vagrancy as predictor
@@ -87,6 +88,70 @@ class EasternDatasetTests(unittest.TestCase):
             registry[0]["core"] = False
             result = dataset.load_all_occurrences(registry)
         self.assertTrue(result.empty)
+
+    def test_transient_download_failure_uses_complete_cache_within_year_range(self) -> None:
+        cache_records = pd.DataFrame(
+            [
+                {
+                    "key": 1,
+                    "scientificName": "Testus birdus",
+                    "taxonKey": 7,
+                    "eventDate": "2019-10-10",
+                    "decimalLatitude": 52.1,
+                    "decimalLongitude": 5.1,
+                    "basisOfRecord": "HUMAN_OBSERVATION",
+                    "countryCode": "GB",
+                },
+                {
+                    "key": 2,
+                    "scientificName": "Testus birdus",
+                    "taxonKey": 7,
+                    "eventDate": "2020-10-10",
+                    "decimalLatitude": 52.1,
+                    "decimalLongitude": 5.1,
+                    "basisOfRecord": "HUMAN_OBSERVATION",
+                    "countryCode": "GB",
+                },
+            ]
+        )
+        registry = [{"species": "Bird", "scientific_name": "Testus birdus"}]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(shared, "RAW_DIRECTORY", Path(directory)):
+                cache_path = shared._cache_path("Testus birdus", "GB")
+                cache_records.to_csv(cache_path, index=False)
+                with (
+                    patch.object(dataset, "TARGET_COUNTRIES", {"GB": "United Kingdom"}),
+                    patch.object(dataset, "resolve_taxon_key", return_value=7),
+                    patch.object(
+                        shared,
+                        "download_species_country",
+                        side_effect=shared.GBIFTransientError("network timeout"),
+                    ),
+                ):
+                    result = dataset.load_all_occurrences(
+                        registry, compact=True, year_range=(2020, 2020)
+                    )
+
+        self.assertEqual(result["key"].tolist(), [2])
+        self.assertEqual(result["species"].tolist(), ["Bird"])
+
+    def test_transient_download_failure_without_complete_cache_is_not_suppressed(self) -> None:
+        registry = [{"species": "Bird", "scientific_name": "Testus birdus"}]
+        with tempfile.TemporaryDirectory() as directory:
+            with (
+                patch.object(shared, "RAW_DIRECTORY", Path(directory)),
+                patch.object(dataset, "TARGET_COUNTRIES", {"GB": "United Kingdom"}),
+                patch.object(dataset, "resolve_taxon_key", return_value=7),
+                patch.object(
+                    shared,
+                    "download_species_country",
+                    side_effect=shared.GBIFTransientError("network timeout"),
+                ),
+            ):
+                with self.assertRaises(shared.GBIFTransientError):
+                    dataset.load_all_occurrences(
+                        registry, compact=True, year_range=(2020, 2020)
+                    )
 
     def test_outputs_pool_species_by_date(self) -> None:
         records = pd.DataFrame(
