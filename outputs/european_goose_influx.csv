@@ -1,21 +1,21 @@
 date,horizon_days,label,species,probability,activity_score,european_percentile,historical_label
-2026-10-14,1,Tomorrow,Lesser White-fronted Goose,0.13307275132275131,13.3,29.6,Common Conditions
-2026-10-14,1,Tomorrow,Red-breasted Goose,0.13264967439967437,13.3,24.2,Common Conditions
-2026-10-14,1,Tomorrow,Snow Goose,0.2525131072631073,25.3,54.2,Above Average
-2026-10-14,1,Tomorrow,Ross's Goose,0.23044684944684946,23.0,45.8,Common Conditions
-2026-10-14,1,Tomorrow,Black Brant,0.08920502645502647,8.9,15.7,Common Conditions
-2026-10-16,3,+3 days,Lesser White-fronted Goose,0.18160582010582005,18.2,47.3,Common Conditions
-2026-10-16,3,+3 days,Red-breasted Goose,0.1402962962962963,14.0,27.2,Common Conditions
-2026-10-16,3,+3 days,Snow Goose,0.167968253968254,16.8,29.6,Common Conditions
-2026-10-16,3,+3 days,Ross's Goose,0.16607936507936508,16.6,14.1,Common Conditions
-2026-10-16,3,+3 days,Black Brant,0.09058862433862434,9.1,16.2,Common Conditions
-2026-10-20,7,+7 days,Lesser White-fronted Goose,0.10714021164021166,10.7,18.9,Common Conditions
-2026-10-20,7,+7 days,Red-breasted Goose,0.11494576719576716,11.5,18.6,Common Conditions
-2026-10-20,7,+7 days,Snow Goose,0.1497883597883598,15.0,24.2,Common Conditions
-2026-10-20,7,+7 days,Ross's Goose,0.16811628186628186,16.8,14.8,Common Conditions
-2026-10-20,7,+7 days,Black Brant,0.09382804232804234,9.4,17.5,Common Conditions
-2026-10-27,14,+14 days,Lesser White-fronted Goose,0.18616053391053383,18.6,48.6,Common Conditions
-2026-10-27,14,+14 days,Red-breasted Goose,0.1500268157768158,15.0,30.1,Common Conditions
-2026-10-27,14,+14 days,Snow Goose,0.1378506493506493,13.8,20.2,Common Conditions
-2026-10-27,14,+14 days,Ross's Goose,0.19574603174603175,19.6,26.7,Common Conditions
-2026-10-27,14,+14 days,Black Brant,0.16162301587301584,16.2,41.9,Common Conditions
+2026-12-14,1,Tomorrow,Lesser White-fronted Goose,0.1310238095238095,13.1,28.7,Common Conditions
+2026-12-14,1,Tomorrow,Red-breasted Goose,0.0449074074074074,4.5,1.4,Common Conditions
+2026-12-14,1,Tomorrow,Snow Goose,0.0842195767195767,8.4,4.8,Common Conditions
+2026-12-14,1,Tomorrow,Ross's Goose,0.2923597883597883,29.2,76.1,Strong
+2026-12-14,1,Tomorrow,Black Brant,0.12080387205387204,12.1,27.5,Common Conditions
+2026-12-16,3,+3 days,Lesser White-fronted Goose,0.08726455026455027,8.7,10.4,Common Conditions
+2026-12-16,3,+3 days,Red-breasted Goose,0.09864417989417991,9.9,13.2,Common Conditions
+2026-12-16,3,+3 days,Snow Goose,0.16106216931216927,16.1,27.5,Common Conditions
+2026-12-16,3,+3 days,Ross's Goose,0.2217420634920635,22.2,40.8,Common Conditions
+2026-12-16,3,+3 days,Black Brant,0.15363852813852816,15.4,39.5,Common Conditions
+2026-12-20,7,+7 days,Lesser White-fronted Goose,0.10985846560846561,11.0,20.0,Common Conditions
+2026-12-20,7,+7 days,Red-breasted Goose,0.10081036556036553,10.1,14.3,Common Conditions
+2026-12-20,7,+7 days,Snow Goose,0.13219810744810742,13.2,18.7,Common Conditions
+2026-12-20,7,+7 days,Ross's Goose,0.20303306878306887,20.3,30.9,Common Conditions
+2026-12-20,7,+7 days,Black Brant,0.19745238095238093,19.7,52.2,Above Average
+2026-12-27,14,+14 days,Lesser White-fronted Goose,0.22271825396825393,22.3,56.3,Above Average
+2026-12-27,14,+14 days,Red-breasted Goose,0.39676455026455043,39.7,92.1,Exceptional
+2026-12-27,14,+14 days,Snow Goose,0.28718915343915336,28.7,63.7,Above Average
+2026-12-27,14,+14 days,Ross's Goose,0.42753174603174593,42.8,99.2,Historic
+2026-12-27,14,+14 days,Black Brant,0.5053161375661375,50.5,92.7,Exceptional

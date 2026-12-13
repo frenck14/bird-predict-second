@@ -1,5 +1,5 @@
 date,horizon_days,label,probability,score,category,historical_percentile,historical_label
-2026-10-14,1,Tomorrow,0.04403571428571428,4,Quiet,9.7,Common Conditions
-2026-10-16,3,+3 days,0.04053968253968255,4,Quiet,8.4,Common Conditions
-2026-10-20,7,+7 days,0.06329232804232805,6,Quiet,16.3,Common Conditions
-2026-10-27,14,+14 days,0.12354232804232801,12,Quiet,32.3,Common Conditions
+2026-12-14,1,Tomorrow,0.06019829244829244,6,Quiet,15.4,Common Conditions
+2026-12-16,3,+3 days,0.062206349206349196,6,Quiet,15.8,Common Conditions
+2026-12-20,7,+7 days,0.1943462000962001,19,Quiet,44.1,Common Conditions
+2026-12-27,14,+14 days,0.5184591149591151,52,Good,90.4,Exceptional

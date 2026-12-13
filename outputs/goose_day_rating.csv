@@ -1,5 +1,5 @@
 date,horizon_days,label,score,rating,activity_score,rare_score,decision,best_region,historical_percentile,historical_label
-2026-10-14,1,Tomorrow,10,Poor,4,23,STAY HOME,Texel,19.9,Common Conditions
-2026-10-16,3,+3 days,7,Poor,4,13,STAY HOME,Texel,12.0,Common Conditions
-2026-10-20,7,+7 days,6,Poor,6,6,STAY HOME,Texel,10.9,Common Conditions
-2026-10-27,14,+14 days,14,Poor,12,19,STAY HOME,Texel,29.4,Common Conditions
+2026-12-14,1,Tomorrow,8,Poor,6,13,STAY HOME,Texel,15.6,Common Conditions
+2026-12-16,3,+3 days,8,Poor,6,13,STAY HOME,Texel,16.1,Common Conditions
+2026-12-20,7,+7 days,17,Poor,19,13,STAY HOME,Texel,34.2,Common Conditions
+2026-12-27,14,+14 days,64,Good,52,92,GO,Zeeland,93.5,Exceptional

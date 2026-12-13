@@ -1,6 +1,6 @@
 {
   "product": "Winter Goose Module",
-  "generated_at": "2026-12-12T14:59:38.370828+00:00",
+  "generated_at": "2026-12-13T14:22:36.458891+00:00",
   "rare_goose_weights": {
     "Lesser White-fronted Goose": 4.0,
     "Red-breasted Goose": 5.0,
@@ -404,409 +404,126 @@
     {
       "label": "Tomorrow",
       "forecast_day": 1,
-      "date": "2026-10-14",
+      "date": "2026-12-14",
       "off_season": false,
       "goose_day_rating": {
-        "score": 10,
+        "score": 8,
         "rating": "Poor",
         "component_points": {
-          "activity": 3.08,
-          "rare": 7.05
+          "activity": 4.21,
+          "rare": 3.99
         },
-        "historical_percentile": 19.9,
+        "historical_percentile": 15.6,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 20% of historical winter days"
+        "historical_rank_text": "Higher than 16% of historical winter days"
       },
       "goose_activity": {
-        "score": 4,
+        "score": 6,
         "category": "Quiet",
-        "probability": 0.04403571428571428,
-        "historical_percentile": 9.7,
+        "probability": 0.06019829244829244,
+        "historical_percentile": 15.4,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 10% of historical winter days"
-      },
-      "rare_goose_potential": {
-        "score": 23,
-        "category": "Low",
-        "rarity_raw": 4.569294788544788,
-        "species_probabilities": {
-          "Lesser White-fronted Goose": 0.13307275132275131,
-          "Red-breasted Goose": 0.13264967439967437,
-          "Snow Goose": 0.2525131072631073,
-          "Ross's Goose": 0.23044684944684946,
-          "Black Brant": 0.08920502645502647
-        },
-        "historical_percentile": 30.9,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 31% of historical winter days"
-      },
-      "european_goose_influx": {
-        "score": 33.9,
-        "historical_percentile": 28.6,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 29% of historical winter days",
-        "species_activity": [
-          {
-            "species": "Lesser White-fronted Goose",
-            "probability": 0.13307275132275131,
-            "activity_score": 13.3,
-            "european_percentile": 29.6,
-            "historical_label": "Common Conditions"
-          },
-          {
-            "species": "Red-breasted Goose",
-            "probability": 0.13264967439967437,
-            "activity_score": 13.3,
-            "european_percentile": 24.2,
-            "historical_label": "Common Conditions"
-          },
-          {
-            "species": "Snow Goose",
-            "probability": 0.2525131072631073,
-            "activity_score": 25.3,
-            "european_percentile": 54.2,
-            "historical_label": "Above Average"
-          },
-          {
-            "species": "Ross's Goose",
-            "probability": 0.23044684944684946,
-            "activity_score": 23.0,
-            "european_percentile": 45.8,
-            "historical_label": "Common Conditions"
-          },
-          {
-            "species": "Black Brant",
-            "probability": 0.08920502645502647,
-            "activity_score": 8.9,
-            "european_percentile": 15.7,
-            "historical_label": "Common Conditions"
-          }
-        ],
-        "change_7d_points": -15.1,
-        "change_14d_points": -0.4
-      },
-      "recommendation": {
-        "decision": "STAY HOME",
-        "emoji": "\ud83d\udd34",
-        "reason": "Goose Day Rating 10 < 40"
-      },
-      "target_geese": [
-        {
-          "species": "Ross's Goose",
-          "probability": 0.23044684944684946,
-          "rarity_weight": 8.0,
-          "target_score": 1.8435747955747956,
-          "rank": 1
-        },
-        {
-          "species": "Snow Goose",
-          "probability": 0.2525131072631073,
-          "rarity_weight": 5.0,
-          "target_score": 1.2625655363155364,
-          "rank": 2
-        },
-        {
-          "species": "Red-breasted Goose",
-          "probability": 0.13264967439967437,
-          "rarity_weight": 5.0,
-          "target_score": 0.6632483719983718,
-          "rank": 3
-        },
-        {
-          "species": "Lesser White-fronted Goose",
-          "probability": 0.13307275132275131,
-          "rarity_weight": 4.0,
-          "target_score": 0.5322910052910053,
-          "rank": 4
-        },
-        {
-          "species": "Black Brant",
-          "probability": 0.08920502645502647,
-          "rarity_weight": 3.0,
-          "target_score": 0.2676150793650794,
-          "rank": 5
-        }
-      ],
-      "best_regions": [
-        {
-          "rank": 1,
-          "region": "Texel",
-          "score": 10.7,
-          "rating": "Poor",
-          "top_site": "Texel Midden (Oosterend)"
-        },
-        {
-          "rank": 2,
-          "region": "Zeeland",
-          "score": 10.5,
-          "rating": "Poor",
-          "top_site": "Oosterschelde (Neeltje Jans)"
-        },
-        {
-          "rank": 3,
-          "region": "Lauwersmeer",
-          "score": 9.0,
-          "rating": "Poor",
-          "top_site": "Lauwersmeer National Park"
-        },
-        {
-          "rank": 4,
-          "region": "Noord-Holland",
-          "score": 8.5,
-          "rating": "Poor",
-          "top_site": "Anna Paulowna Polder"
-        },
-        {
-          "rank": 5,
-          "region": "Friesland",
-          "score": 8.0,
-          "rating": "Poor",
-          "top_site": "Ameland"
-        },
-        {
-          "rank": 6,
-          "region": "IJsselmeergebied",
-          "score": 7.8,
-          "rating": "Poor",
-          "top_site": "Makkum & Workum coast"
-        },
-        {
-          "rank": 7,
-          "region": "Flevoland",
-          "score": 7.0,
-          "rating": "Poor",
-          "top_site": "Oostvaardersplassen"
-        },
-        {
-          "rank": 8,
-          "region": "Groningen",
-          "score": 6.6,
-          "rating": "Poor",
-          "top_site": "Oldambt & Dollard"
-        }
-      ],
-      "top10_hotspots": [
-        {
-          "rank": 1,
-          "location": "Oosterschelde (Neeltje Jans)",
-          "region": "Zeeland",
-          "latitude": 51.63,
-          "longitude": 3.78,
-          "score": 12.1,
-          "rating": "Poor"
-        },
-        {
-          "rank": 2,
-          "location": "Texel Midden (Oosterend)",
-          "region": "Texel",
-          "latitude": 53.07,
-          "longitude": 4.9,
-          "score": 11.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 3,
-          "location": "Texel Zuid (Den Hoorn)",
-          "region": "Texel",
-          "latitude": 53.0,
-          "longitude": 4.77,
-          "score": 11.1,
-          "rating": "Poor"
-        },
-        {
-          "rank": 4,
-          "location": "Lauwersmeer National Park",
-          "region": "Lauwersmeer",
-          "latitude": 53.37,
-          "longitude": 6.2,
-          "score": 10.9,
-          "rating": "Poor"
-        },
-        {
-          "rank": 5,
-          "location": "Grevelingen & Schouwen-Duiveland",
-          "region": "Zeeland",
-          "latitude": 51.72,
-          "longitude": 3.95,
-          "score": 10.8,
-          "rating": "Poor"
-        },
-        {
-          "rank": 6,
-          "location": "Anna Paulowna Polder",
-          "region": "Noord-Holland",
-          "latitude": 52.87,
-          "longitude": 4.85,
-          "score": 9.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 7,
-          "location": "Texel Noord (Eierland)",
-          "region": "Texel",
-          "latitude": 53.17,
-          "longitude": 4.85,
-          "score": 9.4,
-          "rating": "Poor"
-        },
-        {
-          "rank": 8,
-          "location": "Walcheren & Veerse Meer",
-          "region": "Zeeland",
-          "latitude": 51.55,
-          "longitude": 3.65,
-          "score": 8.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 9,
-          "location": "Ameland",
-          "region": "Friesland",
-          "latitude": 53.45,
-          "longitude": 5.75,
-          "score": 8.5,
-          "rating": "Poor"
-        },
-        {
-          "rank": 10,
-          "location": "Zuid-Beveland (Kapelle)",
-          "region": "Zeeland",
-          "latitude": 51.47,
-          "longitude": 4.0,
-          "score": 8.4,
-          "rating": "Poor"
-        }
-      ],
-      "conditions": {
-        "cold_outbreak": false,
-        "rapid_temp_drop": false,
-        "consecutive_frost_days": 0.0,
-        "temperature_c": 11.4
-      }
-    },
-    {
-      "label": "+3 days",
-      "forecast_day": 3,
-      "date": "2026-10-16",
-      "off_season": false,
-      "goose_day_rating": {
-        "score": 7,
-        "rating": "Poor",
-        "component_points": {
-          "activity": 2.84,
-          "rare": 3.98
-        },
-        "historical_percentile": 12.0,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 12% of historical winter days"
-      },
-      "goose_activity": {
-        "score": 4,
-        "category": "Quiet",
-        "probability": 0.04053968253968255,
-        "historical_percentile": 8.4,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 8% of historical winter days"
+        "historical_rank_text": "Higher than 15% of historical winter days"
       },
       "rare_goose_potential": {
         "score": 13,
         "category": "Low",
-        "rarity_raw": 3.868146825396826,
+        "rarity_raw": 3.871020081770081,
         "species_probabilities": {
-          "Lesser White-fronted Goose": 0.18160582010582005,
-          "Red-breasted Goose": 0.1402962962962963,
-          "Snow Goose": 0.167968253968254,
-          "Ross's Goose": 0.16607936507936508,
-          "Black Brant": 0.09058862433862434
+          "Lesser White-fronted Goose": 0.1310238095238095,
+          "Red-breasted Goose": 0.0449074074074074,
+          "Snow Goose": 0.0842195767195767,
+          "Ross's Goose": 0.2923597883597883,
+          "Black Brant": 0.12080387205387204
         },
         "historical_percentile": 18.5,
         "historical_label": "Common Conditions",
         "historical_rank_text": "Higher than 18% of historical winter days"
       },
       "european_goose_influx": {
-        "score": 26.9,
-        "historical_percentile": 19.1,
+        "score": 27.7,
+        "historical_percentile": 20.1,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 19% of historical winter days",
+        "historical_rank_text": "Higher than 20% of historical winter days",
         "species_activity": [
           {
             "species": "Lesser White-fronted Goose",
-            "probability": 0.18160582010582005,
-            "activity_score": 18.2,
-            "european_percentile": 47.3,
+            "probability": 0.1310238095238095,
+            "activity_score": 13.1,
+            "european_percentile": 28.7,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Red-breasted Goose",
-            "probability": 0.1402962962962963,
-            "activity_score": 14.0,
-            "european_percentile": 27.2,
+            "probability": 0.0449074074074074,
+            "activity_score": 4.5,
+            "european_percentile": 1.4,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Snow Goose",
-            "probability": 0.167968253968254,
-            "activity_score": 16.8,
-            "european_percentile": 29.6,
+            "probability": 0.0842195767195767,
+            "activity_score": 8.4,
+            "european_percentile": 4.8,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Ross's Goose",
-            "probability": 0.16607936507936508,
-            "activity_score": 16.6,
-            "european_percentile": 14.1,
-            "historical_label": "Common Conditions"
+            "probability": 0.2923597883597883,
+            "activity_score": 29.2,
+            "european_percentile": 76.1,
+            "historical_label": "Strong"
           },
           {
             "species": "Black Brant",
-            "probability": 0.09058862433862434,
-            "activity_score": 9.1,
-            "european_percentile": 16.2,
+            "probability": 0.12080387205387204,
+            "activity_score": 12.1,
+            "european_percentile": 27.5,
             "historical_label": "Common Conditions"
           }
         ],
-        "change_7d_points": -15.1,
-        "change_14d_points": -0.4
+        "change_7d_points": -0.5,
+        "change_14d_points": 53.1
       },
       "recommendation": {
         "decision": "STAY HOME",
         "emoji": "\ud83d\udd34",
-        "reason": "Goose Day Rating 7 < 40"
+        "reason": "Goose Day Rating 8 < 40"
       },
       "target_geese": [
         {
           "species": "Ross's Goose",
-          "probability": 0.16607936507936508,
+          "probability": 0.2923597883597883,
           "rarity_weight": 8.0,
-          "target_score": 1.3286349206349206,
+          "target_score": 2.3388783068783066,
           "rank": 1
         },
         {
-          "species": "Snow Goose",
-          "probability": 0.167968253968254,
-          "rarity_weight": 5.0,
-          "target_score": 0.8398412698412699,
+          "species": "Lesser White-fronted Goose",
+          "probability": 0.1310238095238095,
+          "rarity_weight": 4.0,
+          "target_score": 0.524095238095238,
           "rank": 2
         },
         {
-          "species": "Lesser White-fronted Goose",
-          "probability": 0.18160582010582005,
-          "rarity_weight": 4.0,
-          "target_score": 0.7264232804232802,
+          "species": "Snow Goose",
+          "probability": 0.0842195767195767,
+          "rarity_weight": 5.0,
+          "target_score": 0.42109788359788347,
           "rank": 3
         },
         {
-          "species": "Red-breasted Goose",
-          "probability": 0.1402962962962963,
-          "rarity_weight": 5.0,
-          "target_score": 0.7014814814814816,
+          "species": "Black Brant",
+          "probability": 0.12080387205387204,
+          "rarity_weight": 3.0,
+          "target_score": 0.3624116161616161,
           "rank": 4
         },
         {
-          "species": "Black Brant",
-          "probability": 0.09058862433862434,
-          "rarity_weight": 3.0,
-          "target_score": 0.271765873015873,
+          "species": "Red-breasted Goose",
+          "probability": 0.0449074074074074,
+          "rarity_weight": 5.0,
+          "target_score": 0.224537037037037,
           "rank": 5
         }
       ],
@@ -814,56 +531,56 @@
         {
           "rank": 1,
           "region": "Texel",
-          "score": 7.3,
+          "score": 8.9,
           "rating": "Poor",
           "top_site": "Texel Midden (Oosterend)"
         },
         {
           "rank": 2,
           "region": "Zeeland",
-          "score": 7.1,
+          "score": 8.6,
           "rating": "Poor",
           "top_site": "Oosterschelde (Neeltje Jans)"
         },
         {
           "rank": 3,
           "region": "Lauwersmeer",
-          "score": 6.1,
+          "score": 7.4,
           "rating": "Poor",
           "top_site": "Lauwersmeer National Park"
         },
         {
           "rank": 4,
           "region": "Noord-Holland",
-          "score": 5.8,
+          "score": 7.0,
           "rating": "Poor",
           "top_site": "Anna Paulowna Polder"
         },
         {
           "rank": 5,
           "region": "Friesland",
-          "score": 5.4,
+          "score": 6.4,
           "rating": "Poor",
           "top_site": "Ameland"
         },
         {
           "rank": 6,
           "region": "IJsselmeergebied",
-          "score": 5.3,
+          "score": 6.4,
           "rating": "Poor",
           "top_site": "Makkum & Workum coast"
         },
         {
           "rank": 7,
           "region": "Flevoland",
-          "score": 4.9,
+          "score": 5.9,
           "rating": "Poor",
           "top_site": "Oostvaardersplassen"
         },
         {
           "rank": 8,
           "region": "Groningen",
-          "score": 4.5,
+          "score": 5.5,
           "rating": "Poor",
           "top_site": "Oldambt & Dollard"
         }
@@ -875,7 +592,7 @@
           "region": "Zeeland",
           "latitude": 51.63,
           "longitude": 3.78,
-          "score": 8.1,
+          "score": 9.8,
           "rating": "Poor"
         },
         {
@@ -884,7 +601,7 @@
           "region": "Texel",
           "latitude": 53.07,
           "longitude": 4.9,
-          "score": 7.9,
+          "score": 9.6,
           "rating": "Poor"
         },
         {
@@ -893,7 +610,7 @@
           "region": "Texel",
           "latitude": 53.0,
           "longitude": 4.77,
-          "score": 7.5,
+          "score": 9.1,
           "rating": "Poor"
         },
         {
@@ -902,7 +619,7 @@
           "region": "Zeeland",
           "latitude": 51.72,
           "longitude": 3.95,
-          "score": 7.3,
+          "score": 8.9,
           "rating": "Poor"
         },
         {
@@ -911,25 +628,25 @@
           "region": "Lauwersmeer",
           "latitude": 53.37,
           "longitude": 6.2,
-          "score": 7.3,
+          "score": 8.8,
           "rating": "Poor"
         },
         {
           "rank": 6,
-          "location": "Anna Paulowna Polder",
-          "region": "Noord-Holland",
-          "latitude": 52.87,
-          "longitude": 4.85,
-          "score": 6.5,
-          "rating": "Poor"
-        },
-        {
-          "rank": 7,
           "location": "Texel Noord (Eierland)",
           "region": "Texel",
           "latitude": 53.17,
           "longitude": 4.85,
-          "score": 6.4,
+          "score": 7.9,
+          "rating": "Poor"
+        },
+        {
+          "rank": 7,
+          "location": "Anna Paulowna Polder",
+          "region": "Noord-Holland",
+          "latitude": 52.87,
+          "longitude": 4.85,
+          "score": 7.8,
           "rating": "Poor"
         },
         {
@@ -938,25 +655,25 @@
           "region": "Zeeland",
           "latitude": 51.55,
           "longitude": 3.65,
-          "score": 5.9,
+          "score": 7.2,
           "rating": "Poor"
         },
         {
           "rank": 9,
-          "location": "Ameland",
-          "region": "Friesland",
-          "latitude": 53.45,
-          "longitude": 5.75,
-          "score": 5.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 10,
           "location": "Oostvaardersplassen",
           "region": "Flevoland",
           "latitude": 52.45,
           "longitude": 5.35,
-          "score": 5.6,
+          "score": 6.9,
+          "rating": "Poor"
+        },
+        {
+          "rank": 10,
+          "location": "Ameland",
+          "region": "Friesland",
+          "latitude": 53.45,
+          "longitude": 5.75,
+          "score": 6.8,
           "rating": "Poor"
         }
       ],
@@ -964,132 +681,415 @@
         "cold_outbreak": false,
         "rapid_temp_drop": false,
         "consecutive_frost_days": 0.0,
-        "temperature_c": 10.0
+        "temperature_c": 9.1
+      }
+    },
+    {
+      "label": "+3 days",
+      "forecast_day": 3,
+      "date": "2026-12-16",
+      "off_season": false,
+      "goose_day_rating": {
+        "score": 8,
+        "rating": "Poor",
+        "component_points": {
+          "activity": 4.35,
+          "rare": 4.04
+        },
+        "historical_percentile": 16.1,
+        "historical_label": "Common Conditions",
+        "historical_rank_text": "Higher than 16% of historical winter days"
+      },
+      "goose_activity": {
+        "score": 6,
+        "category": "Quiet",
+        "probability": 0.062206349206349196,
+        "historical_percentile": 15.8,
+        "historical_label": "Common Conditions",
+        "historical_rank_text": "Higher than 16% of historical winter days"
+      },
+      "rare_goose_potential": {
+        "score": 13,
+        "category": "Low",
+        "rarity_raw": 3.882442039442039,
+        "species_probabilities": {
+          "Lesser White-fronted Goose": 0.08726455026455027,
+          "Red-breasted Goose": 0.09864417989417991,
+          "Snow Goose": 0.16106216931216927,
+          "Ross's Goose": 0.2217420634920635,
+          "Black Brant": 0.15363852813852816
+        },
+        "historical_percentile": 18.6,
+        "historical_label": "Common Conditions",
+        "historical_rank_text": "Higher than 19% of historical winter days"
+      },
+      "european_goose_influx": {
+        "score": 26.3,
+        "historical_percentile": 18.2,
+        "historical_label": "Common Conditions",
+        "historical_rank_text": "Higher than 18% of historical winter days",
+        "species_activity": [
+          {
+            "species": "Lesser White-fronted Goose",
+            "probability": 0.08726455026455027,
+            "activity_score": 8.7,
+            "european_percentile": 10.4,
+            "historical_label": "Common Conditions"
+          },
+          {
+            "species": "Red-breasted Goose",
+            "probability": 0.09864417989417991,
+            "activity_score": 9.9,
+            "european_percentile": 13.2,
+            "historical_label": "Common Conditions"
+          },
+          {
+            "species": "Snow Goose",
+            "probability": 0.16106216931216927,
+            "activity_score": 16.1,
+            "european_percentile": 27.5,
+            "historical_label": "Common Conditions"
+          },
+          {
+            "species": "Ross's Goose",
+            "probability": 0.2217420634920635,
+            "activity_score": 22.2,
+            "european_percentile": 40.8,
+            "historical_label": "Common Conditions"
+          },
+          {
+            "species": "Black Brant",
+            "probability": 0.15363852813852816,
+            "activity_score": 15.4,
+            "european_percentile": 39.5,
+            "historical_label": "Common Conditions"
+          }
+        ],
+        "change_7d_points": -0.5,
+        "change_14d_points": 53.1
+      },
+      "recommendation": {
+        "decision": "STAY HOME",
+        "emoji": "\ud83d\udd34",
+        "reason": "Goose Day Rating 8 < 40"
+      },
+      "target_geese": [
+        {
+          "species": "Ross's Goose",
+          "probability": 0.2217420634920635,
+          "rarity_weight": 8.0,
+          "target_score": 1.773936507936508,
+          "rank": 1
+        },
+        {
+          "species": "Snow Goose",
+          "probability": 0.16106216931216927,
+          "rarity_weight": 5.0,
+          "target_score": 0.8053108465608463,
+          "rank": 2
+        },
+        {
+          "species": "Red-breasted Goose",
+          "probability": 0.09864417989417991,
+          "rarity_weight": 5.0,
+          "target_score": 0.49322089947089953,
+          "rank": 3
+        },
+        {
+          "species": "Black Brant",
+          "probability": 0.15363852813852816,
+          "rarity_weight": 3.0,
+          "target_score": 0.46091558441558445,
+          "rank": 4
+        },
+        {
+          "species": "Lesser White-fronted Goose",
+          "probability": 0.08726455026455027,
+          "rarity_weight": 4.0,
+          "target_score": 0.34905820105820107,
+          "rank": 5
+        }
+      ],
+      "best_regions": [
+        {
+          "rank": 1,
+          "region": "Texel",
+          "score": 9.0,
+          "rating": "Poor",
+          "top_site": "Texel Midden (Oosterend)"
+        },
+        {
+          "rank": 2,
+          "region": "Zeeland",
+          "score": 8.8,
+          "rating": "Poor",
+          "top_site": "Oosterschelde (Neeltje Jans)"
+        },
+        {
+          "rank": 3,
+          "region": "Lauwersmeer",
+          "score": 7.6,
+          "rating": "Poor",
+          "top_site": "Lauwersmeer National Park"
+        },
+        {
+          "rank": 4,
+          "region": "Noord-Holland",
+          "score": 7.2,
+          "rating": "Poor",
+          "top_site": "Anna Paulowna Polder"
+        },
+        {
+          "rank": 5,
+          "region": "Friesland",
+          "score": 6.6,
+          "rating": "Poor",
+          "top_site": "Ameland"
+        },
+        {
+          "rank": 6,
+          "region": "IJsselmeergebied",
+          "score": 6.6,
+          "rating": "Poor",
+          "top_site": "Makkum & Workum coast"
+        },
+        {
+          "rank": 7,
+          "region": "Flevoland",
+          "score": 6.1,
+          "rating": "Poor",
+          "top_site": "Oostvaardersplassen"
+        },
+        {
+          "rank": 8,
+          "region": "Groningen",
+          "score": 5.6,
+          "rating": "Poor",
+          "top_site": "Oldambt & Dollard"
+        }
+      ],
+      "top10_hotspots": [
+        {
+          "rank": 1,
+          "location": "Oosterschelde (Neeltje Jans)",
+          "region": "Zeeland",
+          "latitude": 51.63,
+          "longitude": 3.78,
+          "score": 10.0,
+          "rating": "Poor"
+        },
+        {
+          "rank": 2,
+          "location": "Texel Midden (Oosterend)",
+          "region": "Texel",
+          "latitude": 53.07,
+          "longitude": 4.9,
+          "score": 9.8,
+          "rating": "Poor"
+        },
+        {
+          "rank": 3,
+          "location": "Texel Zuid (Den Hoorn)",
+          "region": "Texel",
+          "latitude": 53.0,
+          "longitude": 4.77,
+          "score": 9.3,
+          "rating": "Poor"
+        },
+        {
+          "rank": 4,
+          "location": "Grevelingen & Schouwen-Duiveland",
+          "region": "Zeeland",
+          "latitude": 51.72,
+          "longitude": 3.95,
+          "score": 9.1,
+          "rating": "Poor"
+        },
+        {
+          "rank": 5,
+          "location": "Lauwersmeer National Park",
+          "region": "Lauwersmeer",
+          "latitude": 53.37,
+          "longitude": 6.2,
+          "score": 9.0,
+          "rating": "Poor"
+        },
+        {
+          "rank": 6,
+          "location": "Texel Noord (Eierland)",
+          "region": "Texel",
+          "latitude": 53.17,
+          "longitude": 4.85,
+          "score": 8.0,
+          "rating": "Poor"
+        },
+        {
+          "rank": 7,
+          "location": "Anna Paulowna Polder",
+          "region": "Noord-Holland",
+          "latitude": 52.87,
+          "longitude": 4.85,
+          "score": 7.9,
+          "rating": "Poor"
+        },
+        {
+          "rank": 8,
+          "location": "Walcheren & Veerse Meer",
+          "region": "Zeeland",
+          "latitude": 51.55,
+          "longitude": 3.65,
+          "score": 7.4,
+          "rating": "Poor"
+        },
+        {
+          "rank": 9,
+          "location": "Oostvaardersplassen",
+          "region": "Flevoland",
+          "latitude": 52.45,
+          "longitude": 5.35,
+          "score": 7.1,
+          "rating": "Poor"
+        },
+        {
+          "rank": 10,
+          "location": "Ameland",
+          "region": "Friesland",
+          "latitude": 53.45,
+          "longitude": 5.75,
+          "score": 7.0,
+          "rating": "Poor"
+        }
+      ],
+      "conditions": {
+        "cold_outbreak": false,
+        "rapid_temp_drop": false,
+        "consecutive_frost_days": 0.0,
+        "temperature_c": 9.9
       }
     },
     {
       "label": "+7 days",
       "forecast_day": 7,
-      "date": "2026-10-20",
+      "date": "2026-12-20",
       "off_season": false,
       "goose_day_rating": {
-        "score": 6,
+        "score": 17,
         "rating": "Poor",
         "component_points": {
-          "activity": 4.43,
-          "rare": 1.83
+          "activity": 13.6,
+          "rare": 3.77
         },
-        "historical_percentile": 10.9,
+        "historical_percentile": 34.2,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 11% of historical winter days"
+        "historical_rank_text": "Higher than 34% of historical winter days"
       },
       "goose_activity": {
-        "score": 6,
+        "score": 19,
         "category": "Quiet",
-        "probability": 0.06329232804232805,
-        "historical_percentile": 16.3,
+        "probability": 0.1943462000962001,
+        "historical_percentile": 44.1,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 16% of historical winter days"
+        "historical_rank_text": "Higher than 44% of historical winter days"
       },
       "rare_goose_potential": {
-        "score": 6,
+        "score": 13,
         "category": "Low",
-        "rarity_raw": 3.3786458633958634,
+        "rarity_raw": 3.821097920597921,
         "species_probabilities": {
-          "Lesser White-fronted Goose": 0.10714021164021166,
-          "Red-breasted Goose": 0.11494576719576716,
-          "Snow Goose": 0.1497883597883598,
-          "Ross's Goose": 0.16811628186628186,
-          "Black Brant": 0.09382804232804234
+          "Lesser White-fronted Goose": 0.10985846560846561,
+          "Red-breasted Goose": 0.10081036556036553,
+          "Snow Goose": 0.13219810744810742,
+          "Ross's Goose": 0.20303306878306887,
+          "Black Brant": 0.19745238095238093
         },
-        "historical_percentile": 10.5,
+        "historical_percentile": 17.9,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 10% of historical winter days"
+        "historical_rank_text": "Higher than 18% of historical winter days"
       },
       "european_goose_influx": {
-        "score": 18.8,
-        "historical_percentile": 9.1,
+        "score": 27.2,
+        "historical_percentile": 19.7,
         "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 9% of historical winter days",
+        "historical_rank_text": "Higher than 20% of historical winter days",
         "species_activity": [
           {
             "species": "Lesser White-fronted Goose",
-            "probability": 0.10714021164021166,
-            "activity_score": 10.7,
-            "european_percentile": 18.9,
+            "probability": 0.10985846560846561,
+            "activity_score": 11.0,
+            "european_percentile": 20.0,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Red-breasted Goose",
-            "probability": 0.11494576719576716,
-            "activity_score": 11.5,
-            "european_percentile": 18.6,
+            "probability": 0.10081036556036553,
+            "activity_score": 10.1,
+            "european_percentile": 14.3,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Snow Goose",
-            "probability": 0.1497883597883598,
-            "activity_score": 15.0,
-            "european_percentile": 24.2,
+            "probability": 0.13219810744810742,
+            "activity_score": 13.2,
+            "european_percentile": 18.7,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Ross's Goose",
-            "probability": 0.16811628186628186,
-            "activity_score": 16.8,
-            "european_percentile": 14.8,
+            "probability": 0.20303306878306887,
+            "activity_score": 20.3,
+            "european_percentile": 30.9,
             "historical_label": "Common Conditions"
           },
           {
             "species": "Black Brant",
-            "probability": 0.09382804232804234,
-            "activity_score": 9.4,
-            "european_percentile": 17.5,
-            "historical_label": "Common Conditions"
+            "probability": 0.19745238095238093,
+            "activity_score": 19.7,
+            "european_percentile": 52.2,
+            "historical_label": "Above Average"
           }
         ],
-        "change_7d_points": -15.1,
-        "change_14d_points": -0.4
+        "change_7d_points": -0.5,
+        "change_14d_points": 53.1
       },
       "recommendation": {
         "decision": "STAY HOME",
         "emoji": "\ud83d\udd34",
-        "reason": "Goose Day Rating 6 < 40"
+        "reason": "Goose Day Rating 17 < 40"
       },
       "target_geese": [
         {
           "species": "Ross's Goose",
-          "probability": 0.16811628186628186,
+          "probability": 0.20303306878306887,
           "rarity_weight": 8.0,
-          "target_score": 1.3449302549302549,
+          "target_score": 1.624264550264551,
           "rank": 1
         },
         {
           "species": "Snow Goose",
-          "probability": 0.1497883597883598,
+          "probability": 0.13219810744810742,
           "rarity_weight": 5.0,
-          "target_score": 0.748941798941799,
+          "target_score": 0.6609905372405371,
           "rank": 2
         },
         {
-          "species": "Red-breasted Goose",
-          "probability": 0.11494576719576716,
-          "rarity_weight": 5.0,
-          "target_score": 0.5747288359788358,
+          "species": "Black Brant",
+          "probability": 0.19745238095238093,
+          "rarity_weight": 3.0,
+          "target_score": 0.5923571428571428,
           "rank": 3
         },
         {
-          "species": "Lesser White-fronted Goose",
-          "probability": 0.10714021164021166,
-          "rarity_weight": 4.0,
-          "target_score": 0.42856084656084664,
+          "species": "Red-breasted Goose",
+          "probability": 0.10081036556036553,
+          "rarity_weight": 5.0,
+          "target_score": 0.5040518278018277,
           "rank": 4
         },
         {
-          "species": "Black Brant",
-          "probability": 0.09382804232804234,
-          "rarity_weight": 3.0,
-          "target_score": 0.28148412698412706,
+          "species": "Lesser White-fronted Goose",
+          "probability": 0.10985846560846561,
+          "rarity_weight": 4.0,
+          "target_score": 0.43943386243386245,
           "rank": 5
         }
       ],
@@ -1097,56 +1097,56 @@
         {
           "rank": 1,
           "region": "Texel",
-          "score": 6.9,
+          "score": 19.2,
           "rating": "Poor",
           "top_site": "Texel Midden (Oosterend)"
         },
         {
           "rank": 2,
           "region": "Zeeland",
-          "score": 6.6,
+          "score": 18.5,
           "rating": "Poor",
           "top_site": "Oosterschelde (Neeltje Jans)"
         },
         {
           "rank": 3,
           "region": "Lauwersmeer",
-          "score": 5.7,
+          "score": 16.0,
           "rating": "Poor",
           "top_site": "Lauwersmeer National Park"
         },
         {
           "rank": 4,
           "region": "Noord-Holland",
-          "score": 5.5,
+          "score": 15.3,
           "rating": "Poor",
           "top_site": "Anna Paulowna Polder"
         },
         {
           "rank": 5,
           "region": "IJsselmeergebied",
-          "score": 5.0,
+          "score": 13.9,
           "rating": "Poor",
-          "top_site": "Hoorn & Enkhuizen (Markermeer)"
+          "top_site": "Wieringermeer"
         },
         {
           "rank": 6,
           "region": "Friesland",
-          "score": 4.8,
+          "score": 13.3,
           "rating": "Poor",
           "top_site": "Ameland"
         },
         {
           "rank": 7,
           "region": "Flevoland",
-          "score": 4.7,
+          "score": 13.3,
           "rating": "Poor",
           "top_site": "Oostvaardersplassen"
         },
         {
           "rank": 8,
           "region": "Groningen",
-          "score": 4.3,
+          "score": 11.9,
           "rating": "Poor",
           "top_site": "Oldambt & Dollard"
         }
@@ -1158,7 +1158,7 @@
           "region": "Zeeland",
           "latitude": 51.63,
           "longitude": 3.78,
-          "score": 7.4,
+          "score": 20.6,
           "rating": "Poor"
         },
         {
@@ -1167,7 +1167,7 @@
           "region": "Texel",
           "latitude": 53.07,
           "longitude": 4.9,
-          "score": 7.4,
+          "score": 20.6,
           "rating": "Poor"
         },
         {
@@ -1176,7 +1176,7 @@
           "region": "Texel",
           "latitude": 53.0,
           "longitude": 4.77,
-          "score": 7.0,
+          "score": 19.7,
           "rating": "Poor"
         },
         {
@@ -1185,7 +1185,7 @@
           "region": "Zeeland",
           "latitude": 51.72,
           "longitude": 3.95,
-          "score": 6.8,
+          "score": 19.0,
           "rating": "Poor"
         },
         {
@@ -1194,7 +1194,7 @@
           "region": "Lauwersmeer",
           "latitude": 53.37,
           "longitude": 6.2,
-          "score": 6.6,
+          "score": 18.4,
           "rating": "Poor"
         },
         {
@@ -1203,7 +1203,7 @@
           "region": "Texel",
           "latitude": 53.17,
           "longitude": 4.85,
-          "score": 6.2,
+          "score": 17.3,
           "rating": "Poor"
         },
         {
@@ -1212,25 +1212,25 @@
           "region": "Noord-Holland",
           "latitude": 52.87,
           "longitude": 4.85,
-          "score": 5.9,
+          "score": 16.2,
           "rating": "Poor"
         },
         {
           "rank": 8,
-          "location": "Oostvaardersplassen",
-          "region": "Flevoland",
-          "latitude": 52.45,
-          "longitude": 5.35,
-          "score": 5.6,
-          "rating": "Poor"
-        },
-        {
-          "rank": 9,
           "location": "Walcheren & Veerse Meer",
           "region": "Zeeland",
           "latitude": 51.55,
           "longitude": 3.65,
-          "score": 5.6,
+          "score": 15.8,
+          "rating": "Poor"
+        },
+        {
+          "rank": 9,
+          "location": "Oostvaardersplassen",
+          "region": "Flevoland",
+          "latitude": 52.45,
+          "longitude": 5.35,
+          "score": 15.7,
           "rating": "Poor"
         },
         {
@@ -1239,7 +1239,7 @@
           "region": "Noord-Holland",
           "latitude": 52.5,
           "longitude": 4.85,
-          "score": 5.4,
+          "score": 15.1,
           "rating": "Poor"
         }
       ],
@@ -1247,191 +1247,191 @@
         "cold_outbreak": false,
         "rapid_temp_drop": false,
         "consecutive_frost_days": 0.0,
-        "temperature_c": 9.6
+        "temperature_c": 5.7
       }
     },
     {
       "label": "+14 days",
       "forecast_day": 14,
-      "date": "2026-10-27",
+      "date": "2026-12-27",
       "off_season": false,
       "goose_day_rating": {
-        "score": 14,
-        "rating": "Poor",
+        "score": 64,
+        "rating": "Good",
         "component_points": {
-          "activity": 8.65,
-          "rare": 5.58
+          "activity": 36.29,
+          "rare": 27.54
         },
-        "historical_percentile": 29.4,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 29% of historical winter days"
+        "historical_percentile": 93.5,
+        "historical_label": "Exceptional",
+        "historical_rank_text": "Higher than 93% of historical winter days"
       },
       "goose_activity": {
-        "score": 12,
-        "category": "Quiet",
-        "probability": 0.12354232804232801,
-        "historical_percentile": 32.3,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 32% of historical winter days"
+        "score": 52,
+        "category": "Good",
+        "probability": 0.5184591149591151,
+        "historical_percentile": 90.4,
+        "historical_label": "Exceptional",
+        "historical_rank_text": "Higher than 90% of historical winter days"
       },
       "rare_goose_potential": {
-        "score": 19,
-        "category": "Low",
-        "rarity_raw": 4.234866762866762,
+        "score": 92,
+        "category": "Exceptional",
+        "rarity_raw": 9.246843915343915,
         "species_probabilities": {
-          "Lesser White-fronted Goose": 0.18616053391053383,
-          "Red-breasted Goose": 0.1500268157768158,
-          "Snow Goose": 0.1378506493506493,
-          "Ross's Goose": 0.19574603174603175,
-          "Black Brant": 0.16162301587301584
+          "Lesser White-fronted Goose": 0.22271825396825393,
+          "Red-breasted Goose": 0.39676455026455043,
+          "Snow Goose": 0.28718915343915336,
+          "Ross's Goose": 0.42753174603174593,
+          "Black Brant": 0.5053161375661375
         },
-        "historical_percentile": 25.1,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 25% of historical winter days"
+        "historical_percentile": 92.5,
+        "historical_label": "Exceptional",
+        "historical_rank_text": "Higher than 92% of historical winter days"
       },
       "european_goose_influx": {
-        "score": 33.5,
-        "historical_percentile": 28.1,
-        "historical_label": "Common Conditions",
-        "historical_rank_text": "Higher than 28% of historical winter days",
+        "score": 80.8,
+        "historical_percentile": 89.3,
+        "historical_label": "Strong",
+        "historical_rank_text": "Higher than 89% of historical winter days",
         "species_activity": [
           {
             "species": "Lesser White-fronted Goose",
-            "probability": 0.18616053391053383,
-            "activity_score": 18.6,
-            "european_percentile": 48.6,
-            "historical_label": "Common Conditions"
+            "probability": 0.22271825396825393,
+            "activity_score": 22.3,
+            "european_percentile": 56.3,
+            "historical_label": "Above Average"
           },
           {
             "species": "Red-breasted Goose",
-            "probability": 0.1500268157768158,
-            "activity_score": 15.0,
-            "european_percentile": 30.1,
-            "historical_label": "Common Conditions"
+            "probability": 0.39676455026455043,
+            "activity_score": 39.7,
+            "european_percentile": 92.1,
+            "historical_label": "Exceptional"
           },
           {
             "species": "Snow Goose",
-            "probability": 0.1378506493506493,
-            "activity_score": 13.8,
-            "european_percentile": 20.2,
-            "historical_label": "Common Conditions"
+            "probability": 0.28718915343915336,
+            "activity_score": 28.7,
+            "european_percentile": 63.7,
+            "historical_label": "Above Average"
           },
           {
             "species": "Ross's Goose",
-            "probability": 0.19574603174603175,
-            "activity_score": 19.6,
-            "european_percentile": 26.7,
-            "historical_label": "Common Conditions"
+            "probability": 0.42753174603174593,
+            "activity_score": 42.8,
+            "european_percentile": 99.2,
+            "historical_label": "Historic"
           },
           {
             "species": "Black Brant",
-            "probability": 0.16162301587301584,
-            "activity_score": 16.2,
-            "european_percentile": 41.9,
-            "historical_label": "Common Conditions"
+            "probability": 0.5053161375661375,
+            "activity_score": 50.5,
+            "european_percentile": 92.7,
+            "historical_label": "Exceptional"
           }
         ],
-        "change_7d_points": -15.1,
-        "change_14d_points": -0.4
+        "change_7d_points": -0.5,
+        "change_14d_points": 53.1
       },
       "recommendation": {
-        "decision": "STAY HOME",
-        "emoji": "\ud83d\udd34",
-        "reason": "Goose Day Rating 14 < 40"
+        "decision": "GO",
+        "emoji": "\ud83d\udfe2",
+        "reason": "Rare Goose Potential 92 >= 80"
       },
       "target_geese": [
         {
           "species": "Ross's Goose",
-          "probability": 0.19574603174603175,
+          "probability": 0.42753174603174593,
           "rarity_weight": 8.0,
-          "target_score": 1.565968253968254,
+          "target_score": 3.4202539682539674,
           "rank": 1
         },
         {
           "species": "Red-breasted Goose",
-          "probability": 0.1500268157768158,
+          "probability": 0.39676455026455043,
           "rarity_weight": 5.0,
-          "target_score": 0.7501340788840789,
+          "target_score": 1.9838227513227522,
           "rank": 2
         },
         {
-          "species": "Lesser White-fronted Goose",
-          "probability": 0.18616053391053383,
-          "rarity_weight": 4.0,
-          "target_score": 0.7446421356421353,
+          "species": "Black Brant",
+          "probability": 0.5053161375661375,
+          "rarity_weight": 3.0,
+          "target_score": 1.5159484126984124,
           "rank": 3
         },
         {
           "species": "Snow Goose",
-          "probability": 0.1378506493506493,
+          "probability": 0.28718915343915336,
           "rarity_weight": 5.0,
-          "target_score": 0.6892532467532465,
+          "target_score": 1.4359457671957667,
           "rank": 4
         },
         {
-          "species": "Black Brant",
-          "probability": 0.16162301587301584,
-          "rarity_weight": 3.0,
-          "target_score": 0.4848690476190475,
+          "species": "Lesser White-fronted Goose",
+          "probability": 0.22271825396825393,
+          "rarity_weight": 4.0,
+          "target_score": 0.8908730158730157,
           "rank": 5
         }
       ],
       "best_regions": [
         {
           "rank": 1,
-          "region": "Texel",
-          "score": 15.5,
-          "rating": "Poor",
-          "top_site": "Texel Midden (Oosterend)"
+          "region": "Zeeland",
+          "score": 77.3,
+          "rating": "Excellent",
+          "top_site": "Oosterschelde (Neeltje Jans)"
         },
         {
           "rank": 2,
-          "region": "Zeeland",
-          "score": 15.0,
-          "rating": "Poor",
-          "top_site": "Oosterschelde (Neeltje Jans)"
+          "region": "Texel",
+          "score": 72.6,
+          "rating": "Excellent",
+          "top_site": "Texel Midden (Oosterend)"
         },
         {
           "rank": 3,
           "region": "Lauwersmeer",
-          "score": 12.9,
-          "rating": "Poor",
+          "score": 54.9,
+          "rating": "Good",
           "top_site": "Lauwersmeer National Park"
         },
         {
           "rank": 4,
           "region": "Noord-Holland",
-          "score": 12.3,
-          "rating": "Poor",
+          "score": 54.9,
+          "rating": "Good",
           "top_site": "Anna Paulowna Polder"
         },
         {
           "rank": 5,
-          "region": "IJsselmeergebied",
-          "score": 11.2,
-          "rating": "Poor",
-          "top_site": "Makkum & Workum coast"
-        },
-        {
-          "rank": 6,
           "region": "Friesland",
-          "score": 11.0,
-          "rating": "Poor",
+          "score": 49.6,
+          "rating": "Fair",
           "top_site": "Ameland"
         },
         {
+          "rank": 6,
+          "region": "IJsselmeergebied",
+          "score": 45.2,
+          "rating": "Fair",
+          "top_site": "Makkum & Workum coast"
+        },
+        {
           "rank": 7,
-          "region": "Flevoland",
-          "score": 10.5,
-          "rating": "Poor",
-          "top_site": "Oostvaardersplassen"
+          "region": "Groningen",
+          "score": 42.8,
+          "rating": "Fair",
+          "top_site": "Pieterburen & Noordpolder"
         },
         {
           "rank": 8,
-          "region": "Groningen",
-          "score": 9.6,
-          "rating": "Poor",
-          "top_site": "Oldambt & Dollard"
+          "region": "Flevoland",
+          "score": 42.1,
+          "rating": "Fair",
+          "top_site": "Oostvaardersplassen"
         }
       ],
       "top10_hotspots": [
@@ -1441,44 +1441,44 @@
           "region": "Zeeland",
           "latitude": 51.63,
           "longitude": 3.78,
-          "score": 16.9,
-          "rating": "Poor"
+          "score": 87.4,
+          "rating": "Major Goose Day"
         },
         {
           "rank": 2,
-          "location": "Texel Midden (Oosterend)",
-          "region": "Texel",
-          "latitude": 53.07,
-          "longitude": 4.9,
-          "score": 16.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 3,
-          "location": "Texel Zuid (Den Hoorn)",
-          "region": "Texel",
-          "latitude": 53.0,
-          "longitude": 4.77,
-          "score": 15.9,
-          "rating": "Poor"
-        },
-        {
-          "rank": 4,
           "location": "Grevelingen & Schouwen-Duiveland",
           "region": "Zeeland",
           "latitude": 51.72,
           "longitude": 3.95,
-          "score": 15.4,
-          "rating": "Poor"
+          "score": 79.5,
+          "rating": "Excellent"
+        },
+        {
+          "rank": 3,
+          "location": "Texel Midden (Oosterend)",
+          "region": "Texel",
+          "latitude": 53.07,
+          "longitude": 4.9,
+          "score": 78.5,
+          "rating": "Excellent"
+        },
+        {
+          "rank": 4,
+          "location": "Texel Zuid (Den Hoorn)",
+          "region": "Texel",
+          "latitude": 53.0,
+          "longitude": 4.77,
+          "score": 74.7,
+          "rating": "Excellent"
         },
         {
           "rank": 5,
-          "location": "Lauwersmeer National Park",
-          "region": "Lauwersmeer",
-          "latitude": 53.37,
-          "longitude": 6.2,
-          "score": 15.1,
-          "rating": "Poor"
+          "location": "Walcheren & Veerse Meer",
+          "region": "Zeeland",
+          "latitude": 51.55,
+          "longitude": 3.65,
+          "score": 65.1,
+          "rating": "Good"
         },
         {
           "rank": 6,
@@ -1486,51 +1486,51 @@
           "region": "Texel",
           "latitude": 53.17,
           "longitude": 4.85,
-          "score": 13.8,
-          "rating": "Poor"
+          "score": 64.7,
+          "rating": "Good"
         },
         {
           "rank": 7,
+          "location": "Lauwersmeer National Park",
+          "region": "Lauwersmeer",
+          "latitude": 53.37,
+          "longitude": 6.2,
+          "score": 64.6,
+          "rating": "Good"
+        },
+        {
+          "rank": 8,
+          "location": "Zuid-Beveland (Kapelle)",
+          "region": "Zeeland",
+          "latitude": 51.47,
+          "longitude": 4.0,
+          "score": 60.3,
+          "rating": "Good"
+        },
+        {
+          "rank": 9,
           "location": "Anna Paulowna Polder",
           "region": "Noord-Holland",
           "latitude": 52.87,
           "longitude": 4.85,
-          "score": 13.4,
-          "rating": "Poor"
-        },
-        {
-          "rank": 8,
-          "location": "Walcheren & Veerse Meer",
-          "region": "Zeeland",
-          "latitude": 51.55,
-          "longitude": 3.65,
-          "score": 12.7,
-          "rating": "Poor"
-        },
-        {
-          "rank": 9,
-          "location": "Oostvaardersplassen",
-          "region": "Flevoland",
-          "latitude": 52.45,
-          "longitude": 5.35,
-          "score": 12.3,
-          "rating": "Poor"
+          "score": 60.2,
+          "rating": "Good"
         },
         {
           "rank": 10,
-          "location": "Wormer- en Jisperveld",
-          "region": "Noord-Holland",
-          "latitude": 52.5,
-          "longitude": 4.85,
-          "score": 11.9,
-          "rating": "Poor"
+          "location": "Verdronken Land van Saeftinghe",
+          "region": "Zeeland",
+          "latitude": 51.35,
+          "longitude": 4.2,
+          "score": 55.0,
+          "rating": "Good"
         }
       ],
       "conditions": {
-        "cold_outbreak": false,
+        "cold_outbreak": true,
         "rapid_temp_drop": false,
         "consecutive_frost_days": 0.0,
-        "temperature_c": 10.2
+        "temperature_c": 1.6
       }
     }
   ]
