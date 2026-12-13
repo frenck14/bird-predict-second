@@ -1133,6 +1133,76 @@ def test_dashboard_uses_product_values_and_compares_forecast_dates(tmp_path: Pat
     assert not any("demo" in c.lower() for c in captions)
 
 
+def test_dashboard_uses_newer_forecasts_when_run_metadata_is_stale(tmp_path: Path) -> None:
+    forecast_dates = pd.date_range("2026-12-14", periods=14)
+    _write_json(tmp_path / "run.json", {
+        "generated_at": "2026-11-24T10:29:34+00:00",
+        "forecast_start": "2026-11-25",
+        "weather_source": "test",
+        "seawatch_day_rating": {"generated_at": "2026-11-24T10:20:00+00:00"},
+        "goose_module": {"status": "skipped"},
+        "atlantic_vagrancy": {"species_layers": [{
+            "species": "Atlantic Bird", "slug": "atlantic_bird", "status": "OK",
+        }]},
+        "eastern_hotspots": {"species_layers": []},
+    })
+    for name in ("eastern", "atlantic", "seabird"):
+        pd.DataFrame({
+            "date": forecast_dates,
+            "probability": [0.1] * 14,
+            "risk_level": ["LOW"] * 14,
+        }).to_csv(tmp_path / f"{name}.csv", index=False)
+    pd.DataFrame({
+        "date": forecast_dates,
+        "forecast_probability": [0.21] * 14,
+    }).to_csv(tmp_path / "atlantic_bird.csv", index=False)
+    _write_json(tmp_path / "rating.json", {
+        "generated_at": "2026-12-13T14:22:32+00:00",
+        "horizons": [{
+            "date": "2026-12-14", "score": 70, "rating": "Good",
+            "best_coast": {"coast": "North Holland"},
+            "component_points": {"Sooty Shearwater": 6},
+        }],
+    })
+    _write_json(tmp_path / "goose.json", {
+        "generated_at": "2026-12-13T14:22:36+00:00",
+        "horizons": [
+            {"date": "2026-12-14", "goose_day_rating": {"score": 30, "rating": "Fair"}},
+            {"date": "2026-12-13", "goose_day_rating": {"score": 25, "rating": "Fair"}},
+        ],
+    })
+    pd.DataFrame([
+        {"date": "2026-12-13", "score": 60},
+        {"date": "2026-12-14", "score": 70},
+    ]).to_csv(tmp_path / "rating.csv", index=False)
+    _write_json(tmp_path / "support.json", {
+        "horizons": [{
+            "date": "2026-12-14",
+            "best_dutch_locations": [{"location": "Texel"}],
+        }],
+    })
+    _write_json(tmp_path / "boi.json", {
+        "horizons": [{
+            "date": "2026-11-25",
+            "best_hotspots": ["Fair Isle"],
+            "target_species": ["Test Bird"],
+        }],
+    })
+    at = AppTest.from_function(
+        _dashboard_script, args=(str(tmp_path), True), default_timeout=30
+    ).run()
+    assert not at.exception
+    metrics = {metric.label: metric.value for metric in at.metric}
+    assert metrics["🌏 Eastern Vagrant Watch"] == "10.0/100"
+    assert metrics["🔥 Atlantic Vagrant Watch"] == "21.0/100"
+    assert metrics["🌊 Seawatch Day Rating"] == "70.0/100"
+    assert metrics["🪿 Goose Forecast"] == "30/100"
+    assert not any(
+        "Forecast data is unavailable until the next scheduled run." in str(item.value)
+        for item in at.markdown
+    )
+
+
 def test_dashboard_does_not_show_forecasts_without_run_metadata(tmp_path: Path) -> None:
     _write_json(tmp_path / "rating.json", {"horizons": [{"score": 99}]})
     _write_json(tmp_path / "boi.json", {"horizons": [{

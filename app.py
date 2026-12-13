@@ -2398,25 +2398,57 @@ def dashboard_previous_day(
     return f"{(float(current.iloc[0]) - float(previous.iloc[0])) * scale:+.1f} {unit} vs previous forecast day"
 
 
-def dashboard_product_horizon(
-    path: Path, metadata: dict, product: str
-) -> dict | None:
-    product_metadata = metadata.get(product, {})
-    if product_metadata.get("status") == "skipped":
+def dashboard_forecast_date(
+    frame: pd.DataFrame | None, expected: pd.Timestamp | None
+) -> pd.Timestamp | None:
+    if frame is None:
         return None
+    dates = frame["date"].dropna().sort_values().unique()
+    if not len(dates):
+        return None
+    first_date = pd.Timestamp(dates[0]).normalize()
+    if expected is None:
+        return first_date
+    expected = pd.Timestamp(expected).normalize()
+    if frame["date"].eq(expected).any():
+        return expected
+    return first_date if first_date > expected else None
+
+
+def dashboard_product_horizon(
+    path: Path, metadata: dict, product: str | None = None
+) -> dict | None:
     document = read_output(path)
     if document is None:
-        return None
-    generated_at = product_metadata.get("generated_at")
-    if generated_at and document.get("generated_at") != generated_at:
         return None
     horizons = document.get("horizons", [])
     if not horizons:
         raise ValueError(f"No forecast horizons in {path}.")
     horizon = horizons[0]
+    product_metadata = metadata.get(product, {}) if product else {}
     start = metadata.get("forecast_start")
+    document_generated_at = document.get("generated_at")
+    run_generated_at = metadata.get("generated_at")
+    if document_generated_at and run_generated_at:
+        newer_than_run = pd.to_datetime(
+            document_generated_at, utc=True
+        ) > pd.to_datetime(run_generated_at, utc=True)
+    else:
+        newer_than_run = bool(
+            start
+            and pd.Timestamp(horizon["date"]).normalize()
+            > pd.Timestamp(start).normalize()
+        )
+    if not newer_than_run:
+        if product_metadata.get("status") == "skipped":
+            return None
+        generated_at = product_metadata.get("generated_at")
+        if generated_at and document_generated_at != generated_at:
+            return None
     if start and horizon["date"] != start:
-        return None
+        horizon_date = pd.Timestamp(horizon["date"]).normalize()
+        if not newer_than_run or horizon_date <= pd.Timestamp(start).normalize():
+            return None
     return horizon
 
 
@@ -2428,22 +2460,16 @@ def show_dashboard() -> None:
     eastern = read_forecast(EASTERN_FORECAST_FILE) if ready else None
     atlantic = read_forecast(ATLANTIC_FORECAST_FILE) if ready else None
     expected = pd.Timestamp(metadata["forecast_start"]) if metadata is not None and metadata.get("forecast_start") else None
-    if expected is not None:
-        if eastern is not None and not eastern["date"].eq(expected).any():
-            eastern = None
-        if atlantic is not None and not atlantic["date"].eq(expected).any():
-            atlantic = None
+    eastern_date = dashboard_forecast_date(eastern, expected)
+    atlantic_date = dashboard_forecast_date(atlantic, expected)
+    if eastern_date is None:
+        eastern = None
+    if atlantic_date is None:
+        atlantic = None
     rating = dashboard_product_horizon(RATING_JSON_OUTPUT, metadata, "seawatch_day_rating") if metadata is not None else None
     goose = dashboard_product_horizon(GOOSE_JSON_OUTPUT, metadata, "goose_module") if metadata is not None else None
-    support = first_horizon(DECISION_SUPPORT_FILE) if ready else None
-    opportunity = first_horizon(BOI_JSON) if ready else None
-    if metadata is not None and metadata.get("forecast_start"):
-        if support and support.get("date") != metadata["forecast_start"]:
-            support = None
-        if opportunity and opportunity.get("date") != metadata["forecast_start"]:
-            opportunity = None
-    eastern_date = (expected if expected is not None else eastern["date"].min()) if eastern is not None else None
-    atlantic_date = (expected if expected is not None else atlantic["date"].min()) if atlantic is not None else None
+    support = dashboard_product_horizon(DECISION_SUPPORT_FILE, metadata) if metadata is not None else None
+    opportunity = dashboard_product_horizon(BOI_JSON, metadata) if metadata is not None else None
     eastern_leader = dashboard_species_leader(metadata, "Eastern", eastern_date) if metadata is not None and eastern_date is not None else None
     atlantic_leader = dashboard_species_leader(metadata, "Atlantic", atlantic_date) if metadata is not None and atlantic_date is not None else None
 
@@ -2579,14 +2605,13 @@ def show_dashboard() -> None:
             st.metric(label, value)
             st.caption(note)
     changes = []
-    for label, frame, column, scale in (
-        ("Eastern Vagrant Watch", eastern, "probability", 100),
-        ("Atlantic Vagrant Watch", atlantic, "probability", 100),
-        ("Seawatch Forecast", rating_frame, "score", 1),
+    for label, frame, column, scale, first_date in (
+        ("Eastern Vagrant Watch", eastern, "probability", 100, eastern_date),
+        ("Atlantic Vagrant Watch", atlantic, "probability", 100, atlantic_date),
+        ("Seawatch Forecast", rating_frame, "score", 1, rating_date),
     ):
-        if frame is None:
+        if frame is None or first_date is None:
             continue
-        first_date = expected if expected is not None else frame["date"].min()
         if not frame["date"].eq(first_date).any():
             continue
         start = frame.loc[frame["date"].eq(first_date), column]
@@ -4427,18 +4452,38 @@ def main() -> None:
     )
     metadata = read_last_run()
     if metadata:
-        st.sidebar.caption(
-            f"Last run: {metadata['generated_at']} · Source: {metadata['weather_source']}"
-        )
         reference_forecast = read_forecast(EASTERN_FORECAST_FILE)
         if reference_forecast is not None:
             first_date = reference_forecast["date"].min().date()
+            metadata_start = (
+                pd.Timestamp(metadata["forecast_start"]).date()
+                if metadata.get("forecast_start") else None
+            )
+            if metadata_start is not None and first_date > metadata_start:
+                st.sidebar.caption(
+                    f"Run metadata last updated: {metadata['generated_at']} · "
+                    f"Source: {metadata.get('weather_source', 'unknown')}"
+                )
+                st.sidebar.warning(
+                    f"Published forecasts start {first_date}; run metadata is older. "
+                    "The dashboard is using the published forecast files."
+                )
+            else:
+                st.sidebar.caption(
+                    f"Last run: {metadata['generated_at']} · "
+                    f"Source: {metadata.get('weather_source', 'unknown')}"
+                )
             today = pd.Timestamp.now(tz="Europe/Amsterdam").date()
             if first_date < today:
                 st.sidebar.warning(
                     f"The first forecast date is {first_date}; these outputs may be stale. "
                     "The scheduled workflow will refresh them."
                 )
+        else:
+            st.sidebar.caption(
+                f"Last run: {metadata['generated_at']} · "
+                f"Source: {metadata.get('weather_source', 'unknown')}"
+            )
     else:
         st.sidebar.info("No operational forecast run recorded.")
     pages[selected]()
