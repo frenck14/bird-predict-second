@@ -11,21 +11,24 @@ import app
 
 
 class LocationDashboardTests(unittest.TestCase):
-    def test_transient_gbif_failure_is_reported_without_marking_run_successful(self) -> None:
+    def test_main_uses_scheduled_outputs_without_live_update_action(self) -> None:
         with (
-            patch.object(
-                app, "run_daily_forecast", side_effect=app.GBIFError("timeout")
-            ),
-            patch.object(app.st, "spinner"),
-            patch.object(app.st.sidebar, "error") as show_error,
-            patch.object(app.st.sidebar, "success") as show_success,
-            patch.object(app.LOGGER, "exception") as log_exception,
+            patch.object(app.st, "set_page_config"),
+            patch.object(app.st.sidebar, "title"),
+            patch.object(app.st.sidebar, "radio", return_value="🏠 Dashboard"),
+            patch.object(app.st.sidebar, "divider"),
+            patch.object(app.st.sidebar, "button") as update_button,
+            patch.object(app.st.sidebar, "caption") as caption,
+            patch.object(app.st.sidebar, "info"),
+            patch.object(app, "read_last_run", return_value=None),
+            patch.object(app, "show_dashboard") as show_dashboard,
         ):
-            app._run_daily_forecast_from_ui()
+            app.main()
 
-        show_error.assert_called_once()
-        show_success.assert_not_called()
-        log_exception.assert_called_once()
+        update_button.assert_not_called()
+        caption.assert_called_once()
+        self.assertIn("refreshed daily", caption.call_args.args[0])
+        show_dashboard.assert_called_once()
 
     def test_nearest_location_name_uses_nearest_reference_town(self) -> None:
         self.assertEqual(

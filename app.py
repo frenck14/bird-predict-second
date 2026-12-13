@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import logging
 from datetime import date, timedelta
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
@@ -18,7 +17,6 @@ from src.atmospheric_indices import (
     SignalScore,
     calculate_atmospheric_indices,
 )
-from src.build_atlantic_vagrancy_dataset import GBIFError
 from src.forecast_atlantic_locations import (
     ATLANTIC_LOCATION_FORECAST_FILE,
     LOCATION_MAP_FILE as ATLANTIC_LOCATION_MAP_FILE,
@@ -61,7 +59,7 @@ from src.next_dutch_firsts import (
 )
 from src.next_dutch_firsts_probability_dashboard import ProbabilityDashboard
 from src.predict_yellow_browed import load_weather_forecast, risk_category
-from src.run_daily_forecast import RUN_METADATA, run_daily_forecast
+from src.run_daily_forecast import RUN_METADATA
 from src.seabird_decision_support import (
     DECISION_SUPPORT_FILE,
     confidence_label,
@@ -116,7 +114,6 @@ from src.seabird_validation import (
 
 
 ROOT = Path(__file__).resolve().parent
-LOGGER = logging.getLogger(__name__)
 FORECAST_FILE = ROOT / "outputs/yellow_browed_forecast.csv"
 LOCATION_FORECAST_FILE = ROOT / "outputs/yellow_browed_location_forecast.csv"
 PLOT_FILE = ROOT / "outputs/yellow_browed_forecast.png"
@@ -363,8 +360,8 @@ def show_location_forecasts() -> None:
     )
     if not LOCATION_FORECAST_FILE.is_file():
         st.info(
-            "No location forecast is available yet. Run the forecast to "
-            "retrieve GBIF coordinates and generate the grid-cell outlook."
+            "No location forecast is available yet. The scheduled forecast "
+            "run generates this grid-cell outlook."
         )
         return
 
@@ -387,7 +384,7 @@ def show_location_forecasts() -> None:
     if missing:
         raise ValueError(
             "Location forecast file is missing columns: "
-            f"{sorted(missing)}. Run the forecast again."
+            f"{sorted(missing)}. The next scheduled forecast run will regenerate it."
         )
     dates = sorted(location_forecast["date"].dropna().dt.date.unique())
     if not dates:
@@ -584,7 +581,8 @@ def show_atlantic_location_forecasts(
     )
     if not path.is_file():
         st.info(
-            f"No {layer} hotspot forecast is available yet. Run the forecast."
+            f"No {layer} hotspot forecast is available yet. It will be available "
+            "after the next scheduled forecast run."
         )
         return
     frame = pd.read_csv(path, parse_dates=["date"])
@@ -761,7 +759,10 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
         return
     frame, label = eastern_hotspot_frame(selection)
     if frame is None:
-        st.info(f"No {label} hotspot forecast is available yet. Run the forecast.")
+        st.info(
+            f"No {label} hotspot forecast is available yet. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     st.caption(
         "Cell index score = Eastern Vagrant Watch score x species suitability "
@@ -886,7 +887,10 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
 def show_eastern_target_species() -> None:
     st.subheader("🎯 Eastern Target Species")
     if not EASTERN_TARGET_SPECIES_CSV.is_file():
-        st.info("No Eastern target species are available yet. Run the forecast.")
+        st.info(
+            "No Eastern target species are available yet. They will be available "
+            "after the next scheduled forecast run."
+        )
         return
     frame = pd.read_csv(EASTERN_TARGET_SPECIES_CSV)
     st.caption(
@@ -938,7 +942,10 @@ def show_eastern_target_species() -> None:
 def show_birding_opportunity_index() -> None:
     st.header("🎯 Birding Opportunity Index")
     if not BOI_JSON.is_file():
-        st.info("No Birding Opportunity Index is available yet. Run the forecast.")
+        st.info(
+            "No Birding Opportunity Index is available yet. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     document = json.loads(BOI_JSON.read_text(encoding="utf-8"))
     horizons = {int(h["horizon_days"]): h for h in document["horizons"]}
@@ -1049,7 +1056,10 @@ def show_seabird_decision_support() -> None:
             show_seabird_species_detail(selected_product, support)
         return
     if support is None:
-        st.info("No seawatching decision support yet. Run the forecast.")
+        st.info(
+            "No seawatching decision support is available yet. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     horizons = support["horizons"]
     st.caption(
@@ -1216,7 +1226,10 @@ def show_seabird_species_detail(
         )
         st.caption("Change compares forecast dates, not revisions to an earlier forecast.")
     if support is None:
-        st.info("Seabird weather and international site support is unavailable. Run the forecast.")
+        st.info(
+            "Seabird weather and international site support is unavailable. "
+            "It will be available after the next scheduled forecast run."
+        )
     else:
         show_seabird_species_product(species, support, dutch_recommendations=True)
 
@@ -1228,7 +1241,10 @@ def show_seabird_species_product(
     forecast_path = paths["forecast"]
     location_path = paths["location"]
     if not forecast_path.is_file() or not location_path.is_file():
-        st.info(f"No forecast is available yet for {species}. Run the daily forecast.")
+        st.info(
+            f"No forecast is available yet for {species}. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     forecast = pd.read_csv(forecast_path, parse_dates=["date"])
     locations = pd.read_csv(location_path, parse_dates=["date"])
@@ -1441,7 +1457,10 @@ def show_seawatch_day_rating() -> None:
     st.subheader("🔥 Seawatch Day Rating")
     if not RATING_JSON_OUTPUT.is_file():
         show_prediction_status("Forecast Model", "Experimental")
-        st.info("No Seawatch Day Rating is available yet. Run the daily forecast.")
+        st.info(
+            "No Seawatch Day Rating is available yet. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     document = json.loads(RATING_JSON_OUTPUT.read_text(encoding="utf-8"))
     horizons = document.get("horizons", [])
@@ -1531,7 +1550,10 @@ def show_rarity_index() -> None:
         "historical species-model output. Separate from overall seawatching quality."
     )
     if not RARITY_INDEX_JSON_OUTPUT.is_file():
-        st.info("No Rarity Index forecast is available yet. Run the daily forecast.")
+        st.info(
+            "No Rarity Index forecast is available yet. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     document = json.loads(
         RARITY_INDEX_JSON_OUTPUT.read_text(encoding="utf-8")
@@ -2086,7 +2108,10 @@ def forecast_panel(
     st.subheader(title)
     forecast = read_forecast(path)
     if forecast is None:
-        st.info("Forecast unavailable. Run the daily forecast.")
+        st.info(
+            "Forecast unavailable. It will be available after the next scheduled "
+            "forecast run."
+        )
         return
     latest = forecast.iloc[0]
     display_value = (
@@ -2151,7 +2176,7 @@ def show_atmospheric_index(family: str) -> None:
         st.info(
             "Atmospheric index inputs are unavailable: "
             + ", ".join(str(path) for path in missing_paths)
-            + ". Run the daily forecast and build the occurrence summaries."
+            + ". They will be available after the next scheduled forecast run."
         )
         return
 
@@ -2264,7 +2289,10 @@ def show_prediction_status(model: str, confidence: str) -> None:
 def show_rare_hotspot_sites(path: Path, sites: tuple[str, ...]) -> None:
     st.markdown("**Requested site outlook**")
     if not path.is_file():
-        st.info("Site-level forecasts are unavailable. Run the daily forecast.")
+        st.info(
+            "Site-level forecasts are unavailable. They will be available after "
+            "the next scheduled forecast run."
+        )
         return
     frame = pd.read_csv(path, parse_dates=["date"])
     required = {"date", "location", "forecast_probability"}
@@ -2315,7 +2343,7 @@ def forecast_ready() -> bool:
         st.info(
             "No Open-Meteo-backed forecast run has completed. Existing output "
             "files may be synthetic examples and are not shown as live forecasts. "
-            "Use the sidebar to run the forecast."
+            "The scheduled forecast workflow publishes updated outputs daily."
         )
         return False
     return True
@@ -2526,7 +2554,11 @@ def show_dashboard() -> None:
                 f"for {goose['date']}."
                 + (" This is outside the winter training season." if goose.get("off_season") else "")
             )
-        st.write(" ".join(parts) if parts else "Forecast data is unavailable; run the daily forecast.")
+        st.write(
+            " ".join(parts)
+            if parts
+            else "Forecast data is unavailable until the next scheduled run."
+        )
         st.caption("Scores describe modelled record events, not confirmed bird abundance.")
 
     st.subheader("Top opportunities")
@@ -3054,13 +3086,19 @@ def show_seawatching() -> None:
                     map_file=SEABIRD_LOCATION_MAP_FILE, color_scale=0.35,
                 )
             else:
-                st.info("No seabird hotspot forecast is available yet. Run the forecast.")
+                st.info(
+                    "No seabird hotspot forecast is available yet. It will be "
+                    "available after the next scheduled forecast run."
+                )
     else:
         st.subheader("Environmental drivers")
         document = read_output(RATING_JSON_OUTPUT)
         support = read_output(DECISION_SUPPORT_FILE)
         if document is None or support is None:
-            st.info("Environmental support data is unavailable. Run the forecast.")
+            st.info(
+                "Environmental support data is unavailable. It will be "
+                "available after the next scheduled forecast run."
+            )
             return
         weather_by_date = {h["date"]: h for h in support["horizons"]}
         for horizon in document["horizons"]:
@@ -3484,7 +3522,10 @@ def show_family_dutch_recommendations(group: str) -> None:
     )
     frame = read_forecast(path)
     if frame is None:
-        st.info("The family-level Dutch location forecast is unavailable. Run the daily forecast.")
+        st.info(
+            "The family-level Dutch location forecast is unavailable. It will be "
+            "available after the next scheduled forecast run."
+        )
         return
     metadata = read_last_run()
     date = (
@@ -3556,7 +3597,10 @@ def show_species_explorer() -> None:
     )
     frame = read_forecast(path)
     if frame is None:
-        st.info(f"No location forecast is available for {species}. Run the forecast.")
+        st.info(
+            f"No location forecast is available for {species}. It will be available "
+            "after the next scheduled forecast run."
+        )
         return
     dates = sorted(frame["date"].dropna().unique())
     if not dates:
@@ -4358,22 +4402,6 @@ def show_methods() -> None:
             st.markdown(f"- `{status}` **{name}**: {purpose}")
 
 
-def _run_daily_forecast_from_ui() -> None:
-    try:
-        with st.spinner(
-            "Downloading weather and GBIF location data, then generating forecasts..."
-        ):
-            run_daily_forecast()
-    except GBIFError:
-        LOGGER.exception("Forecast update stopped during GBIF occurrence retrieval.")
-        st.sidebar.error(
-            "GBIF occurrence data could not be retrieved or validated. Any "
-            "existing forecasts remain available; see the logs and try again."
-        )
-    else:
-        st.sidebar.success("Forecasts, charts and daily report generated.")
-
-
 def main() -> None:
     st.set_page_config(
         page_title="Dutch BirdCast",
@@ -4393,8 +4421,10 @@ def main() -> None:
     }
     selected = st.sidebar.radio("Navigation", list(pages))
     st.sidebar.divider()
-    if st.sidebar.button("Download forecasts and run prediction", type="primary"):
-        _run_daily_forecast_from_ui()
+    st.sidebar.caption(
+        "Forecasts and occurrence-derived indicators are refreshed daily by "
+        "the scheduled workflow."
+    )
     metadata = read_last_run()
     if metadata:
         st.sidebar.caption(
@@ -4407,7 +4437,7 @@ def main() -> None:
             if first_date < today:
                 st.sidebar.warning(
                     f"The first forecast date is {first_date}; these outputs may be stale. "
-                    "Run the daily forecast to refresh them."
+                    "The scheduled workflow will refresh them."
                 )
     else:
         st.sidebar.info("No operational forecast run recorded.")
