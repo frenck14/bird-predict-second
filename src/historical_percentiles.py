@@ -1,4 +1,4 @@
-"""Historical percentile context for the Seawatch Day Rating and Rarity Index."""
+"""Historical percentile context for Seawatch Forecast and Rarity Index."""
 
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def _weather_flags(engineered: pd.DataFrame) -> pd.DataFrame:
 
 
 def historical_seawatch_scores(historical_weather: pd.DataFrame) -> pd.Series:
-    """Unrounded historical Seawatch Day Rating (0-100) for each model date."""
+    """Unrounded historical Seawatch Forecast score (0-100) for each date."""
     weather = historical_weather.copy()
     weather["date"] = pd.to_datetime(weather["date"]).dt.normalize()
     weather = weather.sort_values("date").reset_index(drop=True)

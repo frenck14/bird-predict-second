@@ -112,6 +112,10 @@ def category(score: float) -> str:
     return CATEGORIES[-1][1]
 
 
+def _format_index_score(value: float) -> str:
+    return f"{float(value) * 100:.1f} / 100"
+
+
 def weighted_score(percentiles: dict[str, float | None]) -> tuple[float, dict[str, float]]:
     """Return (BOI, weighted contribution per module) over available modules."""
     available = {k: v for k, v in percentiles.items() if v is not None and pd.notna(v)}
@@ -160,7 +164,8 @@ def _top_cells(path: Path, day: pd.Timestamp, limit: int = 3) -> list[str]:
         ["forecast_probability", "cell_id"], ascending=[False, True]
     ).head(limit)
     return [
-        f"{row.location} ({row.forecast_probability:.0%})" for row in top.itertuples()
+        f"{row.location} ({_format_index_score(row.forecast_probability)})"
+        for row in top.itertuples()
     ]
 
 
@@ -175,17 +180,31 @@ def _atlantic_species(day: pd.Timestamp, limit: int = 3) -> list[str]:
         if not today.empty:
             scored.append((float(today.max()), str(species["species"])))
     scored.sort(key=lambda item: (-item[0], item[1]))
-    return [f"{name} ({prob:.0%})" for prob, name in scored[:limit]]
+    return [
+        f"{name} ({_format_index_score(prob)})"
+        for prob, name in scored[:limit]
+    ]
 
 
-def _csv_species(path: Path, horizon: int, day: pd.Timestamp, limit: int = 3) -> list[str]:
+def _csv_species(
+    path: Path,
+    horizon: int,
+    day: pd.Timestamp,
+    limit: int = 3,
+    *,
+    as_index_score: bool = False,
+) -> list[str]:
     if not path.is_file():
         return []
     frame = pd.read_csv(path)
     rows = frame.loc[
         frame["horizon_days"].eq(horizon) & frame["date"].eq(f"{day:%Y-%m-%d}")
     ].sort_values("rank").head(limit)
-    return [f"{r.species} ({r.probability:.0%})" for r in rows.itertuples()]
+    format_value = _format_index_score if as_index_score else lambda value: f"{value:.0%}"
+    return [
+        f"{r.species} ({format_value(r.probability)})"
+        for r in rows.itertuples()
+    ]
 
 
 def module_details(
@@ -201,7 +220,9 @@ def module_details(
     if module == "Eastern":
         return (
             _top_cells(EASTERN_LOCATION_FILE, day),
-            _csv_species(EASTERN_TARGET_SPECIES_CSV, horizon, day),
+            _csv_species(
+                EASTERN_TARGET_SPECIES_CSV, horizon, day, as_index_score=True
+            ),
         )
     if module == "Seawatch":
         hotspots = [

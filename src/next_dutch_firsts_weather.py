@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 LOGGER = logging.getLogger(__name__)
 MAX_FORECAST_AGE = timedelta(hours=48)
 PRODUCTS = {
-    "atlantic": ("atlantic_vagrancy", "Atlantic Vagrancy Index", "atlantic_vagrancy_forecast.csv", 0.20),
-    "eastern": ("eastern_vagrancy", "Eastern Vagrancy Index", "eastern_vagrancy_forecast.csv", 0.50),
-    "pelagic": ("seabird_index", "Seabird Index", "seabird_forecast.csv", 0.50),
-    "seabird": ("seabird_index", "Seabird Index", "seabird_forecast.csv", 0.50),
+    "atlantic": ("atlantic_vagrancy", "Atlantic Vagrant Watch", "atlantic_vagrancy_forecast.csv", 0.20),
+    "eastern": ("eastern_vagrancy", "Eastern Vagrant Watch", "eastern_vagrancy_forecast.csv", 0.50),
+    "pelagic": ("seabird_index", "Seawatch Forecast", "seabird_forecast.csv", 0.50),
+    "seabird": ("seabird_index", "Seawatch Forecast", "seabird_forecast.csv", 0.50),
 }
 
 
@@ -98,8 +98,9 @@ def load_weather_support(
                 raise ValueError("Forecast probability must be between 0 and 1.")
             score = min(100.0, 100.0 * probability / threshold)
             explanation = (
-                f"{source} probability {probability:.4f} on {row['date']}; "
-                f"scaled against the {threshold:.2f} high-risk threshold. "
+                f"{source} index score {probability * 100:.1f} / 100 "
+                f"on {row['date']}; scaled against the product high-risk "
+                "threshold. "
                 "Pooled pathway signal; not species-specific or calibrated."
             )
             results[key] = WeatherSupport(

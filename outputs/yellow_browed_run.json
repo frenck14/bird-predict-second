@@ -13,7 +13,7 @@
   "mean_probability": 0.1986069530248642,
   "location_cells": 240,
   "atlantic_vagrancy": {
-    "product": "Atlantic Vagrancy Index",
+    "product": "Atlantic Vagrant Watch",
     "model_name": "Random Forest",
     "model_species": [
       "Red-eyed Vireo",
@@ -30,7 +30,6 @@
     "forecast_plot": "outputs/atlantic_vagrancy_forecast.png",
     "forecast_start": "2026-11-25",
     "forecast_end": "2026-12-08",
-    "mean_probability": 0.02752451384594242,
     "location_forecast_csv": "outputs/atlantic_vagrancy_location_forecast.csv",
     "location_cells": 124,
     "location_forecast_simple_csv": "outputs/atlantic_location_forecast.csv",
@@ -46,10 +45,10 @@
         "occupied_cells": 1420,
         "seasonal_peak": "10-09",
         "top_cell": "3670000-3430000",
-        "top_probability": 0.0007267267603305274,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.07267267603305275
       },
       {
         "species": "Red-eyed Vireo",
@@ -61,10 +60,10 @@
         "occupied_cells": 54,
         "seasonal_peak": "10-22",
         "top_cell": "3150000-3100000",
-        "top_probability": 0.0010745324233793485,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.10745324233793485
       },
       {
         "species": "Blackpoll Warbler",
@@ -76,10 +75,10 @@
         "occupied_cells": 16,
         "seasonal_peak": "10-20",
         "top_cell": "3160000-3100000",
-        "top_probability": 0.0011594965575080513,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.11594965575080513
       },
       {
         "species": "American Redstart",
@@ -91,10 +90,10 @@
         "occupied_cells": 2,
         "seasonal_peak": "09-09",
         "top_cell": "3270000-3890000",
-        "top_probability": 0.0009042705196167574,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sparse"
+        "data_quality": "sparse",
+        "top_index_score": 0.09042705196167573
       },
       {
         "species": "Blackburnian Warbler",
@@ -106,10 +105,10 @@
         "occupied_cells": 3,
         "seasonal_peak": "10-17",
         "top_cell": "3150000-3110000",
-        "top_probability": 0.0009624326845024962,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sparse"
+        "data_quality": "sparse",
+        "top_index_score": 0.09624326845024962
       },
       {
         "species": "Northern Parula",
@@ -121,10 +120,10 @@
         "occupied_cells": 4,
         "seasonal_peak": "10-01",
         "top_cell": "3160000-3110000",
-        "top_probability": 0.0010354143009324356,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sparse"
+        "data_quality": "sparse",
+        "top_index_score": 0.10354143009324356
       },
       {
         "species": "Tennessee Warbler",
@@ -136,10 +135,10 @@
         "occupied_cells": 6,
         "seasonal_peak": "09-30",
         "top_cell": "3000000-3570000",
-        "top_probability": 0.0007503443667383805,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sparse"
+        "data_quality": "sparse",
+        "top_index_score": 0.07503443667383805
       },
       {
         "species": "Bobolink",
@@ -151,10 +150,10 @@
         "occupied_cells": 15,
         "seasonal_peak": "10-11",
         "top_cell": "3160000-3100000",
-        "top_probability": 0.0011623886110631945,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sparse"
+        "data_quality": "sparse",
+        "top_index_score": 0.11623886110631945
       },
       {
         "species": "American Robin",
@@ -166,10 +165,10 @@
         "occupied_cells": 29,
         "seasonal_peak": "04-20",
         "top_cell": "3150000-3110000",
-        "top_probability": 0.0008683025875222491,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.08683025875222491
       },
       {
         "species": "Dark-eyed Junco",
@@ -181,15 +180,16 @@
         "occupied_cells": 33,
         "seasonal_peak": "02-09",
         "top_cell": "3680000-3120000",
-        "top_probability": 0.0004626641597128761,
         "positive_anomaly_rows": 180,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.04626641597128761
       }
-    ]
+    ],
+    "mean_index_score": 2.752451384594242
   },
   "seabird_index": {
-    "product": "Seabird Index",
+    "product": "Seawatch Forecast",
     "model_name": "Random Forest",
     "model_species": [
       "Northern Fulmar",
@@ -458,7 +458,7 @@
     ]
   },
   "eastern_vagrancy": {
-    "product": "Eastern Vagrancy Index",
+    "product": "Eastern Vagrant Watch",
     "model_name": "Random Forest",
     "model_species": [
       "Yellow-browed Warbler",
@@ -479,75 +479,74 @@
     "forecast_plot": "outputs/eastern_vagrancy_forecast.png",
     "forecast_start": "2026-11-25",
     "forecast_end": "2026-12-08",
-    "mean_probability": 0.06578898284255427,
     "location_forecast_csv": "outputs/eastern_vagrancy_location_forecast.csv",
     "location_cells": 1646,
     "location_forecast_simple_csv": "outputs/eastern_location_forecast.csv",
-    "location_forecast_map": "outputs/eastern_location_forecast.png"
+    "location_forecast_map": "outputs/eastern_location_forecast.png",
+    "mean_index_score": 6.578898284255427
   },
   "eastern_hotspots": {
     "strongest_location": "Shetland Mainland",
-    "strongest_probability": 0.11280097075248849,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Shetland Mainland",
         "country": "GB",
-        "probability": 0.11280097075248849
+        "index_score": 11.280097075248849
       },
       {
         "rank": 2,
         "location": "Fair Isle",
         "country": "GB",
-        "probability": 0.11059227317866711
+        "index_score": 11.05922731786671
       },
       {
         "rank": 3,
         "location": "Shetland Mainland (S)",
         "country": "GB",
-        "probability": 0.10958982980784913
+        "index_score": 10.958982980784914
       },
       {
         "rank": 4,
         "location": "Shetland Mainland (NE)",
         "country": "GB",
-        "probability": 0.10677141036990416
+        "index_score": 10.677141036990417
       },
       {
         "rank": 5,
         "location": "Shetland Mainland (W)",
         "country": "GB",
-        "probability": 0.10505849949729786
+        "index_score": 10.505849949729786
       },
       {
         "rank": 6,
         "location": "Shetland Mainland (SE)",
         "country": "GB",
-        "probability": 0.10412317002458527
+        "index_score": 10.412317002458526
       },
       {
         "rank": 7,
         "location": "Shetland Mainland (N)",
         "country": "GB",
-        "probability": 0.10250287086333089
+        "index_score": 10.250287086333088
       },
       {
         "rank": 8,
         "location": "Shetland Mainland (SW)",
         "country": "GB",
-        "probability": 0.10249690878257699
+        "index_score": 10.249690878257699
       },
       {
         "rank": 9,
         "location": "North Norfolk coast",
         "country": "GB",
-        "probability": 0.10039499750302794
+        "index_score": 10.039499750302793
       },
       {
         "rank": 10,
         "location": "Unst",
         "country": "GB",
-        "probability": 0.10020796201581762
+        "index_score": 10.020796201581762
       }
     ],
     "generated_at": "2026-11-24T10:29:34.065016+00:00",
@@ -559,9 +558,9 @@
         "records_since_start": 67005,
         "record_years": 27,
         "top_cell": "3660000-4100000",
-        "top_probability": 0.0018901224870535836,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.18901224870535835
       },
       {
         "species": "Pallas's Leaf Warbler",
@@ -570,9 +569,9 @@
         "records_since_start": 12159,
         "record_years": 27,
         "top_cell": "4200000-3600000",
-        "top_probability": 0.008997001930932417,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.8997001930932417
       },
       {
         "species": "Dusky Warbler",
@@ -581,9 +580,9 @@
         "records_since_start": 10903,
         "record_years": 27,
         "top_cell": "3670000-3430000",
-        "top_probability": 0.02140885108857082,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 2.140885108857082
       },
       {
         "species": "Radde's Warbler",
@@ -592,9 +591,9 @@
         "records_since_start": 2664,
         "record_years": 27,
         "top_cell": "3670000-3430000",
-        "top_probability": 0.0014480731785255368,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.14480731785255369
       },
       {
         "species": "Two-barred Warbler",
@@ -603,9 +602,9 @@
         "records_since_start": 1356,
         "record_years": 10,
         "top_cell": "3660000-3430000",
-        "top_probability": 0.026935036060493866,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 2.6935036060493864
       },
       {
         "species": "Siberian Chiffchaff",
@@ -614,9 +613,9 @@
         "records_since_start": 9384,
         "record_years": 27,
         "top_cell": "4200000-3600000",
-        "top_probability": 0.01947493425678688,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 1.947493425678688
       },
       {
         "species": "Red-flanked Bluetail",
@@ -625,9 +624,9 @@
         "records_since_start": 6258,
         "record_years": 26,
         "top_cell": "3660000-4100000",
-        "top_probability": 0.007773589961012216,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.7773589961012216
       },
       {
         "species": "Olive-backed Pipit",
@@ -636,9 +635,9 @@
         "records_since_start": 4416,
         "record_years": 26,
         "top_cell": "3660000-4100000",
-        "top_probability": 0.0019264460489187177,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 0.19264460489187177
       },
       {
         "species": "Rustic Bunting",
@@ -647,78 +646,79 @@
         "records_since_start": 706,
         "record_years": 27,
         "top_cell": "3660000-4100000",
-        "top_probability": 0.02611206450051862,
         "status": "OK",
-        "data_quality": "sufficient"
+        "data_quality": "sufficient",
+        "top_index_score": 2.611206450051862
       }
-    ]
+    ],
+    "strongest_index_score": 11.280097075248849
   },
   "atlantic_hotspots": {
     "strongest_location": "Scilly Isles",
-    "strongest_probability": 0.05604916124775404,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Scilly Isles",
         "country": "GB",
-        "probability": 0.05604916124775404
+        "index_score": 5.604916124775404
       },
       {
         "rank": 2,
         "location": "Fair Isle",
         "country": "GB",
-        "probability": 0.054822409417768496
+        "index_score": 5.482240941776849
       },
       {
         "rank": 3,
         "location": "Scilly Isles (SW)",
         "country": "GB",
-        "probability": 0.051955942351546824
+        "index_score": 5.195594235154682
       },
       {
         "rank": 4,
         "location": "Shetland Mainland",
         "country": "GB",
-        "probability": 0.051245201631158616
+        "index_score": 5.124520163115862
       },
       {
         "rank": 5,
         "location": "Scilly Isles (N)",
         "country": "GB",
-        "probability": 0.050726127324391114
+        "index_score": 5.0726127324391115
       },
       {
         "rank": 6,
         "location": "Scilly Isles (NW)",
         "country": "GB",
-        "probability": 0.04717954872111007
+        "index_score": 4.717954872111007
       },
       {
         "rank": 7,
         "location": "Shetland Mainland (N)",
         "country": "GB",
-        "probability": 0.046695118082255585
+        "index_score": 4.6695118082255584
       },
       {
         "rank": 8,
         "location": "Uists",
         "country": "GB",
-        "probability": 0.04639924791548734
+        "index_score": 4.639924791548735
       },
       {
         "rank": 9,
         "location": "Lewis",
         "country": "GB",
-        "probability": 0.04550151664315945
+        "index_score": 4.550151664315945
       },
       {
         "rank": 10,
         "location": "Shetland Mainland (S)",
         "country": "GB",
-        "probability": 0.045069564950507464
+        "index_score": 4.506956495050747
       }
     ],
-    "generated_at": "2026-11-24T10:29:34.069854+00:00"
+    "generated_at": "2026-11-24T10:29:34.069854+00:00",
+    "strongest_index_score": 5.604916124775404
   },
   "seabird_hotspots": {
     "strongest_location": "Fair Isle",

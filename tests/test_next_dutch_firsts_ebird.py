@@ -95,7 +95,7 @@ def test_refresh_writes_all_products_and_uses_real_activity(tmp_path):
 
 def test_refresh_writes_weather_score_without_changing_influence(tmp_path, monkeypatch):
     weather = WeatherSupport(
-        "Atlantic Vagrancy Index", (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat(),
+        "Atlantic Vagrant Watch", (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat(),
         datetime.now(timezone.utc).isoformat(), "Test forecast", 0.16, 80.0,
         "available", "Test pathway support",
     )
@@ -110,8 +110,8 @@ def test_refresh_writes_weather_score_without_changing_influence(tmp_path, monke
     refresh(EBirdAdapter("test-token", Session(), request_interval=0), input_dir, output_dir)
     row = pd.read_csv(output_dir / "probabilities.csv").iloc[0]
     assert row["weather_support"] == 80
-    assert row["weather_raw_probability"] == pytest.approx(0.16)
-    assert row["weather_source"] == "Atlantic Vagrancy Index"
+    assert row["weather_index_score"] == pytest.approx(16.0)
+    assert row["weather_source"] == "Atlantic Vagrant Watch"
     assert row["near_term_opportunity_score"] == pytest.approx(row["baseline_total_score"] + 7.5)
     assert row["weather_explanation"] == "Test pathway support"
     influence = pd.read_csv(output_dir / "ebird_influence_report.csv").iloc[0]

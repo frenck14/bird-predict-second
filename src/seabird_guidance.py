@@ -38,7 +38,7 @@ BANNER_ICONS = {"GO": "🟢", "MAYBE": "🟡", "STAY HOME": "🔴"}
 
 
 def recommend(rating: float, rarity: float) -> str:
-    """GO / MAYBE / STAY HOME from Seawatch Day Rating and Rarity Index."""
+    """GO / MAYBE / STAY HOME from Seawatch Forecast and Rarity Index."""
     if rating >= GO_RATING or (
         rating >= GO_RATING_WITH_RARITY and rarity >= GO_RARITY
     ):

@@ -1,0 +1,13 @@
+Stopped: 2026-11-19
+
+Status:
+- Registry species: 30
+- Audit input species: 30
+- Legacy output species: 7
+- Weather rebuild progressed to approximately batch 86/105
+- Multiple HTTP 429 rate limits encountered
+- ERA5 cache populated
+
+Next action:
+Resume rebuild using populated ERA5 cache.
+Verify final outputs contain >7 species.

@@ -56,9 +56,9 @@ The probability model and eBird refresh also produce an experimental
 five-factor baseline (also exported as `baseline_total_score`); the existing
 1-, 5-, and 10-year probabilities and their confidence are unchanged.
 
-Weather Support uses the Atlantic Vagrancy Index for Atlantic pathways, the
-Eastern Vagrancy Index for Eastern pathways, and the Seabird Index for
-Pelagic or Seabird pathways. It reads the daily forecast CSVs and
+Weather Support uses Atlantic Vagrant Watch for Atlantic pathways, Eastern
+Vagrant Watch for Eastern pathways, and Seawatch Forecast for Pelagic or
+Seabird pathways. It reads the daily forecast CSVs and
 `outputs/yellow_browed_run.json`, choosing the earliest forecast date on or
 after the current UTC date, and no later than tomorrow. The completed run must
 not be in the future or older than 48 hours, and its product paths and date ranges must match the

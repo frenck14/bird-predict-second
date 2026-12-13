@@ -1,4 +1,4 @@
-"""Forecast Seabird Index hotspots on the shared 10 km North Sea grid."""
+"""Forecast Seawatch Forecast hotspots on the shared 10 km North Sea grid."""
 
 from __future__ import annotations
 
@@ -191,7 +191,7 @@ def build_seabird_location_forecast(
             simple_output_path, index=False, date_format="%Y-%m-%d"
         )
     if map_path is not None:
-        framework.save_location_map(result, map_path, title="Seabird hotspots")
+        framework.save_location_map(result, map_path, title="Seawatch Forecast hotspots")
     return result
 
 

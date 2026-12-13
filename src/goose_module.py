@@ -1,6 +1,6 @@
 """Winter Goose Module: activity, rare-goose potential, targets, rating and hotspots.
 
-Mirrors the Seawatch Day Rating / Rarity Index / Target Species / Historical
+Mirrors the Seawatch Forecast / Rarity Index / Target Species / Historical
 Percentile architecture for wintering geese:
 
 * Goose Activity Index  - probability of an above-normal goose day (0-100).

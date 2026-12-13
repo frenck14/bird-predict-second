@@ -264,7 +264,7 @@ class ScandinavianRarityAdapter(SourceAdapter):
 
 
 class BirdCastWeatherAdapter(SourceAdapter):
-    """BirdCast atmospheric indices (Atlantic Index, Eastern Drift Index).
+    """BirdCast atmospheric signals (Atlantic and Eastern Vagrant Watch).
     
     Reads pre-calculated atmospheric conditions to use as model inputs.
     """

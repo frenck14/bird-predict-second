@@ -18,9 +18,39 @@ from src.seabird_validation import (
     filter_to_cutoff_date,
 )
 from src import seabird_validation as validation
+from src import train_seabird_model as seabird_training
 
 
 class SeabirdValidationTests(unittest.TestCase):
+    def test_index_comparison_uses_standard_product_names(self) -> None:
+        metrics = {
+            "full_period_positive_days": 10,
+            "full_period_prevalence": 0.1,
+            "roc_auc": 0.8,
+            "pr_auc": 0.5,
+            "true_positive": 4,
+            "false_positive": 2,
+            "true_negative": 8,
+            "false_negative": 1,
+        }
+        eastern = pd.DataFrame(
+            [{"product": "Eastern Vagrant Watch", **metrics}]
+        )
+        atlantic = pd.DataFrame([metrics])
+        seabird = pd.DataFrame([{"product": "Seabird Index", **metrics}])
+
+        with patch.object(
+            seabird_training.pd,
+            "read_csv",
+            side_effect=[eastern, atlantic],
+        ):
+            comparison = seabird_training.index_comparison(seabird)
+
+        self.assertEqual(
+            comparison["model"].tolist(),
+            ["Eastern Vagrant Watch", "Atlantic Vagrant Watch", "Seawatch Forecast"],
+        )
+
     def test_filter_to_cutoff_date_keeps_cutoff_and_drops_future_rows(self) -> None:
         records = pd.DataFrame(
             {

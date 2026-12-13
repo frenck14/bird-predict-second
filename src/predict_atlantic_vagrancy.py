@@ -1,4 +1,4 @@
-"""Generate an Atlantic Vagrancy Index forecast from regional weather inputs."""
+"""Generate an Atlantic Vagrant Watch forecast from regional weather inputs."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def make_predictions(
     artifact: dict[str, object],
 ) -> pd.DataFrame:
     if artifact.get("species") != "Atlantic Vagrancy Index":
-        raise ValueError("Saved model artifact is not for the Atlantic Vagrancy Index.")
+        raise ValueError("Saved model artifact is not for Atlantic Vagrant Watch.")
     shared_predictions = make_shared_predictions(
         weather, predictor_dates, artifact
     )
@@ -59,13 +59,14 @@ def save_plot(predictions: pd.DataFrame, path: Path) -> None:
     save_shared_plot(
         predictions,
         path,
-        title="Atlantic Vagrancy Index — 14-day daily risk forecast",
+        title="Atlantic Vagrant Watch — 14-day index score",
         bands=(
             (0, 5, "#d9f0d3", "LOW"),
             (5, 10, "#ffffbf", "MODERATE"),
             (10, 20, "#fdae61", "HIGH"),
             (20, 100, "#d73027", "VERY_HIGH"),
         ),
+        y_label="Index score (/100)",
     )
 
 

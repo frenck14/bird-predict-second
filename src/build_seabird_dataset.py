@@ -1,4 +1,4 @@
-"""Download and summarize GBIF occurrences for the Seabird Index."""
+"""Download and summarize GBIF occurrences for Seawatch Forecast."""
 
 from __future__ import annotations
 

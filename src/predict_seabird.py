@@ -1,4 +1,4 @@
-"""Generate a Seabird Index forecast from regional weather inputs."""
+"""Generate a Seawatch Forecast from regional weather inputs."""
 
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def make_predictions(
     analysis_date: date | None = None,
 ) -> pd.DataFrame:
     if artifact.get("species") != "Seabird Index":
-        raise ValueError("Saved model artifact is not for the Seabird Index.")
+        raise ValueError("Saved model artifact is not for Seawatch Forecast.")
     predictor_dates = analysis_predictor_dates(
         weather, predictor_dates, analysis_date
     )
@@ -104,7 +104,7 @@ def save_plot(predictions: pd.DataFrame, path: Path) -> None:
     save_shared_plot(
         predictions,
         path,
-        title="Seabird Index — 14-day daily risk forecast",
+        title="Seawatch Forecast — 14-day daily risk forecast",
         bands=(
             (0, low, "#d9f0d3", "LOW"),
             (low, moderate, "#ffffbf", "MODERATE"),

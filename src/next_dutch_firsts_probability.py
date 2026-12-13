@@ -95,7 +95,10 @@ class ProbabilityOutput:
             'weather_forecast_date': weather_details.get('forecast_date'),
             'weather_generated_at': weather_details.get('generated_at'),
             'weather_input_source': weather_details.get('weather_source'),
-            'weather_raw_probability': weather.raw_score if weather else None,
+            'weather_index_score': (
+                100.0 * weather.raw_score
+                if weather and weather.raw_score is not None else None
+            ),
             'weather_status': weather_details.get('status', 'unavailable'),
             'weather_explanation': weather_details.get('explanation', 'Weather Support not calculated.'),
         }

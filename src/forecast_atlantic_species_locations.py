@@ -1,8 +1,8 @@
-"""Species-specific hotspot layers for the Atlantic Vagrancy Index.
+"""Species-specific hotspot layers for Atlantic Vagrant Watch.
 
 For each species in SPECIES_LAYERS:
 
-    forecast_probability = Atlantic Index probability
+    forecast_probability = Atlantic Vagrant Watch index score
                            x species_suitability
                            x coastal_suitability
                            x regional_suitability
@@ -374,7 +374,7 @@ def build_species_layers(
             ),
             seasonal_peak=peak_day.strftime("%m-%d"),
             top_cell=str(hotspots.iloc[0]["cell_id"]),
-            top_probability=float(hotspots.iloc[0]["forecast_probability"]),
+            top_index_score=float(hotspots.iloc[0]["forecast_probability"]) * 100,
             positive_anomaly_rows=len(anomalies),
             status="OK",
             data_quality="sufficient" if sufficient else "sparse",

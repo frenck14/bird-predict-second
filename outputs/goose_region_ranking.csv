@@ -1,33 +1,33 @@
 date,horizon_days,rank,region,score,rating,top_site
-2026-11-11,1,1,Texel,9.6,Poor,Texel Midden (Oosterend)
-2026-11-11,1,2,Zeeland,9.2,Poor,Oosterschelde (Neeltje Jans)
-2026-11-11,1,3,Lauwersmeer,8.0,Poor,Lauwersmeer National Park
-2026-11-11,1,4,Noord-Holland,7.7,Poor,Anna Paulowna Polder
-2026-11-11,1,5,IJsselmeergebied,7.0,Poor,Wieringermeer
-2026-11-11,1,6,Flevoland,6.7,Poor,Oostvaardersplassen
-2026-11-11,1,7,Friesland,6.6,Poor,Ameland
-2026-11-11,1,8,Groningen,6.0,Poor,Oldambt & Dollard
-2026-11-13,3,1,Texel,6.9,Poor,Texel Midden (Oosterend)
-2026-11-13,3,2,Zeeland,6.6,Poor,Oosterschelde (Neeltje Jans)
-2026-11-13,3,3,Lauwersmeer,5.7,Poor,Lauwersmeer National Park
-2026-11-13,3,4,Noord-Holland,5.5,Poor,Anna Paulowna Polder
-2026-11-13,3,5,IJsselmeergebied,5.0,Poor,Wieringermeer
-2026-11-13,3,6,Flevoland,4.9,Poor,Oostvaardersplassen
-2026-11-13,3,7,Friesland,4.7,Poor,Ameland
-2026-11-13,3,8,Groningen,4.3,Poor,Eemshaven & Delfzijl
-2026-11-17,7,1,Texel,16.2,Poor,Texel Midden (Oosterend)
-2026-11-17,7,2,Zeeland,15.6,Poor,Oosterschelde (Neeltje Jans)
-2026-11-17,7,3,Lauwersmeer,13.4,Poor,Lauwersmeer National Park
-2026-11-17,7,4,Noord-Holland,12.9,Poor,Anna Paulowna Polder
-2026-11-17,7,5,IJsselmeergebied,11.7,Poor,Wieringermeer
-2026-11-17,7,6,Friesland,11.2,Poor,Ameland
-2026-11-17,7,7,Flevoland,11.2,Poor,Oostvaardersplassen
-2026-11-17,7,8,Groningen,10.0,Poor,Oldambt & Dollard
-2026-11-24,14,1,Texel,2.1,Poor,Texel Midden (Oosterend)
-2026-11-24,14,2,Zeeland,2.0,Poor,Oosterschelde (Neeltje Jans)
-2026-11-24,14,3,Lauwersmeer,1.8,Poor,Lauwersmeer National Park
-2026-11-24,14,4,Noord-Holland,1.7,Poor,Anna Paulowna Polder
-2026-11-24,14,5,IJsselmeergebied,1.6,Poor,Hoorn & Enkhuizen (Markermeer)
-2026-11-24,14,6,Flevoland,1.5,Poor,Oostvaardersplassen
-2026-11-24,14,7,Friesland,1.4,Poor,Ameland
-2026-11-24,14,8,Groningen,1.3,Poor,Eemshaven & Delfzijl
+2026-10-14,1,1,Texel,10.7,Poor,Texel Midden (Oosterend)
+2026-10-14,1,2,Zeeland,10.5,Poor,Oosterschelde (Neeltje Jans)
+2026-10-14,1,3,Lauwersmeer,9.0,Poor,Lauwersmeer National Park
+2026-10-14,1,4,Noord-Holland,8.5,Poor,Anna Paulowna Polder
+2026-10-14,1,5,Friesland,8.0,Poor,Ameland
+2026-10-14,1,6,IJsselmeergebied,7.8,Poor,Makkum & Workum coast
+2026-10-14,1,7,Flevoland,7.0,Poor,Oostvaardersplassen
+2026-10-14,1,8,Groningen,6.6,Poor,Oldambt & Dollard
+2026-10-16,3,1,Texel,7.3,Poor,Texel Midden (Oosterend)
+2026-10-16,3,2,Zeeland,7.1,Poor,Oosterschelde (Neeltje Jans)
+2026-10-16,3,3,Lauwersmeer,6.1,Poor,Lauwersmeer National Park
+2026-10-16,3,4,Noord-Holland,5.8,Poor,Anna Paulowna Polder
+2026-10-16,3,5,Friesland,5.4,Poor,Ameland
+2026-10-16,3,6,IJsselmeergebied,5.3,Poor,Makkum & Workum coast
+2026-10-16,3,7,Flevoland,4.9,Poor,Oostvaardersplassen
+2026-10-16,3,8,Groningen,4.5,Poor,Oldambt & Dollard
+2026-10-20,7,1,Texel,6.9,Poor,Texel Midden (Oosterend)
+2026-10-20,7,2,Zeeland,6.6,Poor,Oosterschelde (Neeltje Jans)
+2026-10-20,7,3,Lauwersmeer,5.7,Poor,Lauwersmeer National Park
+2026-10-20,7,4,Noord-Holland,5.5,Poor,Anna Paulowna Polder
+2026-10-20,7,5,IJsselmeergebied,5.0,Poor,Hoorn & Enkhuizen (Markermeer)
+2026-10-20,7,6,Friesland,4.8,Poor,Ameland
+2026-10-20,7,7,Flevoland,4.7,Poor,Oostvaardersplassen
+2026-10-20,7,8,Groningen,4.3,Poor,Oldambt & Dollard
+2026-10-27,14,1,Texel,15.5,Poor,Texel Midden (Oosterend)
+2026-10-27,14,2,Zeeland,15.0,Poor,Oosterschelde (Neeltje Jans)
+2026-10-27,14,3,Lauwersmeer,12.9,Poor,Lauwersmeer National Park
+2026-10-27,14,4,Noord-Holland,12.3,Poor,Anna Paulowna Polder
+2026-10-27,14,5,IJsselmeergebied,11.2,Poor,Makkum & Workum coast
+2026-10-27,14,6,Friesland,11.0,Poor,Ameland
+2026-10-27,14,7,Flevoland,10.5,Poor,Oostvaardersplassen
+2026-10-27,14,8,Groningen,9.6,Poor,Oldambt & Dollard

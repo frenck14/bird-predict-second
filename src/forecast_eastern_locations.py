@@ -1,8 +1,8 @@
-"""Forecast Eastern Vagrancy hotspots on the shared 10 km North Sea grid.
+"""Forecast Eastern Vagrant Watch hotspots on the shared 10 km grid.
 
-Per-cell probability = Eastern Index probability x coastal suitability
+Per-cell index score = Eastern Vagrant Watch score x coastal suitability
 x regional vagrancy suitability, clipped to [0, 1]. Suitability uses the
-Atlantic hotspot framework with eastern landfall anchors (Shetland, Fair Isle,
+shared hotspot framework with eastern landfall anchors (Shetland, Fair Isle,
 Spurn, Norfolk, Texel, Blavand, Skagen) and east-coast boosts. The weights are
 expert heuristics, not trained or validated against observations.
 """
@@ -114,7 +114,9 @@ def build_eastern_location_forecast(
             simple_output_path, index=False, date_format="%Y-%m-%d"
         )
     if map_path is not None:
-        framework.save_location_map(result, map_path, title="Eastern Vagrancy hotspots")
+        framework.save_location_map(
+            result, map_path, title="Eastern Vagrant Watch hotspots"
+        )
     return result
 
 
@@ -127,11 +129,11 @@ def main() -> None:
     )
     for horizon, frame in top_hotspots(result).items():
         print(f"\n{HORIZONS[horizon]}")
-        print(
-            frame[["rank", "location", "country", "forecast_probability"]].to_string(
-                index=False
-            )
+        display = frame[["rank", "location", "country", "forecast_probability"]].copy()
+        display["Index score"] = display.pop("forecast_probability").map(
+            lambda value: f"{value * 100:.1f} / 100"
         )
+        print(display.to_string(index=False))
 
 
 if __name__ == "__main__":

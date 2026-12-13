@@ -1,4 +1,4 @@
-"""Seawatching decision support derived from the Seabird Index forecasts.
+"""Seawatching decision support derived from Seawatch Forecast outputs.
 
 Turns the national forecast, the hotspot grid and the weather inputs into one
 record per forecast horizon (event status, trend, wind summary, best sites and

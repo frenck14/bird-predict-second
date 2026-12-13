@@ -2,7 +2,7 @@
 
 ## Scope
 
-The audit contains **3,198 unique events** from **11,582 GBIF observations** for 30 species in the project's Atlantic Vagrancy Index. Event dates span 1955-01-16 to 2026-10-01. Each event is one species, date, and location rounded to two decimal degrees. Multiple GBIF observations of the same event are merged and counted in `observation_count`.
+The audit contains **3,198 unique events** from **11,582 GBIF observations** for 30 species in Atlantic Vagrant Watch. Event dates span 1955-01-16 to 2026-10-01. Each event is one species, date, and location rounded to two decimal degrees. Multiple GBIF observations of the same event are merged and counted in `observation_count`.
 Records before 1940 are omitted because the configured ERA5 archive begins in 1940.
 
 **Weather unavailable:** 12 events (17 GBIF observations) are retained with null weather fields and classified as `weather unavailable`.
@@ -124,7 +124,7 @@ The audit contains **3,198 events**, where one event is a unique species, date, 
 
 ## Data and method sources
 
-- [Project Atlantic Vagrancy Index occurrence builder](../../src/build_atlantic_vagrancy_dataset.py): species registry, countries and GBIF filters.
+- [Atlantic Vagrant Watch occurrence builder](../../src/build_atlantic_vagrancy_dataset.py): species registry, countries and GBIF filters.
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): ERA5 hourly historical weather; global reanalysis availability from 1940 at 0.25° and API usage terms.
 - [EMODnet/EMSA Route Density Map metadata](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/74eef9c6-13fe-4630-b935-f26871c8b661): 1 km AIS-derived route-density cells, CC BY 4.0; aggregate route restoration, not live ship tracks.
 - [EMODnet Human Activities WFS](https://ows.emodnet-humanactivities.eu/wfs): main-port locations and vessel traffic by vessel type; the latter includes data through 2025.

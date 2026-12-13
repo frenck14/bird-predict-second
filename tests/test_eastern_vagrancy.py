@@ -1,4 +1,4 @@
-"""Tests for the Eastern Vagrancy Index dataset, predictor and hotspots."""
+"""Tests for Eastern Vagrant Watch data, predictions and hotspots."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import pandas as pd
 from src import build_eastern_vagrancy_dataset as dataset
 from src import forecast_eastern_locations as locations
 from src import predict_eastern_vagrancy as predictor
+from src.eastern_target_species import save_eastern_target_species
 
 
 def occurrences() -> pd.DataFrame:
@@ -39,6 +40,35 @@ def national_forecast() -> pd.DataFrame:
 
 
 class EasternDatasetTests(unittest.TestCase):
+    def test_target_species_exports_index_scores(self) -> None:
+        frame = pd.DataFrame(
+            [
+                {
+                    "date": "2026-12-05",
+                    "horizon_days": 1,
+                    "species": "Test bird",
+                    "probability": 0.127,
+                    "historical_percentile": 55.0,
+                    "historical_label": "Typical",
+                    "star_rating": 2,
+                    "rank": 1,
+                }
+            ]
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            document = save_eastern_target_species(
+                frame, root / "targets.csv", root / "targets.json"
+            )
+            exported = pd.read_csv(root / "targets.csv")
+
+        self.assertIn("index_score", exported.columns)
+        self.assertAlmostEqual(exported.loc[0, "index_score"], 12.7)
+        self.assertNotIn("probability", document["horizons"][0]["species"][0])
+        self.assertAlmostEqual(
+            document["horizons"][0]["species"][0]["index_score"], 12.7
+        )
+
     def test_registry_covers_core_and_optional_species(self) -> None:
         names = {row["scientific_name"] for row in dataset.EASTERN_VAGRANCY_SPECIES}
         core = {row["scientific_name"] for row in dataset.EASTERN_VAGRANCY_SPECIES if row["core"]}
@@ -145,8 +175,9 @@ class EasternLocationTests(unittest.TestCase):
         self.assertEqual(
             list(simple.columns),
             ["date", "location", "country", "latitude", "longitude",
-             "probability", "anomaly_score", "rank"],
+             "index_score", "anomaly_score", "rank"],
         )
+        self.assertTrue(simple["index_score"].between(0, 100).all())
         metadata = locations.hotspot_metadata(result)
         self.assertEqual(len(metadata["top10_locations"]), 10)
         self.assertIn("generated_at", metadata)

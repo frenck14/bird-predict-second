@@ -73,7 +73,7 @@ zero. Yearly counts and unique days include every GBIF record with a valid
 parsed event date; the script reports dated records outside the KNMI calendar
 separately.
 
-## Eastern Vagrancy Index
+## Eastern Vagrant Watch
 
 Replaces the former Yellow-browed Warbler proxy in the dashboard. It pools
 GBIF `HUMAN_OBSERVATION` records of eastern Palearctic vagrants in GB, IE, NL,
@@ -93,9 +93,9 @@ python src/forecast_eastern_locations.py       # eastern_location_forecast.{csv,
 The target is an **influx day**: `event = daily pooled count >= P90`, where P90 is
 the 90th percentile of daily counts over the training days (recomputed inside each
 forward-chaining fold, so test years never inform the threshold; at least 1). The
-Eastern Influx Index represents the top 10% of eastern-vagrant days. The original
+Eastern Vagrant Watch represents the top 10% of eastern-vagrant days. The original
 `count > 0` target was 60.9% prevalent and mostly learned autumn seasonality.
-Features match the Atlantic Index (weather, rolling, lag, seasonal, synoptic).
+Features match Atlantic Vagrant Watch (weather, rolling, lag, seasonal, synoptic).
 
 Results (full period): P90 threshold 48 records/day, 584 positive days in 5,792
 weather dates (10.08% prevalence). Forward-chained: ROC-AUC 0.859, PR-AUC 0.630
@@ -113,7 +113,7 @@ was truncated after Shetland, so the later entries are assumptions in
 `EASTERN_BONUS_BOOSTS`). Suitability weights are heuristics, not validated.
 `run_daily_forecast.py` also writes an `eastern_hotspots` block to the run metadata.
 
-## Atlantic Vagrancy Index
+## Atlantic Vagrant Watch
 
 Build the North Sea Nearctic guild dataset:
 
@@ -171,7 +171,7 @@ GB, IE, NL, BE and DK (cells with GBIF history of the guild, plus every cell
 holding a registered site).
 
 ```text
-forecast_probability = Atlantic Index probability
+forecast_probability = Atlantic Vagrant Watch score
                        x coastal_suitability x regional_suitability  (clipped to 0-1)
 expected_probability = seasonal Atlantic event rate (+/-7 days, 2010 onwards)
                        x the same suitability terms
@@ -192,12 +192,12 @@ Outputs of `python src/forecast_atlantic_locations.py` (also run daily):
 - `outputs/atlantic_vagrancy_location_forecast.csv`: detailed cells, used by the
   dashboard and the species layers.
 - `outputs/atlantic_location_forecast.csv`: `date, location, country, latitude,
-  longitude, probability, anomaly_score, rank`. Neighbouring cells of a site get
+  longitude, index_score` (0-100), `anomaly_score, rank`. Neighbouring cells of a site get
   a compass suffix, for example `Scilly Isles (SW)`.
 - `outputs/atlantic_location_forecast.png`: tomorrow, +3, +7 and +14 day maps
   (red = strongest, yellow = moderate, blue = low) with each top 10.
 - `outputs/yellow_browed_run.json` gains `atlantic_hotspots`
-  (`strongest_location`, `strongest_probability`, `top10_locations`,
+  (`strongest_location`, `strongest_index_score`, `top10_locations` with `index_score`,
   `generated_at`) for tomorrow's hotspots.
 - Bonus regions: Scilly Isles, Fair Isle, Shetland, Outer Hebrides (1.4-1.6) and
   Norfolk coast, East Yorkshire coast, Zeeland coast, Belgian coast, Skagen
@@ -208,9 +208,9 @@ coastline dataset, coastal character comes from the site registry, so unlisted
 coast scores as inland; GBIF reporting effort biases which cells exist.
 Add sites by extending `SITES`.
 
-## Seabird Index
+## Seawatch Forecast
 
-The Seabird Index asks whether today or the next few days are worth a
+The Seawatch Forecast asks whether today or the next few days are worth a
 seawatching trip along the North Sea coast. It is a guild model for exceptional
 seabird-event days rather than a single species, using pooled GBIF counts for
 Northern Fulmar, storm-petrels, shearwaters, skuas and Sabine's Gull.
@@ -346,7 +346,7 @@ python src/run_daily_forecast.py
 The dashboard also shows a “Best Dutch Seawatch Site” card based on the top
 Dutch hotspot for tomorrow.
 
-The **Seawatch Day Rating** combines the General Seabird Index (40%),
+The **Seawatch Forecast** combines the pooled seabird model (40%),
 European Storm-petrel (30%), Manx Shearwater (20%) and Sooty Shearwater (10%)
 probabilities, then applies up to 30 points of explicit weather/season bonuses.
 It writes `outputs/seawatch_day_rating.csv`,
@@ -360,7 +360,7 @@ nearest integer after bonuses, then capped at 100.
 
 ### Rarity Index
 
-The Rarity Index is a separate product from the Seawatch Day Rating: it
+The Rarity Index is a separate product from Seawatch Forecast: it
 measures weighted potential for unusually rare seabird records, not overall
 seawatching activity or weather suitability. It combines the five existing
 species-model probabilities using the central `RARITY_WEIGHTS` in
@@ -390,7 +390,7 @@ with `species`, `scientific_name`, `slug` and an optional `profile`.
 Dark-eyed Junco is a stand-alone layer only; it stays out of the Atlantic guild.
 
 ```text
-forecast_probability = Atlantic Index probability
+forecast_probability = Atlantic Vagrant Watch score
                        x species_suitability
                        x coastal_suitability x regional_suitability
 ```
@@ -414,7 +414,7 @@ forecast_probability = Atlantic Index probability
 
 Caveats: profiles are expert heuristics, not trained or validated. Species with
 `data_quality = sparse` (under 200 records or 5 years since 2000) rest on a few
-cells, so occupancy is unreliable. The Atlantic Index probability is a guild
+cells, so occupancy is unreliable. Atlantic Vagrant Watch is a guild
 signal, so it is a weak driver for Yellow-browed Warbler (an eastern vagrant),
 American Robin and Dark-eyed Junco. GBIF effort biases occupancy.
 
@@ -587,9 +587,8 @@ bands: `[0, 20%)` Very Low, `[20, 40%)` Low, `[40, 60%)` Moderate,
 
 ## Flagship-index dashboard
 
-The dashboard presents three flagship products: the Eastern Vagrancy Index
-(the Eastern Influx Index model), the Atlantic Vagrancy Index (the Nearctic
-guild model), and the Seabird Index. Yellow-browed Warbler also remains as a
+The dashboard presents four flagship products: Eastern Vagrant Watch, Atlantic
+Vagrant Watch, Seawatch Forecast, and Goose Forecast. Yellow-browed Warbler also remains as a
 separate operational forecast. The shared daily runner downloads Open-Meteo
 forecasts, aggregates weather at four coastal locations, and forecasts all
 four products:
@@ -654,7 +653,7 @@ same product has a previous forecast date, not as a revision of yesterday's run.
 
 The **Rare Birds** page has three top-level views—Atmospheric Indices,
 Forecasts, and Hotspots—with a secondary selector in each view. Atmospheric
-The Atlantic Index and Eastern Drift Index show transparent 0–100 component
+Atlantic Vagrant Watch and Eastern Vagrant Watch show transparent 0–100 component
 scores, component contributions and sub-signal explanations. They are
 experimental heuristic indices: four Dutch coastal weather stations and the
 preceding ten complete years of GB, IE, NL, BE and DK event summaries are
@@ -665,6 +664,10 @@ separate from the learned bird-record event forecasts. The Next Dutch Firsts
 ranking uses illustrative historical records and is not a calibrated multi-year
 forecast. Named hotspot tables show unavailable when a requested site is not
 present in the current location forecast.
+
+Eastern Vagrant Watch and Atlantic Vagrant Watch rarity forecasts, species
+rankings, hotspot tables and map tooltips display index scores on a 0–100 scale
+(for example, `12.7 / 100`), not percentages.
 
 The transport score uses positive cosine alignment with 90° easterly or 270°
 westerly winds, scaled by wind speed capped at 15 m/s. Persistence and
@@ -678,9 +681,9 @@ their index, and contribution is component score times component weight. The
 dashboard's calculation expander describes these formulas and the limitations
 of each regional proxy.
 
-Rare Birds forecasts, hotspots, Seawatch Day Rating, Migration, and Species
+Rare Birds forecasts, hotspots, Seawatch Forecast, Migration, and Species
 Explorer views show a status badge and confidence label. Confidence reflects
-model validation and data limitations; Seawatch Day Rating uses its forecast
+model validation and data limitations; Seawatch Forecast uses its forecast
 lead-time confidence. Experimental means a product is exploratory or lacks a
 validated forecast model, and low-confidence hotspot scores use heuristic
 suitability. Species Explorer labels its historical summaries as descriptive
@@ -871,7 +874,7 @@ The generated cell forecasts are written to
 `outputs/yellow_browed_location_forecast.csv`.
 ## Birder decision support
 
-- **GO / MAYBE / STAY HOME** banner (`src/seabird_guidance.py`): GO if Seawatch Day Rating ≥ 70, or ≥ 50 with Rarity Index ≥ 70; MAYBE if rating 35–69 or Rarity 50–69; otherwise STAY HOME.
+- **GO / MAYBE / STAY HOME** banner (`src/seabird_guidance.py`): GO if Seawatch Forecast ≥ 70, or ≥ 50 with Rarity Index ≥ 70; MAYBE if rating 35–69 or Rarity 50–69; otherwise STAY HOME.
 - **Dutch coast ranking** (`outputs/dutch_coast_ranking.csv`: `date, horizon_days, coast, score, rank`): mean best site score per region. Assumed groups: Wadden Islands (Texel, Vlieland, Terschelling, Schiermonnikoog), North Holland (Den Helder, Petten, Camperduin, IJmuiden, Bloemendaal aan Zee), South Holland (Maasvlakte), Delta (Neeltje Jans, Westkapelle).
 - **Score drivers**: `seawatch_day_rating.json` horizons gain `positive_drivers` and `negative_drivers`, plus `coast_ranking`. A species signal is "elevated" at ≥ 25% probability; negative points are score forgone.
 

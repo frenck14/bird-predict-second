@@ -1,4 +1,4 @@
-"""Train and evaluate the Seabird Index (good seawatching day) model."""
+"""Train and evaluate the Seawatch Forecast model."""
 
 from __future__ import annotations
 
@@ -45,10 +45,11 @@ EASTERN_EVALUATION_FILE = OUTPUTS / "eastern_vagrancy_evaluation.csv"
 ATLANTIC_EVALUATION_FILE = OUTPUTS / "atlantic_vagrancy_evaluation.csv"
 INFLUX_PERCENTILE = 90
 TRAINING_HORIZON_DAYS = 1
-# Same confusion-matrix cut-off as the Eastern Influx Index (also P90 target).
+# Same confusion-matrix cut-off as Eastern Vagrant Watch (also P90 target).
 CLASSIFICATION_THRESHOLD = 0.20
 PRODUCT_NAME = "Seabird Index"
-INTERPRETATION = "The Seabird Index represents the top 10% of seabird-event days."
+DISPLAY_PRODUCT_NAME = "Seawatch Forecast"
+INTERPRETATION = "Seawatch Forecast represents the top 10% of seabird-event days."
 COMPARISON_COLUMNS = [
     "model", "positive_days", "prevalence", "roc_auc", "pr_auc", "tp", "fp", "tn", "fn",
 ]
@@ -92,7 +93,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
     evaluation = _evaluate_forward_chaining(
         supervised,
         feature_columns,
-        PRODUCT_NAME,
+        DISPLAY_PRODUCT_NAME,
         CLASSIFICATION_THRESHOLD,
         influx_percentile=INFLUX_PERCENTILE,
     )
@@ -121,7 +122,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
         "model": estimator,
         "feature_columns": feature_columns,
         "species": PRODUCT_NAME,
-        "product_name": PRODUCT_NAME,
+        "product_name": DISPLAY_PRODUCT_NAME,
         "model_name": "Random Forest",
         "target_definition": (
             f"daily seabird-guild count >= P{INFLUX_PERCENTILE} of training-day counts"
@@ -185,14 +186,14 @@ def index_comparison(
     eastern = pd.read_csv(eastern_path).set_index("product")
     for label, product in (
         ("Yellow-browed Warbler", YELLOW_BROWED_PROXY),
-        ("Eastern Influx Index", "Eastern Influx Index"),
+        ("Eastern Vagrant Watch", "Eastern Vagrant Watch"),
     ):
         if product in eastern.index:
             rows.append(_comparison_row(label, eastern.loc[product]))
     atlantic = pd.read_csv(atlantic_path)
     if not atlantic.empty:
-        rows.append(_comparison_row("Atlantic Vagrancy Index", atlantic.iloc[0]))
-    rows.append(_comparison_row(PRODUCT_NAME, seabird_evaluation.iloc[0]))
+        rows.append(_comparison_row("Atlantic Vagrant Watch", atlantic.iloc[0]))
+    rows.append(_comparison_row("Seawatch Forecast", seabird_evaluation.iloc[0]))
     return pd.DataFrame(rows, columns=COMPARISON_COLUMNS)
 
 
@@ -208,7 +209,7 @@ def main() -> None:
     comparison = index_comparison(evaluations)
     comparison.to_csv(COMPARISON_OUTPUT, index=False)
     result = evaluations.iloc[0]
-    print(f"Saved {artifact['model_name']} for {artifact['species']}: "
+    print(f"Saved {artifact['model_name']} for {artifact['product_name']}: "
           f"{MODEL_OUTPUT.relative_to(ROOT)}")
     print("\nSpecies record totals and unique dates:")
     print(pd.DataFrame(artifact["target_species"]).to_string(index=False))

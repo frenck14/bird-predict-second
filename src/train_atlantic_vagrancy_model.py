@@ -1,4 +1,4 @@
-"""Train and evaluate the Atlantic Vagrancy Index arrival-day model."""
+"""Train and evaluate the Atlantic Vagrant Watch arrival-day model."""
 
 from __future__ import annotations
 
@@ -276,7 +276,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
         )
 
     evaluation = _evaluate_forward_chaining(
-        supervised, feature_columns, "Atlantic Vagrancy Index"
+        supervised, feature_columns, "Atlantic Vagrant Watch"
     )
     legacy_data = _load_legacy_counts(data)
     legacy_supervised, _ = _build_supervised(
@@ -323,6 +323,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
         "model": estimator,
         "feature_columns": feature_columns,
         "species": "Atlantic Vagrancy Index",
+        "product_name": "Atlantic Vagrant Watch",
         "model_name": "Random Forest",
         "target_definition": "one or more target-guild occurrences on target date",
         "target_species": species_summary.to_dict(orient="records"),
@@ -349,7 +350,7 @@ def main() -> None:
     importances.to_csv(IMPORTANCE_OUTPUT, index=False)
     evaluations.to_csv(EVALUATION_OUTPUT, index=False)
     print(
-        f"Saved {artifact['model_name']} for {artifact['species']}: "
+        f"Saved {artifact['model_name']} for {artifact['product_name']}: "
         f"{MODEL_OUTPUT.relative_to(ROOT)}"
     )
     print("\nSpecies record totals and unique dates:")

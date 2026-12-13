@@ -1,4 +1,4 @@
-"""Streamlit dashboard for the Eastern and Atlantic Vagrancy Indices."""
+"""Streamlit dashboard for Dutch bird-migration forecasts."""
 
 from __future__ import annotations
 
@@ -235,6 +235,17 @@ def read_last_run() -> dict[str, object] | None:
     if not RUN_METADATA.is_file():
         return None
     return json.loads(RUN_METADATA.read_text(encoding="utf-8"))
+
+
+def format_index_score(probability: float) -> str:
+    return format_score_100(float(probability) * 100)
+
+
+def format_score_100(score: float) -> str:
+    value = float(score)
+    if not 0 <= value <= 100:
+        raise ValueError("Index score must be between 0 and 100.")
+    return f"{value:.1f}/100"
 
 
 def build_location_map_data(
@@ -537,7 +548,12 @@ def show_atlantic_location_forecasts(
     map_file: Path = ATLANTIC_LOCATION_MAP_FILE,
     color_scale: float = 0.25,
 ) -> None:
-    title = "Seabird Index Hotspots" if product == "Seabird" else f"{product} Vagrancy Hotspots"
+    uses_index_scores = product in {"Atlantic", "Eastern", "Seabird"}
+    title = (
+        "Seawatch Forecast hotspots"
+        if product == "Seabird"
+        else f"{product} Vagrant Watch hotspots"
+    )
     st.subheader(title)
     key = product.lower()
     options = atlantic_layer_options()
@@ -553,7 +569,8 @@ def show_atlantic_location_forecasts(
     else:
         layer = GUILD_LAYER
     st.caption(
-        f"Cell probability = {product} Index probability "
+        f"Cell {'index score' if uses_index_scores else 'probability'} = "
+        f"{product} {'index score' if uses_index_scores else 'forecast probability'} "
         + ("x species suitability " if layer != GUILD_LAYER else "")
         + "x coastal suitability x regional suitability. Suitability "
         "weights are expert heuristics (islands, headlands, west-facing "
@@ -590,11 +607,16 @@ def show_atlantic_location_forecasts(
     strongest = selected.loc[selected["anomaly_score"].abs().idxmax()]
     metrics = st.columns(4)
     metrics[0].metric("Strongest hotspot", str(best["location"]))
-    metrics[1].metric("Probability", f"{best['forecast_probability']:.1%}")
+    metrics[1].metric(
+        "Index score" if uses_index_scores else "Probability",
+        format_index_score(best["forecast_probability"])
+        if uses_index_scores
+        else f"{best['forecast_probability']:.1%}",
+    )
     metrics[2].metric(
         "Strongest anomaly",
         str(strongest["location"]),
-        f"{strongest['anomaly_score'] * 100:+.2f} pp",
+        f"{strongest['anomaly_score'] * 100:+.2f} points",
     )
     metrics[3].metric("Risk level", str(best["risk_level"]))
 
@@ -603,11 +625,15 @@ def show_atlantic_location_forecasts(
             {
                 "Rank": range(1, len(frame) + 1),
                 "Location": frame["location"].to_numpy(),
-                "Probability": frame["forecast_probability"].map(
-                    lambda v: f"{v:.1%}"
+                "Index score" if uses_index_scores else "Probability": frame[
+                    "forecast_probability"
+                ].map(
+                    format_index_score
+                    if uses_index_scores
+                    else lambda v: f"{v:.1%}"
                 ).to_numpy(),
                 "Anomaly": frame["anomaly_score"].map(
-                    lambda v: f"{v * 100:+.2f} pp"
+                    lambda v: f"{v * 100:+.2f} points"
                 ).to_numpy(),
                 "Risk": frame["risk_level"].to_numpy(),
             }
@@ -647,7 +673,7 @@ def show_atlantic_location_forecasts(
             for v in (selected["forecast_probability"] / color_scale).clip(0, 1)
         ]
         selected["forecast_percent"] = selected["forecast_probability"].map(
-            lambda v: f"{v:.1%}"
+            format_index_score if uses_index_scores else lambda v: f"{v:.1%}"
         )
         st.pydeck_chart(
             pdk.Deck(
@@ -664,7 +690,13 @@ def show_atlantic_location_forecasts(
                 initial_view_state=pdk.ViewState(
                     latitude=54.5, longitude=-2.0, zoom=4
                 ),
-                tooltip={"html": "<b>{location}</b><br/>{forecast_percent}"},
+                tooltip={
+                    "html": (
+                        "<b>{location}</b><br/>Index score: {forecast_percent}"
+                        if uses_index_scores
+                        else "<b>{location}</b><br/>{forecast_percent}"
+                    )
+                },
             ),
             width="stretch",
             height=480,
@@ -672,7 +704,7 @@ def show_atlantic_location_forecasts(
     if layer == GUILD_LAYER and map_file.is_file():
         st.image(
             str(map_file),
-            caption=f"{product} hotspots: tomorrow, +3, +7 and +14 days.",
+            caption=f"{title}: tomorrow, +3, +7 and +14 days.",
             width="stretch",
         )
 
@@ -709,7 +741,7 @@ def eastern_hotspot_frame(selection: list[str]) -> tuple[pd.DataFrame | None, st
 
 
 def show_eastern_hotspots(color_scale: float = 1.0) -> None:
-    st.subheader("Eastern Vagrancy Hotspots")
+    st.subheader("Eastern Vagrant Watch hotspots")
     names = [str(s["species"]) for s in EASTERN_SPECIES_LAYERS]
     selection = st.multiselect(
         "Species",
@@ -717,7 +749,7 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
         default=[EASTERN_GUILD_LAYER],
         help=(
             "All Eastern Species shows the guild layer. Several species are "
-            "combined using the maximum species probability per cell."
+            "combined using the maximum species index score per cell."
         ),
         key="eastern_species",
     )
@@ -729,9 +761,9 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
         st.info(f"No {label} hotspot forecast is available yet. Run the forecast.")
         return
     st.caption(
-        "Cell probability = Eastern Index probability x species suitability "
+        "Cell index score = Eastern Vagrant Watch score x species suitability "
         "x coastal suitability x regional suitability; multiple species use "
-        "the maximum probability per cell. Hotspot suitability is the "
+        "the maximum score per cell. Hotspot suitability is the "
         "suitability product; historical occupancy is the share of years with "
         "GBIF records in the cell. Suitability weights are expert heuristics, "
         "not trained or validated."
@@ -758,9 +790,14 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
     best = ranked.iloc[0]
     metrics = st.columns(4)
     metrics[0].metric("Selected species", label)
-    metrics[1].metric("Predicted probability", f"{best['forecast_probability']:.1%}")
+    metrics[1].metric(
+        "Index score", format_index_score(best["forecast_probability"])
+    )
     metrics[2].metric("Hotspot suitability", f"{best['hotspot_suitability']:.2f}")
-    metrics[3].metric("Historical occupancy", f"{best['historical_occupancy']:.0%}")
+    metrics[3].metric(
+        "Historical occupancy",
+        format_index_score(best["historical_occupancy"]),
+    )
     st.caption(f"Strongest hotspot: {best['location']} ({best['driving_species']}).")
 
     def ranking(rows: pd.DataFrame) -> pd.DataFrame:
@@ -769,14 +806,14 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
                 "Rank": range(1, len(rows) + 1),
                 "Location": rows["location"].to_numpy(),
                 "Species": rows["driving_species"].to_numpy(),
-                "Predicted probability": rows["forecast_probability"]
-                .map(lambda v: f"{v:.1%}")
+                "Index score": rows["forecast_probability"]
+                .map(format_index_score)
                 .to_numpy(),
                 "Hotspot suitability": rows["hotspot_suitability"]
                 .map(lambda v: f"{v:.2f}")
                 .to_numpy(),
                 "Historical occupancy": rows["historical_occupancy"]
-                .map(lambda v: f"{v:.0%}")
+                .map(format_index_score)
                 .to_numpy(),
             }
         )
@@ -802,13 +839,13 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
             for v in (selected["forecast_probability"] / color_scale).clip(0, 1)
         ]
         selected["forecast_percent"] = selected["forecast_probability"].map(
-            lambda v: f"{v:.1%}"
+            format_index_score
         )
         selected["suitability_text"] = selected["hotspot_suitability"].map(
             lambda v: f"{v:.2f}"
         )
         selected["occupancy_text"] = selected["historical_occupancy"].map(
-            lambda v: f"{v:.0%}"
+            format_index_score
         )
         st.pydeck_chart(
             pdk.Deck(
@@ -827,7 +864,7 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
                 ),
                 tooltip={
                     "html": "<b>{location}</b><br/>{driving_species}<br/>"
-                    "Probability {forecast_percent}<br/>"
+                    "Index score {forecast_percent}<br/>"
                     "Suitability {suitability_text}<br/>"
                     "Occupancy {occupancy_text}"
                 },
@@ -838,7 +875,7 @@ def show_eastern_hotspots(color_scale: float = 1.0) -> None:
     if label == EASTERN_GUILD_LAYER and EASTERN_LOCATION_MAP_FILE.is_file():
         st.image(
             str(EASTERN_LOCATION_MAP_FILE),
-            caption="Eastern hotspots: tomorrow, +3, +7 and +14 days.",
+            caption="Eastern Vagrant Watch hotspots: tomorrow, +3, +7 and +14 days.",
             width="stretch",
         )
 
@@ -850,9 +887,9 @@ def show_eastern_target_species() -> None:
         return
     frame = pd.read_csv(EASTERN_TARGET_SPECIES_CSV)
     st.caption(
-        "Species ranked by predicted probability (Eastern Index x seasonal "
+        "Species ranked by index score (Eastern Vagrant Watch x seasonal "
         "weight x peak cell suitability). Historical percentile is the share "
-        "of historical model-output days with a lower probability; stars "
+        "of historical model-output days with a lower score; stars "
         "follow the percentile bands (95+ = 5, 90-95 = 4, 75-90 = 3, "
         "50-75 = 2, below 50 = 1)."
     )
@@ -872,12 +909,18 @@ def show_eastern_target_species() -> None:
         .sort_values("rank")
         .head(10)
     )
+    if "index_score" in shown:
+        index_scores = shown["index_score"].map(
+            lambda value: f"{float(value):.1f} / 100"
+        )
+    else:
+        index_scores = shown["probability"].map(format_index_score)
     st.dataframe(
         pd.DataFrame(
             {
                 "Rank": shown["rank"].to_numpy(),
                 "Species": shown["species"].to_numpy(),
-                "Probability": shown["probability"].map(lambda v: f"{v:.1%}").to_numpy(),
+                "Index score": index_scores.to_numpy(),
                 "Historical percentile": shown["historical_percentile"]
                 .map(lambda v: f"{v:.1f}")
                 .to_numpy(),
@@ -977,9 +1020,10 @@ def show_seabird_decision_support() -> None:
         st.session_state["species_leaderboard_Seabirds"] = {"selection": {"rows": []}}
 
     selected_product = st.selectbox(
-        "Seabird Product:",
+        "Seawatch Forecast product:",
         ["General Seabird Index", *sorted(species_names)],
         format_func=lambda name: {
+            "General Seabird Index": "Seawatch Forecast",
             "European Storm-petrel": "🌀 Storm-petrels · European Storm-petrel",
             "Northern Fulmar": "🌊 Rare seabirds · Northern Fulmar",
             "Sooty Shearwater": "🐦 Shearwaters · Sooty Shearwater",
@@ -995,7 +1039,7 @@ def show_seabird_decision_support() -> None:
             st.info(
                 f"No independent species forecast is available for {selected_product}. "
                 "This species is listed in the seabird dataset configuration but has "
-                "no species model. The General Seabird Index is a pooled forecast "
+                "no species model. Seawatch Forecast is a pooled forecast "
                 "for the configured core taxa, not a forecast for this species."
             )
         else:
@@ -1006,22 +1050,23 @@ def show_seabird_decision_support() -> None:
         return
     horizons = support["horizons"]
     st.caption(
-        "Index score: 100 equals a Major Seawatch Day probability (50%). "
-        "Status bands: Normal <10%, Good 10-25%, Excellent 25-50%, Major "
-        "50%+. Confidence is a lead-time rule, not a calibrated interval. "
+        "Index score combines weighted seabird event scores and weather bonuses. "
+        "Rating bands: Poor below 25.0/100, Fair 25.0–49.0/100, "
+        "Good 50.0–69.0/100, Excellent 70.0–84.0/100, Major from 85.0/100. "
+        "Confidence is a lead-time rule, not a calibrated interval. "
         "Wind is the national coastal wind driving the model and applies to "
         "every site."
     )
     tomorrow = horizons[0]
     card = st.columns(4)
     card[0].metric(
-        "Seabird probability",
-        f"{tomorrow['probability']:.1%}",
+        "Seawatch forecast score",
+        format_index_score(tomorrow["probability"]),
         trend_text(tomorrow["trend"]),
         delta_color="off",
     )
     card[1].metric("Event status", tomorrow["status"])
-    card[2].metric("Index score", f"{tomorrow['score']}/100")
+    card[2].metric("Seawatch Day Rating", format_score_100(tomorrow["score"]))
     card[3].metric("Recommended coast", tomorrow["recommended_coast"]["coast"])
 
     tabs = st.tabs([h["label"] for h in horizons])
@@ -1029,10 +1074,12 @@ def show_seabird_decision_support() -> None:
         with tab:
             st.markdown(f"**{horizon['label']} · {horizon['date']}**")
             metrics = st.columns(4)
-            metrics[0].metric("Seabird Index score", f"{horizon['score']}/100")
+            metrics[0].metric(
+                "Seawatch Day Rating", format_score_100(horizon["score"])
+            )
             metrics[1].metric(
-                "Event probability",
-                f"{horizon['probability']:.1%}",
+                "Event score",
+                format_index_score(horizon["probability"]),
                 trend_text(horizon["trend"]),
                 delta_color="off",
             )
@@ -1054,8 +1101,7 @@ def show_seabird_decision_support() -> None:
                                 "Rank": site["rank"],
                                 "Location": site["location"],
                                 "Country": site["country"],
-                                "Score": site["score"],
-                                "Probability": f"{site['probability']:.1%}",
+                                "Index score": format_score_100(site["score"]),
                             }
                             for site in horizon["best_locations"]
                         ]
@@ -1070,8 +1116,7 @@ def show_seabird_decision_support() -> None:
                             {
                                 "Rank": site["rank"],
                                 "Location": site["location"],
-                                "Score": site["score"],
-                                "Probability": f"{site['probability']:.1%}",
+                                "Index score": format_score_100(site["score"]),
                             }
                             for site in horizon["best_dutch_locations"]
                         ]
@@ -1085,9 +1130,9 @@ def show_seabird_decision_support() -> None:
                 sites["color"] = [marker_color(v / top) for v in sites["probability"]]
                 sites["radius"] = 6000 + 14000 * (sites["probability"] / top)
                 sites["rank_label"] = sites["rank"].astype(str)
-                sites["score_text"] = sites["score"].astype(str) + "/100"
-                sites["probability_text"] = sites["probability"].map(
-                    lambda v: f"{v:.1%}"
+                sites["score_text"] = sites["score"].map(format_score_100)
+                sites["index_score_text"] = sites["probability"].map(
+                    format_index_score
                 )
                 sites["wind_text"] = horizon["wind"]["text"]
                 sites["confidence"] = horizon["confidence"]
@@ -1117,7 +1162,8 @@ def show_seabird_decision_support() -> None:
                         tooltip={
                             "html": (
                                 "<b>#{rank_label} {location}</b><br/>"
-                                "Score: {score_text} ({probability_text})<br/>"
+                                "Seawatch Day Rating: {score_text}<br/>"
+                                "Event score: {index_score_text}<br/>"
                                 "Wind: {wind_text}<br/>"
                                 "Confidence: {confidence}"
                             )
@@ -1139,10 +1185,13 @@ def show_seabird_species_detail(
     if forecast is not None:
         ordered = forecast.sort_values("date")
         scores = st.columns(3)
-        scores[0].metric("First forecast day", f"{ordered.iloc[0]['probability']:.1%}")
+        scores[0].metric(
+            "First forecast day score",
+            format_index_score(ordered.iloc[0]["probability"]),
+        )
         scores[1].metric(
             "Change to next forecast day",
-            f"{(ordered.iloc[1]['probability'] - ordered.iloc[0]['probability']) * 100:+.1f} pp"
+            f"{(ordered.iloc[1]['probability'] - ordered.iloc[0]['probability']) * 100:+.1f} points"
             if len(ordered) > 1 else "Unavailable",
         )
         scores[2].metric(
@@ -1159,7 +1208,7 @@ def show_seabird_species_detail(
         else:
             st.info("Dutch location forecast is unavailable for this species.")
         st.line_chart(
-            ordered.set_index("date")["probability"].mul(100).rename("Probability (%)"),
+            ordered.set_index("date")["probability"].mul(100).rename("Index score (/100)"),
             width="stretch",
         )
         st.caption("Change compares forecast dates, not revisions to an earlier forecast.")
@@ -1367,7 +1416,8 @@ def show_recommendation_banner() -> None:
         with tab:
             message = (
                 f"{item['icon']} **{item['decision']}**\n\n"
-                f"Seawatch Day Rating: {item['seawatch_day_rating']:.0f}  \n"
+                f"Seawatch Day Rating: "
+                f"{format_score_100(item['seawatch_day_rating'])}  \n"
                 f"Rarity Index: {item['rarity_index']:.0f}\n\n"
                 f"Best coast: {item['best_coast']}  \n"
                 f"Best site: {item['best_site']}"
@@ -1393,13 +1443,13 @@ def show_seawatch_day_rating() -> None:
     document = json.loads(RATING_JSON_OUTPUT.read_text(encoding="utf-8"))
     horizons = document.get("horizons", [])
     if not horizons:
-        raise ValueError("Seawatch Day Rating JSON contains no forecast horizons.")
+        raise ValueError("Seawatch Day Rating data contains no forecast horizons.")
     tomorrow = horizons[0]
     show_prediction_status(
         "Forecast Model", str(tomorrow.get("confidence", "Experimental"))
     )
     metrics = st.columns(4)
-    metrics[0].metric("Score", f"{tomorrow['score']}/100")
+    metrics[0].metric("Score", format_score_100(tomorrow["score"]))
     metrics[1].metric("Rating", tomorrow["rating"])
     metrics[2].metric("Confidence", tomorrow["confidence"])
     metrics[3].metric("Best Coast", tomorrow["best_coast"]["coast"])
@@ -1409,7 +1459,7 @@ def show_seawatch_day_rating() -> None:
         st.markdown(
             "**Top 3 Dutch Sites:** "
             + " · ".join(
-                f"{site['location']} ({site['score']}/100)"
+                f"{site['location']} ({format_score_100(site['score'])})"
                 for site in dutch
             )
         )
@@ -1430,7 +1480,7 @@ def show_seawatch_day_rating() -> None:
         with tab:
             st.markdown(f"**{horizon['date']}**")
             horizon_metrics = st.columns(4)
-            horizon_metrics[0].metric("Score", f"{horizon['score']}/100")
+            horizon_metrics[0].metric("Score", format_score_100(horizon["score"]))
             horizon_metrics[1].metric("Rating", horizon["rating"])
             horizon_metrics[2].metric("Confidence", horizon["confidence"])
             horizon_metrics[3].metric(
@@ -1441,7 +1491,7 @@ def show_seawatch_day_rating() -> None:
                 "**Top 3 Dutch Sites:** "
                 + (
                     " · ".join(
-                        f"{site['location']} ({site['score']}/100)"
+                        f"{site['location']} ({format_score_100(site['score'])})"
                         for site in horizon.get("top3_dutch_sites", [])
                     )
                     or "No site data"
@@ -1528,7 +1578,9 @@ def show_rarity_index() -> None:
                 [
                     {
                         "Species": species,
-                        "Probability": f"{horizon['species_probabilities'][species]:.1%}",
+                        "Index score": format_index_score(
+                            horizon["species_probabilities"][species]
+                        ),
                         "Rarity weight": document["rarity_weights"][species],
                         "Weighted rarity potential": (
                             horizon["rarity_contributions"][species]
@@ -1595,7 +1647,7 @@ def show_goose_horizon(horizon: dict[str, object], document: dict[str, object]) 
         pd.DataFrame(
             [
                 {"Rank": item["rank"], "Species": item["species"],
-                 "Probability": f"{item['probability']:.1%}",
+                 "Index score": format_index_score(item["probability"]),
                  "Rarity weight": item["rarity_weight"],
                  "Target score": round(item["target_score"], 3)}
                 for item in horizon["target_geese"]
@@ -1652,7 +1704,9 @@ def show_goose_horizon(horizon: dict[str, object], document: dict[str, object]) 
             [
                 {
                     "Species": item["species"],
-                    "European activity": f"{item['probability']:.1%}",
+                    "European activity score": format_index_score(
+                        item["probability"]
+                    ),
                     "Activity score": item["activity_score"],
                     "European percentile": item["european_percentile"],
                     "Historical context": item["historical_label"],
@@ -2023,29 +2077,49 @@ def read_forecast(path: Path) -> pd.DataFrame | None:
     return frame
 
 
-def forecast_panel(title: str, path: Path, plot: Path) -> None:
+def forecast_panel(
+    title: str, path: Path, plot: Path, *, as_index_score: bool = False
+) -> None:
     st.subheader(title)
     forecast = read_forecast(path)
     if forecast is None:
         st.info("Forecast unavailable. Run the daily forecast.")
         return
     latest = forecast.iloc[0]
+    display_value = (
+        format_index_score(latest["probability"])
+        if as_index_score
+        else f"{latest['probability']:.1%}"
+    )
+    value_label = "Index score" if as_index_score else "Next-day probability"
     st.metric(
-        "Next-day probability",
-        f"{latest['probability']:.1%}",
+        value_label,
+        display_value,
         str(latest["risk_level"]),
         delta_color="off",
     )
     st.caption(f"First forecast date: {latest['date']:%Y-%m-%d}")
     chart = forecast.set_index("date")[["probability"]].mul(100)
-    chart.columns = ["Predicted probability (%)"]
-    st.line_chart(chart, y="Predicted probability (%)", width="stretch")
+    chart_label = (
+        "Index score (/100)"
+        if as_index_score
+        else "Predicted probability (%)"
+    )
+    chart.columns = [chart_label]
+    st.line_chart(chart, y=chart_label, width="stretch")
     if plot.is_file():
         st.image(str(plot), width="stretch")
     with st.expander("Daily predictions"):
         display = forecast.copy()
         display["date"] = display["date"].dt.strftime("%Y-%m-%d")
-        display["probability"] = display["probability"].map(lambda p: f"{p:.1%}")
+        if as_index_score:
+            display["Index score"] = display.pop("probability").map(
+                format_index_score
+            )
+        else:
+            display["probability"] = display["probability"].map(
+                lambda p: f"{p:.1%}"
+            )
         st.dataframe(display, width="stretch", hide_index=True)
 
 
@@ -2053,11 +2127,11 @@ def show_atmospheric_index(family: str) -> None:
     if family == "Eastern":
         score_column = "eastern_drift_index"
         component_column = "eastern_components"
-        title = "Eastern Drift Index"
+        title = "Eastern Vagrant Watch"
     elif family == "Atlantic":
         score_column = "atlantic_index"
         component_column = "atlantic_components"
-        title = "Atlantic Index"
+        title = "Atlantic Vagrant Watch"
     else:
         raise ValueError(f"Unknown atmospheric index family: {family}.")
 
@@ -2106,10 +2180,10 @@ def show_atmospheric_index(family: str) -> None:
             "- Historical activity scores are log-scaled monthly counts from "
             "the 10 complete years before the forecast year, relative to the "
             "busiest month. They are historical seasonality, not live arrivals.\n"
-            "- Sub-signals are equally weighted within each component. The "
-            "Eastern index equally weights its three components; the Atlantic "
-            "index equally weights its four. Contribution = component score × "
-            "component weight."
+            "- Sub-signals are equally weighted within each component. "
+            "Eastern Vagrant Watch equally weights its three components; "
+            "Atlantic Vagrant Watch equally weights its four. Contribution = "
+            "component score × component weight."
         )
     selected_date = st.selectbox(
         "Forecast date",
@@ -2121,12 +2195,12 @@ def show_atmospheric_index(family: str) -> None:
         item for item in forecasts if item["date"] == pd.Timestamp(selected_date)
     )
     score = float(forecast[score_column])
-    st.metric(f"{title} · {selected_date:%d %b}", f"{score:.0f}/100")
-    st.progress(score / 100.0, text=f"Composite score: {score:.1f} / 100")
+    st.metric(f"{title} · {selected_date:%d %b}", format_score_100(score))
+    st.progress(score / 100.0, text=f"Composite score: {format_score_100(score)}")
     trend = pd.DataFrame(
         {
-            "Eastern Drift Index": [item["eastern_drift_index"] for item in forecasts],
-            "Atlantic Index": [item["atlantic_index"] for item in forecasts],
+            "Eastern Vagrant Watch": [item["eastern_drift_index"] for item in forecasts],
+            "Atlantic Vagrant Watch": [item["atlantic_index"] for item in forecasts],
         },
         index=pd.DatetimeIndex([item["date"] for item in forecasts], name="Date"),
     )
@@ -2140,18 +2214,18 @@ def show_atmospheric_index(family: str) -> None:
             raise TypeError(f"{title} contains an invalid component.")
         with column.container(border=True):
             st.subheader(component.name)
-            st.metric("Component score", f"{component.score:.0f}/100")
+            st.metric("Component score", format_score_100(component.score))
             st.progress(component.score / 100.0)
             st.metric(
                 "Contribution to index",
                 f"{component.contribution:.1f} points",
-                f"{component.weight:.0%} weight",
+                f"{component.weight * 100:.1f}/100 weight",
             )
             st.caption(component.explanation)
             signal_rows = [
                 {
                     "Driver": signal.name,
-                    "Score": f"{signal.score:.0f}/100",
+                    "Score": format_score_100(signal.score),
                     "Explanation": signal.explanation,
                 }
                 for signal in component.signals
@@ -2221,13 +2295,15 @@ def show_rare_hotspot_sites(path: Path, sites: tuple[str, ...]) -> None:
                 site_rows["date"].dt.date.eq(date), "forecast_probability"
             ]
             row[f"{label} · {date:%b %d}"] = (
-                f"{values.max():.1%}" if not values.empty else "Unavailable"
+                format_index_score(values.max())
+                if not values.empty
+                else "Unavailable"
             )
         rows.append(row)
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     st.caption(
         "Unavailable means the current forecast has no exact matching site; "
-        "available cell probabilities use heuristic site suitability."
+        "available index scores use heuristic site suitability."
     )
 
 
@@ -2271,7 +2347,7 @@ def dashboard_species_leader(
         value = float(daily.loc[forecast_date])
         previous = daily.get(forecast_date - pd.Timedelta(days=1))
         trend = (
-            f"{(value - float(previous)) * 100:+.1f} pp vs previous forecast day"
+            f"{(value - float(previous)) * 100:+.1f} points vs previous forecast day"
             if previous is not None and pd.notna(previous) else None
         )
         candidates.append((str(layer["species"]), value, trend))
@@ -2344,14 +2420,18 @@ def show_dashboard() -> None:
     cards = st.columns(4)
     with cards[0].container(border=True):
         st.metric(
-            "🌊 North Sea Vagrancy Index",
-            f"{eastern.loc[eastern['date'].eq(eastern_date), 'probability'].iloc[0]:.1%}" if eastern is not None else "Unavailable",
+            "🌏 Eastern Vagrant Watch",
+            format_index_score(
+                eastern.loc[
+                    eastern["date"].eq(eastern_date), "probability"
+                ].iloc[0]
+            ) if eastern is not None else "Unavailable",
             dashboard_previous_day(eastern, eastern_date, "probability", 100, "pp") if eastern_date is not None else None,
             delta_color="off",
-            help="The existing Eastern Vagrancy Index, based on pooled eastern-vagrant records.",
+            help="Index score based on pooled eastern-vagrant records.",
         )
         st.caption(
-            f"Eastern Vagrancy Index · Forecast date: {eastern_date:%Y-%m-%d} · "
+            f"Eastern Vagrant Watch · Forecast date: {eastern_date:%Y-%m-%d} · "
             f"Risk: {eastern.loc[eastern['date'].eq(eastern_date), 'risk_level'].iloc[0]}"
             if eastern is not None else "Forecast unavailable"
         )
@@ -2361,12 +2441,13 @@ def show_dashboard() -> None:
     with cards[1].container(border=True):
         st.metric(
             "🔥 Atlantic Vagrant Watch",
-            f"{atlantic_leader[1]:.3%}" if atlantic_leader else "Unavailable",
+            format_index_score(atlantic_leader[1]) if atlantic_leader else "Unavailable",
             atlantic_leader[2] if atlantic_leader else None,
             delta_color="off",
+            help="Index score for the leading Atlantic species layer.",
         )
         st.caption(
-            f"Highest species-layer cell probability · Forecast date: {atlantic_date:%Y-%m-%d}"
+            f"Highest species-layer index score · Forecast date: {atlantic_date:%Y-%m-%d}"
             if atlantic_leader and atlantic_date is not None
             else f"Species forecast unavailable · Index date: {atlantic_date:%Y-%m-%d}"
             if atlantic_date is not None else "Species forecast unavailable"
@@ -2387,9 +2468,10 @@ def show_dashboard() -> None:
         seabird_leader = max(species_points, key=species_points.get) if species_points else None
         st.metric(
             "🌊 Seawatch Day Rating",
-            f"{rating['score']}/100" if rating else "Unavailable",
+            format_score_100(rating["score"]) if rating else "Unavailable",
             rating_trend,
             delta_color="off",
+            help="Seawatch day score on a 0–100 scale.",
         )
         st.caption(f"Forecast date: {rating['date']}" if rating else "No forecast")
         st.caption(f"Rating: {rating['rating']} · Leading species contribution: {seabird_leader or 'unavailable'}" if rating else "Leading species contribution: unavailable")
@@ -2426,12 +2508,13 @@ def show_dashboard() -> None:
         if eastern is not None:
             row = eastern.loc[eastern["date"].eq(eastern_date)].iloc[0]
             parts.append(
-                f"The Eastern Vagrancy Index for {row['date']:%d %b %Y} is "
-                f"{row['probability']:.1%} ({row['risk_level']})."
+                f"Eastern Vagrant Watch is {format_index_score(row['probability'])} "
+                f"for {row['date']:%d %b %Y} ({row['risk_level']})."
             )
         if rating:
             parts.append(
-                f"Seawatching is rated {rating['rating']} for {rating['date']}; "
+                f"Seawatch Day Rating is {format_score_100(rating['score'])} "
+                f"({rating['rating']}) for {rating['date']}; "
                 f"the leading coast is {rating['best_coast']['coast']}."
             )
         if goose:
@@ -2461,27 +2544,28 @@ def show_dashboard() -> None:
             st.metric(label, value)
             st.caption(note)
     changes = []
-    if ready:
-        for label, path in (
-            ("Eastern", EASTERN_FORECAST_FILE),
-            ("Atlantic", ATLANTIC_FORECAST_FILE),
-            ("Seabird", SEABIRD_FORECAST_FILE),
-        ):
-            frame = read_forecast(path)
-            if frame is not None:
-                first_date = expected if expected is not None else frame["date"].min()
-                if not frame["date"].eq(first_date).any():
-                    continue
-                start = frame.loc[frame["date"].eq(first_date), "probability"]
-                later = frame.loc[frame["date"].eq(first_date + pd.Timedelta(days=6)), "probability"]
-                if not start.empty and not later.empty:
-                    changes.append((label, float(later.iloc[0] - start.iloc[0])))
+    for label, frame, column, scale in (
+        ("Eastern Vagrant Watch", eastern, "probability", 100),
+        ("Atlantic Vagrant Watch", atlantic, "probability", 100),
+        ("Seawatch Forecast", rating_frame, "score", 1),
+    ):
+        if frame is None:
+            continue
+        first_date = expected if expected is not None else frame["date"].min()
+        if not frame["date"].eq(first_date).any():
+            continue
+        start = frame.loc[frame["date"].eq(first_date), column]
+        later = frame.loc[
+            frame["date"].eq(first_date + pd.Timedelta(days=6)), column
+        ]
+        if not start.empty and not later.empty:
+            changes.append((label, float(later.iloc[0] - start.iloc[0]) * scale))
     with cols[3].container(border=True):
         best = max(changes, key=lambda item: item[1]) if changes else None
         st.metric(
             "📈 Largest improving index",
             best[0] if best and best[1] > 0 else "None" if best else "Unavailable",
-            f"{best[1] * 100:+.1f} pp" if best and best[1] > 0 else None,
+            f"{best[1]:+.1f} points" if best and best[1] > 0 else None,
             delta_color="off",
         )
         st.caption("Change from first forecast day to +7 days, not a forecast revision")
@@ -2518,14 +2602,15 @@ def show_rare_birds() -> None:
                 "Next Dutch Firsts; Corvo demo records are not live forecast inputs."
             )
             st.caption(
-                "See Atlantic Index for the weather and historical-record "
-                "component scores behind the transport outlook."
+                "The atmospheric view shows the weather and historical-record "
+                "component scores behind this index-score outlook."
             )
             if forecast_ready():
                 forecast_panel(
-                    "Atlantic Vagrancy Forecast · 1–14 days",
+                    "Atlantic Vagrant Watch · 1–14 days",
                     ATLANTIC_FORECAST_FILE,
                     ATLANTIC_PLOT_FILE,
+                    as_index_score=True,
                 )
                 st.caption(ATLANTIC_VAGRANCY_DESCRIPTION)
                 species = {
@@ -2539,8 +2624,8 @@ def show_rare_birds() -> None:
             show_prediction_status("Forecast Model", "Medium")
             st.caption(
                 "Siberian and East Asian vagrants, with the short-term Eastern "
-                "Vagrancy forecast and species ranking. Easterly drift and "
-                "Scandinavian blocking proxies are detailed in Eastern Drift Index."
+                "Vagrant Watch score and species ranking. Easterly drift and "
+                "Scandinavian blocking proxies are shown in the atmospheric view."
             )
             st.info(
                 "This forecast's occurrence training set covers Great Britain, "
@@ -2549,9 +2634,10 @@ def show_rare_birds() -> None:
             )
             if forecast_ready():
                 forecast_panel(
-                    "Eastern Vagrancy Forecast · 1–14 days",
+                    "Eastern Vagrant Watch · 1–14 days",
                     EASTERN_FORECAST_FILE,
                     EASTERN_PLOT_FILE,
+                    as_index_score=True,
                 )
                 show_eastern_target_species()
         else:
@@ -2561,39 +2647,41 @@ def show_rare_birds() -> None:
     if section == "Atmospheric Indices":
         view = st.segmented_control(
             "Atmospheric indices",
-            ["🌊 Atlantic Index", "🌏 Eastern Drift Index", "🧭 Blocking Index"],
-            default="🌊 Atlantic Index",
+            ["🌊 Atlantic Vagrant Watch", "🌏 Eastern Vagrant Watch", "🧭 Blocking Index"],
+            default="🌊 Atlantic Vagrant Watch",
             key="rare_atmospheric_view",
         )
-        if view == "🌊 Atlantic Index":
-            st.subheader("🌊 Atlantic Index")
+        if view == "🌊 Atlantic Vagrant Watch":
+            st.subheader("🌊 Atlantic Vagrant Watch")
             show_prediction_status("Forecast Model", "Experimental")
             st.caption(
-                "Atlantic vagrancy event probability; this is a weather-informed "
+                "Atlantic Vagrant Watch index score; this is a weather-informed "
                 "bird-record forecast, not a direct airflow measurement."
             )
             if forecast_ready():
                 show_atmospheric_index("Atlantic")
-                with st.expander("Learned Atlantic Vagrancy event forecast"):
+                with st.expander("Learned Atlantic Vagrant Watch forecast"):
                     forecast_panel(
-                        "Atlantic Vagrancy Forecast · 1–14 days",
+                        "Atlantic Vagrant Watch · 1–14 days",
                         ATLANTIC_FORECAST_FILE,
                         ATLANTIC_PLOT_FILE,
+                        as_index_score=True,
                     )
-        elif view == "🌏 Eastern Drift Index":
-            st.subheader("🌏 Eastern Drift Index")
+        elif view == "🌏 Eastern Vagrant Watch":
+            st.subheader("🌏 Eastern Vagrant Watch")
             show_prediction_status("Forecast Model", "Experimental")
             st.caption(
-                "Eastern-vagrant event probability; it is not a direct easterly "
+                "Eastern Vagrant Watch index score; it is not a direct easterly "
                 "airflow or Siberian drift measurement."
             )
             if forecast_ready():
                 show_atmospheric_index("Eastern")
-                with st.expander("Learned Eastern Vagrancy event forecast"):
+                with st.expander("Learned Eastern Vagrant Watch forecast"):
                     forecast_panel(
-                        "Eastern Vagrancy Forecast · 1–14 days",
+                        "Eastern Vagrant Watch · 1–14 days",
                         EASTERN_FORECAST_FILE,
                         EASTERN_PLOT_FILE,
+                        as_index_score=True,
                     )
         else:
             st.subheader("🧭 Blocking Index")
@@ -2601,7 +2689,7 @@ def show_rare_birds() -> None:
             st.info(
                 "The current weather feed covers four Dutch coastal stations, "
                 "not the Scandinavian pressure field needed to calculate a "
-                "standalone blocking index. The Eastern Drift Index displays "
+                "standalone blocking index. Eastern Vagrant Watch displays "
                 "its explicitly labelled local easterly-persistence proxy."
             )
             st.caption(
@@ -2742,7 +2830,9 @@ def show_seabird_backtest() -> None:
     rating = result["rating"]
     tomorrow = rating.loc[rating["forecast_day"].eq(1)].iloc[0]
     metrics = st.columns(4)
-    metrics[0].metric("Seawatch Day Rating", f"{tomorrow['score']}/100")
+    metrics[0].metric(
+        "Seawatch Day Rating", format_score_100(tomorrow["score"])
+    )
     metrics[1].metric("Rating", tomorrow["rating"])
     metrics[2].metric("Best coast", tomorrow["best_coast"])
     metrics[3].metric(
@@ -2937,8 +3027,13 @@ def show_seawatching() -> None:
             show_seawatch_day_rating()
         with st.expander("Seawatch recommendation"):
             show_recommendation_banner()
-        with st.expander("Seabird Index forecast and daily predictions"):
-            forecast_panel("Seabird Index", SEABIRD_FORECAST_FILE, SEABIRD_PLOT_FILE)
+        with st.expander("Seawatch Forecast and daily predictions"):
+            forecast_panel(
+                "Seawatch Forecast",
+                SEABIRD_FORECAST_FILE,
+                SEABIRD_PLOT_FILE,
+                as_index_score=True,
+            )
         with st.expander("Rare seabird potential"):
             show_rarity_index()
     elif section == "Species & sites":
@@ -2990,10 +3085,10 @@ def show_migration() -> None:
     if not forecast_ready():
         return
     section = st.radio(
-        "Explore migration", ["Goose forecast", "Migration pulse & influx", "Waterfowl"],
+        "Explore migration", ["Goose Forecast", "Migration pulse & influx", "Waterfowl"],
         horizontal=True, key="migration_section",
     )
-    if section == "Goose forecast":
+    if section == "Goose Forecast":
         with st.container(border=True):
             show_goose_forecast()
     elif section == "Migration pulse & influx":
@@ -3016,7 +3111,7 @@ def show_migration() -> None:
                 "Season": "Outside winter training season" if item.get("off_season") else "Winter",
             })
         st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
-        st.caption("Detailed site rankings, weather and species contributions are in Goose forecast.")
+        st.caption("Detailed site rankings, weather and species contributions are in Goose Forecast.")
     else:
         st.subheader("Waterfowl movements")
         st.write("🪿 Geese: the Goose Forecast provides activity, rare species and regional rankings.")
@@ -3114,13 +3209,13 @@ def show_species_leaderboard(group: str, species: dict[str, str]) -> None:
         )
     else:
         st.caption(
-            "Score: first forecast day's highest species-layer cell probability; "
+            "Index score: first forecast day's highest species-layer cell score; "
             "best region is that cell. These are heuristic location-layer scores."
         )
     st.caption(
         "Best date is the peak across the forecast period. Trend compares the next "
         "forecast day with the first, not an earlier forecast run: 🟢 improving, "
-        "🟡 stable (change under 0.05 percentage points), 🔴 declining. "
+        "🟡 stable (change under 0.05 score points), 🔴 declining. "
         "Select a row to open its species forecast; click column headers to sort."
     )
     key = f"species_leaderboard_{group}"
@@ -3141,7 +3236,10 @@ def show_species_leaderboard(group: str, species: dict[str, str]) -> None:
         on_select=select_species,
         selection_mode="single-row",
         column_config={
-            "Forecast score": st.column_config.NumberColumn("Forecast score", format="%.2f%%"),
+            "Forecast score": st.column_config.NumberColumn(
+                "Index score" if group != "Seabirds" else "Forecast score",
+                format="%.1f / 100" if group != "Seabirds" else "%.2f%%",
+            ),
             "Best date": st.column_config.DateColumn("Best date", format="YYYY-MM-DD"),
         },
     )
@@ -3222,7 +3320,7 @@ def show_dutch_species_recommendations(
                 f"Dutch locations for {date:%Y-%m-%d} are {names}."
             )
         st.caption(
-            "Coast scores average each represented named site's best cell. "
+            "Coast index scores average each represented named site's best cell. "
             "Coordinate-labelled cells remain in the site table and map but are not "
             "assigned to a coast. Missing coast scores mean no named sites were forecast."
         )
@@ -3231,7 +3329,12 @@ def show_dutch_species_recommendations(
             st.markdown("**Dutch Coast Ranking**")
             st.dataframe(
                 dutch_species_coasts(dutch, probability_column),
-                column_config={"Score": st.column_config.NumberColumn("Mean probability", format="%.3f%%")},
+                column_config={
+                    "Score": st.column_config.NumberColumn(
+                        "Mean index score" if family != "Seabirds" else "Mean probability",
+                        format="%.1f / 100" if family != "Seabirds" else "%.3f%%",
+                    )
+                },
                 width="stretch", hide_index=True,
             )
             st.markdown("**Best Dutch Sites**")
@@ -3243,7 +3346,12 @@ def show_dutch_species_recommendations(
             })
             st.dataframe(
                 site_table,
-                column_config={"Score": st.column_config.NumberColumn("Probability", format="%.3f%%")},
+                column_config={
+                    "Score": st.column_config.NumberColumn(
+                        "Index score" if family != "Seabirds" else "Probability",
+                        format="%.1f / 100" if family != "Seabirds" else "%.3f%%",
+                    )
+                },
                 width="stretch", hide_index=True,
             )
         with right:
@@ -3267,7 +3375,11 @@ def show_dutch_species_recommendations(
                     relative = mapped[probability_column] / maximum if maximum > 0 else mapped[probability_column] * 0
                     mapped["color"] = [marker_color(float(value)) for value in relative]
                     mapped["radius"] = 4000 + 10000 * relative
-                    mapped["score_text"] = mapped[probability_column].map(lambda value: f"{value:.3%}")
+                    mapped["score_text"] = mapped[probability_column].map(
+                        format_index_score
+                        if family != "Seabirds"
+                        else lambda value: f"{value:.3%}"
+                    )
                     highlights = dutch.loc[dutch["rank_nl"].le(3)].dropna(subset=[latitude, longitude]).copy()
                     highlights["rank_label"] = highlights["rank_nl"].astype(str)
                     st.pydeck_chart(
@@ -3285,13 +3397,19 @@ def show_dutch_species_recommendations(
                                 ),
                             ],
                             initial_view_state=pdk.ViewState(latitude=52.6, longitude=5.0, zoom=6),
-                            tooltip={"html": "<b>{location}</b><br/>Probability: {score_text}"},
+                            tooltip={
+                                "html": (
+                                    "<b>{location}</b><br/>Index score: {score_text}"
+                                    if family != "Seabirds"
+                                    else "<b>{location}</b><br/>Probability: {score_text}"
+                                )
+                            },
                         ),
                         width="stretch", height=480,
                     )
                     st.caption("Larger, warmer markers indicate higher relative scores; labels mark the top three mapped locations.")
         st.caption(
-            "Scores are existing location-layer probabilities. Ratings use the forecast "
+            "Scores are existing location-layer outputs. Ratings use the forecast "
             "family's existing risk bands; location suitability is heuristic."
         )
 
@@ -3332,7 +3450,9 @@ def show_core_dutch_species_ranking(
     st.dataframe(
         ranking, hide_index=True, width="stretch",
         column_config={
-            "Forecast score": st.column_config.NumberColumn("Forecast score", format="%.3f%%"),
+            "Forecast score": st.column_config.NumberColumn(
+                "Index score", format="%.1f / 100"
+            ),
         },
     )
     available = ranking.loc[ranking["Forecast score"].notna()]
@@ -3376,7 +3496,9 @@ def show_family_dutch_recommendations(group: str) -> None:
     st.dataframe(
         ranking, hide_index=True, width="stretch",
         column_config={
-            "Forecast score": st.column_config.NumberColumn("Forecast score", format="%.3f%%"),
+            "Forecast score": st.column_config.NumberColumn(
+                "Index score", format="%.1f / 100"
+            ),
         },
     )
     available = ranking.loc[ranking["Forecast score"].notna()]
@@ -3445,8 +3567,14 @@ def show_species_explorer() -> None:
     with st.container(border=True):
         st.subheader(species)
         cards = st.columns(4)
-        cards[0].metric("Best cell probability", f"{best['forecast_probability']:.1%}")
-        cards[1].metric("Change from previous forecast day", f"{change * 100:+.1f} pp" if change is not None else "Unavailable")
+        cards[0].metric(
+            "Best cell index score",
+            format_index_score(best["forecast_probability"]),
+        )
+        cards[1].metric(
+            "Change from previous forecast day",
+            f"{change * 100:+.1f} points" if change is not None else "Unavailable",
+        )
         cards[2].metric("Best region", str(best["location"]))
         cards[3].metric("Best forecast date", daily.idxmax().strftime("%Y-%m-%d"))
         show_core_dutch_species_ranking(species, selected, group, pd.Timestamp(date))
@@ -3455,31 +3583,40 @@ def show_species_explorer() -> None:
         if international.empty:
             st.info("No international location forecast is available for this species and date.")
         else:
-            display = international[["location", "country", "forecast_probability", "anomaly_score"]].copy()
+            display = international[
+                ["location", "country", "forecast_probability", "anomaly_score"]
+            ].copy()
             display.insert(0, "Rank", range(1, len(display) + 1))
-            display["forecast_probability"] *= 100
+            display["Index score"] = display.pop("forecast_probability").map(
+                format_index_score
+            )
             display["anomaly_score"] *= 100
             st.dataframe(
                 display, width="stretch", hide_index=True,
                 column_config={
-                    "forecast_probability": st.column_config.NumberColumn("Forecast probability", format="%.3f%%"),
                     "anomaly_score": st.column_config.NumberColumn("Anomaly", format="%+.3f pp"),
                 },
             )
         st.subheader("Time-series forecast")
         st.caption(
-            "Best-cell probabilities are location-model outputs, not independent "
+            "Best-cell index scores are location-model outputs, not independent "
             "national species forecasts. The highest-scoring cell can change by date."
         )
-        st.line_chart(daily.mul(100).rename("Best cell probability (%)"), width="stretch")
+        st.line_chart(daily.mul(100).rename("Index score (/100)"), width="stretch")
         with st.expander("Dutch map and additional site and coast rankings"):
             show_dutch_species_recommendations(
                 species, selected, "forecast_probability", group, pd.Timestamp(date),
                 show_recommendation=False,
             )
         with st.expander("Top 10 locations across all countries"):
+            top_locations = selected.head(10)[
+                ["location", "country", "forecast_probability", "anomaly_score"]
+            ].copy()
+            top_locations["Index score"] = top_locations.pop(
+                "forecast_probability"
+            ).map(format_index_score)
             st.dataframe(
-                selected.head(10)[["location", "country", "forecast_probability", "anomaly_score"]],
+                top_locations,
                 width="stretch", hide_index=True,
             )
         st.write(
@@ -4134,9 +4271,9 @@ def show_methods() -> None:
         with st.container(border=True):
             st.subheader("📊 Model Performance")
             evaluation_files = {
-                "Eastern Vagrancy": "eastern_vagrancy_evaluation.csv",
-                "Atlantic Vagrancy": "atlantic_vagrancy_evaluation.csv",
-                "Seabird": "seabird_evaluation.csv",
+                "Eastern Vagrant Watch": "eastern_vagrancy_evaluation.csv",
+                "Atlantic Vagrant Watch": "atlantic_vagrancy_evaluation.csv",
+                "Seawatch Forecast": "seabird_evaluation.csv",
                 "Seabird species": "seabird_species_evaluation.csv",
                 "Goose": "goose_model_evaluation.csv",
             }
@@ -4145,7 +4282,26 @@ def show_methods() -> None:
             )
             path = ROOT / "outputs" / evaluation_files[name]
             if path.is_file():
-                st.dataframe(pd.read_csv(path), width="stretch", hide_index=True)
+                evaluation = pd.read_csv(path)
+                labels = {
+                    "Eastern Vagrant Watch": "Eastern Vagrant Watch",
+                    "Eastern Drift Index": "Eastern Vagrant Watch",
+                    "Eastern Vagrancy Index": "Eastern Vagrant Watch",
+                    "Eastern Influx Index": "Eastern Vagrant Watch",
+                    "Atlantic Vagrancy Index": "Atlantic Vagrant Watch",
+                    "Seabird Index": "Seawatch Forecast",
+                }
+                string_columns = [
+                    column
+                    for column in evaluation.columns
+                    if pd.api.types.is_string_dtype(evaluation[column].dtype)
+                ]
+                for column in string_columns:
+                    for old, new in labels.items():
+                        evaluation[column] = evaluation[column].str.replace(
+                            old, new, regex=False
+                        )
+                st.dataframe(evaluation, width="stretch", hide_index=True)
             else:
                 st.info(f"No {name} evaluation is available.")
         with st.container(border=True):

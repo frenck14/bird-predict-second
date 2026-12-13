@@ -248,6 +248,24 @@ def _record_path(path: Path) -> str:
         return str(path)
 
 
+def _watch_hotspot_metadata(result: pd.DataFrame) -> dict[str, object]:
+    metadata = hotspot_metadata(result)
+    return {
+        "strongest_location": metadata["strongest_location"],
+        "strongest_index_score": float(metadata["strongest_probability"]) * 100,
+        "top10_locations": [
+            {
+                "rank": item["rank"],
+                "location": item["location"],
+                "country": item["country"],
+                "index_score": float(item["probability"]) * 100,
+            }
+            for item in metadata["top10_locations"]
+        ],
+        "generated_at": metadata["generated_at"],
+    }
+
+
 def _run_goose(weather: pd.DataFrame, predictor_dates: pd.DatetimeIndex) -> dict[str, object]:
     """Winter Goose Module; skipped (not fatal) until its models are trained."""
     if not goose_models_available():
@@ -320,19 +338,19 @@ def run_daily_forecast() -> dict[str, object]:
     if atlantic_artifact.get("species") != "Atlantic Vagrancy Index":
         raise ValueError(
             "Configured production model artifact is not for the "
-            "Atlantic Vagrancy Index."
+            "Atlantic Vagrant Watch."
         )
     eastern_artifact = joblib.load(DEFAULT_EASTERN_MODEL)
     if eastern_artifact.get("species") != "Eastern Vagrancy Index":
         raise ValueError(
             "Configured production model artifact is not for the "
-            "Eastern Vagrancy Index."
+            "Eastern Vagrant Watch."
         )
     seabird_artifact = joblib.load(DEFAULT_SEABIRD_MODEL)
     if seabird_artifact.get("species") != "Seabird Index":
         raise ValueError(
             "Configured production model artifact is not for the "
-            "Seabird Index."
+            "Seawatch Forecast."
         )
 
     weather, predictor_dates = load_weather_forecast(downloaded.path)
@@ -483,7 +501,7 @@ def run_daily_forecast() -> dict[str, object]:
             location_predictions["cell_id"].nunique()
         ),
         "atlantic_vagrancy": {
-            "product": atlantic_artifact["species"],
+            "product": "Atlantic Vagrant Watch",
             "model_name": atlantic_artifact["model_name"],
             "model_species": [
                 row["species"]
@@ -493,7 +511,9 @@ def run_daily_forecast() -> dict[str, object]:
             "forecast_plot": _record_path(DEFAULT_ATLANTIC_PLOT),
             "forecast_start": str(atlantic_predictions["date"].min().date()),
             "forecast_end": str(atlantic_predictions["date"].max().date()),
-            "mean_probability": float(atlantic_predictions["probability"].mean()),
+            "mean_index_score": float(
+                atlantic_predictions["probability"].mean() * 100
+            ),
             "location_forecast_csv": _record_path(
                 ATLANTIC_LOCATION_FORECAST_FILE
             ),
@@ -503,7 +523,7 @@ def run_daily_forecast() -> dict[str, object]:
             "species_layers": species_layers.to_dict(orient="records"),
         },
         "seabird_index": {
-            "product": seabird_artifact["species"],
+            "product": "Seawatch Forecast",
             "model_name": seabird_artifact["model_name"],
             "model_species": [
                 row["species"] for row in seabird_artifact.get("target_species", [])
@@ -615,7 +635,7 @@ def run_daily_forecast() -> dict[str, object]:
         },
     }
     metadata["eastern_vagrancy"] = {
-        "product": eastern_artifact["species"],
+        "product": "Eastern Vagrant Watch",
         "model_name": eastern_artifact["model_name"],
         "model_species": [
             row["species"] for row in eastern_artifact.get("target_species", [])
@@ -624,17 +644,19 @@ def run_daily_forecast() -> dict[str, object]:
         "forecast_plot": _record_path(DEFAULT_EASTERN_PLOT),
         "forecast_start": str(eastern_predictions["date"].min().date()),
         "forecast_end": str(eastern_predictions["date"].max().date()),
-        "mean_probability": float(eastern_predictions["probability"].mean()),
+        "mean_index_score": float(
+            eastern_predictions["probability"].mean() * 100
+        ),
         "location_forecast_csv": _record_path(EASTERN_LOCATION_FORECAST_FILE),
         "location_cells": int(eastern_locations["cell_id"].nunique()),
         "location_forecast_simple_csv": _record_path(EASTERN_LOCATION_CSV),
         "location_forecast_map": _record_path(EASTERN_LOCATION_MAP),
     }
-    metadata["eastern_hotspots"] = hotspot_metadata(eastern_locations)
+    metadata["eastern_hotspots"] = _watch_hotspot_metadata(eastern_locations)
     metadata["eastern_hotspots"]["species_layers"] = eastern_species_layers.to_dict(
         orient="records"
     )
-    metadata["atlantic_hotspots"] = hotspot_metadata(atlantic_locations)
+    metadata["atlantic_hotspots"] = _watch_hotspot_metadata(atlantic_locations)
     metadata["seabird_hotspots"] = {
         **seabird_hotspots,
         "best_dutch_site": best_dutch_site(seabird_locations, weather),
@@ -662,17 +684,17 @@ def main() -> None:
     print(f"Report: {metadata['daily_report']}")
     eastern = metadata["eastern_vagrancy"]
     print(
-        f"Generated Eastern Vagrancy Index forecast "
+        f"Generated Eastern Vagrant Watch forecast "
         f"{eastern['forecast_start']} to {eastern['forecast_end']}."
     )
     atlantic = metadata["atlantic_vagrancy"]
     print(
-        f"Generated Atlantic Vagrancy Index forecast "
+        f"Generated Atlantic Vagrant Watch forecast "
         f"{atlantic['forecast_start']} to {atlantic['forecast_end']}."
     )
     seabird = metadata["seabird_index"]
     print(
-        f"Generated Seabird Index forecast "
+        f"Generated Seawatch Forecast "
         f"{seabird['forecast_start']} to {seabird['forecast_end']}."
     )
 

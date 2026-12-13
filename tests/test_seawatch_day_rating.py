@@ -149,7 +149,7 @@ class RatingFormulaTests(unittest.TestCase):
         self.assertEqual(set(hotspots["horizon"]), set(rating.HORIZONS.values()))
         self.assertTrue(hotspots.groupby("horizon").size().eq(2).all())
         self.assertTrue(daily["score"].between(0, 100).all())
-        self.assertEqual(document["product"], "Seawatch Day Rating")
+        self.assertEqual(document["product"], "Seawatch Forecast")
         self.assertEqual(len(document["horizons"]), 4)
         self.assertEqual(document["horizons"][0]["top3_dutch_sites"][0]["location"], "Texel")
 

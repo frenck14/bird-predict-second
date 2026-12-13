@@ -1,11 +1,11 @@
-"""Rank Eastern vagrant species by predicted probability for each horizon.
+"""Rank Eastern Vagrant Watch target species by index score for each horizon.
 
-Species probability for a date = Eastern Index probability x the species'
-seasonal occurrence weight x the species' peak cell suitability (coastal x
+Species index score = Eastern Vagrant Watch score x the species' seasonal
+occurrence weight x the species' peak cell suitability (coastal x
 regional x occupancy), i.e. the strongest cell in the species hotspot layer.
 Historical percentile = share of all historical model-output days with a
-strictly lower species probability, using the Eastern model over the full
-historical weather record (the Seawatch/Rarity percentile method).
+strictly lower species score, using the Eastern model over the full historical
+weather record (the Seawatch/Rarity percentile method).
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def stars_text(stars: int) -> str:
 
 
 def historical_national_probabilities(artifact: dict[str, object]) -> pd.Series:
-    """Eastern Index probability for every historical target date."""
+    """Eastern model output for every historical target date."""
     weather = pd.read_csv(WEATHER_FILE, parse_dates=["date"])
     weather["date"] = pd.to_datetime(weather["date"]).dt.normalize()
     weather = weather.sort_values("date").reset_index(drop=True)
@@ -168,15 +168,17 @@ def target_species_document(frame: pd.DataFrame) -> dict[str, object]:
                         "rank", "species", "probability",
                         "historical_percentile", "historical_label", "star_rating",
                     ]
-                ].to_dict(orient="records"),
+                ].rename(columns={"probability": "index_score"})
+                .assign(index_score=lambda rows: rows["index_score"] * 100)
+                .to_dict(orient="records"),
             }
         )
     return {
         "product": "Eastern Target Species",
         "method": (
-            "probability = Eastern Index probability x seasonal weight x peak "
-            "cell suitability; percentile = share of historical model-output "
-            "days with a lower probability"
+            "index_score = Eastern Vagrant Watch score x seasonal weight x "
+            "peak cell suitability; percentile = share of historical "
+            "model-output days with a lower index score"
         ),
         "star_bands": {"95+": 5, "90-95": 4, "75-90": 3, "50-75": 2, "<50": 1},
         "horizons": horizons,
@@ -189,7 +191,9 @@ def save_eastern_target_species(
     json_path: Path = EASTERN_TARGET_SPECIES_JSON,
 ) -> dict[str, object]:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(csv_path, index=False)
+    export = frame.rename(columns={"probability": "index_score"}).copy()
+    export["index_score"] *= 100
+    export.to_csv(csv_path, index=False)
     document = target_species_document(frame)
     json_path.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return document
@@ -199,7 +203,11 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     frame = build_eastern_target_species(pd.read_csv(DEFAULT_OUTPUT))
     save_eastern_target_species(frame)
-    print(frame.to_string(index=False))
+    display = frame.drop(columns="probability").copy()
+    display["Index score"] = frame["probability"].map(
+        lambda value: f"{value * 100:.1f} / 100"
+    )
+    print(display.to_string(index=False))
 
 
 if __name__ == "__main__":

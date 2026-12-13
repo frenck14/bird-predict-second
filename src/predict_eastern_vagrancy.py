@@ -1,4 +1,4 @@
-"""Generate an Eastern Vagrancy Index forecast from regional weather inputs."""
+"""Generate an Eastern Vagrant Watch forecast from regional weather inputs."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def make_predictions(
     artifact: dict[str, object],
 ) -> pd.DataFrame:
     if artifact.get("species") != "Eastern Vagrancy Index":
-        raise ValueError("Saved model artifact is not for the Eastern Vagrancy Index.")
+        raise ValueError("Saved model artifact is not for Eastern Vagrant Watch.")
     shared_predictions = make_shared_predictions(weather, predictor_dates, artifact)
     return pd.DataFrame(
         {
@@ -62,13 +62,14 @@ def save_plot(predictions: pd.DataFrame, path: Path) -> None:
     save_shared_plot(
         predictions,
         path,
-        title="Eastern Vagrancy Index (influx days) — 14-day daily risk forecast",
+        title="Eastern Vagrant Watch — 14-day index score",
         bands=(
             (0, low, "#d9f0d3", "LOW"),
             (low, moderate, "#ffffbf", "MODERATE"),
             (moderate, high, "#fdae61", "HIGH"),
             (high, 100, "#d73027", "VERY_HIGH"),
         ),
+        y_label="Index score (/100)",
     )
 
 

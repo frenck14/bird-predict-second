@@ -91,11 +91,12 @@ class AtlanticLocationForecastTests(unittest.TestCase):
                 "country",
                 "latitude",
                 "longitude",
-                "probability",
+                "index_score",
                 "anomaly_score",
                 "rank",
             ],
         )
+        self.assertTrue(simple["index_score"].between(0, 100).all())
 
     def test_top_ten_for_each_horizon(self) -> None:
         top = locations.top_hotspots(self.result)
@@ -137,7 +138,7 @@ class AtlanticLocationForecastTests(unittest.TestCase):
             self.assertTrue((root / "atlantic_location_forecast.png").is_file())
             simple = pd.read_csv(root / "atlantic_location_forecast.csv")
         self.assertEqual(len(simple), len(self.result))
-        self.assertTrue(simple["probability"].between(0, 1).all())
+        self.assertTrue(simple["index_score"].between(0, 100).all())
 
     def test_hotspot_metadata(self) -> None:
         metadata = locations.hotspot_metadata(self.result)

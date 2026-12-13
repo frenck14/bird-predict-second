@@ -486,8 +486,8 @@ CSV only          → Hybrid (CSV+API)    → Full live feed
 - ❌ API endpoint not determined
 
 **Data Available**:
-- **Atlantic Index**: Favorable conditions for trans-Atlantic crossings
-- **Eastern Drift Index**: Favorable conditions for eastern drift
+- **Atlantic Vagrant Watch**: Favorable conditions for trans-Atlantic crossings
+- **Eastern Vagrant Watch**: Favorable conditions for eastern drift
 - **Blocking Index**: Weather blocking patterns
 - **More Info**: https://www.birdcast.info/
 

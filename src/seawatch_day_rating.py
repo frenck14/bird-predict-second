@@ -569,7 +569,7 @@ def build_rating_products(
         else datetime.now(timezone.utc)
     )
     document: dict[str, object] = {
-        "product": "Seawatch Day Rating",
+        "product": "Seawatch Forecast",
         "generated_at": generated_at.isoformat(),
         "formula": {
             "weights": RATING_WEIGHTS,

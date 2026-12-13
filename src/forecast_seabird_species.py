@@ -1,4 +1,4 @@
-"""Species-level Seabird Index forecasts and hotspot layers."""
+"""Species-level Seawatch Forecasts and hotspot layers."""
 
 from __future__ import annotations
 

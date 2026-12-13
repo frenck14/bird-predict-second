@@ -7,6 +7,16 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 
+def test_index_score_display_uses_one_decimal_without_percentage_units() -> None:
+    import app
+
+    assert app.format_index_score(0.17) == "17.0/100"
+    assert app.format_index_score(0.05) == "5.0/100"
+    assert app.format_index_score(0.001) == "0.1/100"
+    assert app.format_score_100(0) == "0.0/100"
+    assert app.format_score_100(100) == "100.0/100"
+
+
 def _dashboard_script(directory: str, ready: bool) -> None:
     from pathlib import Path
     from unittest.mock import patch
@@ -172,7 +182,7 @@ def _rare_birds_script() -> None:
     with patch.multiple(
         app,
         forecast_ready=lambda: True,
-        forecast_panel=lambda title, *_: st.write(title),
+        forecast_panel=lambda title, *_, **__: st.write(title),
         show_species_leaderboard=lambda *_: st.write("Atlantic species ranking"),
         show_eastern_target_species=lambda: st.write("Eastern species ranking"),
         show_next_dutch_firsts=lambda: st.write("Next Dutch Firsts view"),
@@ -191,6 +201,19 @@ def _rare_hotspot_sites_script(path: str) -> None:
     app.show_rare_hotspot_sites(
         Path(path),
         ("Texel", "Maasvlakte", "IJmuiden"),
+    )
+
+
+def _index_score_forecast_panel_script(path: str) -> None:
+    from pathlib import Path
+
+    import app
+
+    app.forecast_panel(
+        "Eastern Vagrant Watch",
+        Path(path),
+        Path("missing.png"),
+        as_index_score=True,
     )
 
 
@@ -875,8 +898,8 @@ def test_rare_birds_has_nested_views_for_all_three_sections() -> None:
     assert not at.exception
     assert at.radio[0].options == ["Atmospheric Indices", "Forecasts", "Hotspots"]
     assert at.segmented_control[0].options == [
-        "Atlantic Index",
-        "Eastern Drift Index",
+        "Atlantic Vagrant Watch",
+        "Eastern Vagrant Watch",
         "Blocking Index",
     ]
 
@@ -946,8 +969,34 @@ def test_rare_hotspot_site_table_shows_requested_horizons_and_missing_sites(
     assert not at.exception
     table = at.dataframe[0].value
     assert table["Site"].tolist() == ["Texel", "Maasvlakte", "IJmuiden"]
-    assert table.iloc[0, 1:].tolist() == ["20.0%", "20.0%", "20.0%", "20.0%"]
+    assert table.iloc[0, 1:].tolist() == [
+        "20.0/100",
+        "20.0/100",
+        "20.0/100",
+        "20.0/100",
+    ]
     assert table.iloc[2, 1:].tolist() == ["Unavailable"] * 4
+
+
+def test_rarity_forecast_panel_displays_index_scores_not_percentages(
+    tmp_path: Path,
+) -> None:
+    forecast = tmp_path / "forecast.csv"
+    pd.DataFrame(
+        [
+            {"date": "2026-01-01", "probability": 0.127, "risk_level": "HIGH"},
+            {"date": "2026-01-02", "probability": 0.13, "risk_level": "HIGH"},
+        ]
+    ).to_csv(forecast, index=False)
+    at = AppTest.from_function(
+        _index_score_forecast_panel_script, args=(str(forecast),)
+    ).run()
+    assert not at.exception
+    metrics = {item.label: item.value for item in at.metric}
+    assert metrics["Index score"] == "12.7/100"
+    table = at.dataframe[0].value
+    assert table["Index score"].tolist() == ["12.7/100", "13.0/100"]
+    assert "%" not in " ".join(table["Index score"])
 
 
 def test_atmospheric_index_ui_displays_composite_component_and_signal_scores(
@@ -989,8 +1038,9 @@ def test_atmospheric_index_ui_displays_composite_component_and_signal_scores(
     ).run()
     assert not at.exception
     metrics = {metric.label: metric.value for metric in at.metric}
-    assert metrics["Eastern Drift Index · 01 Jan"] != "Unavailable"
-    assert metrics["Component score"] != "0/100"
+    assert metrics["Eastern Vagrant Watch · 01 Jan"] != "Unavailable"
+    assert metrics["Eastern Vagrant Watch · 01 Jan"].endswith("/100")
+    assert metrics["Component score"] != "0.0/100"
     assert "Contribution to index" in metrics
     assert len(at.dataframe) == 3
     assert set(at.dataframe[0].value["Driver"]) == {
@@ -1051,11 +1101,28 @@ def test_dashboard_uses_product_values_and_compares_forecast_dates(tmp_path: Pat
     at = AppTest.from_function(_dashboard_script, args=(str(tmp_path), True)).run()
     assert not at.exception
     metrics = {m.label: (m.value, m.delta) for m in at.metric}
-    assert metrics["🌊 North Sea Vagrancy Index"][0] == "10.0%"
-    assert metrics["🔥 Atlantic Vagrant Watch"] == ("21.000%", "+1.0 pp vs previous forecast day")
-    assert metrics["🌊 Seawatch Day Rating"] == ("70/100", "+10.0 points vs previous forecast day")
+    assert metrics["🌏 Eastern Vagrant Watch"][0] == "10.0/100"
+    assert metrics["🔥 Atlantic Vagrant Watch"] == (
+        "21.0/100",
+        "+1.0 points vs previous forecast day",
+    )
+    assert metrics["🌊 Seawatch Day Rating"] == (
+        "70.0/100",
+        "+10.0 points vs previous forecast day",
+    )
+    assert all(
+        "%" not in str(metrics[label][0])
+        for label in (
+            "🌏 Eastern Vagrant Watch",
+            "🔥 Atlantic Vagrant Watch",
+            "🌊 Seawatch Day Rating",
+        )
+    )
     assert metrics["🪿 Goose Forecast"] == ("30/100", "+5.0 points vs previous forecast day")
-    assert metrics["📈 Largest improving index"] == ("Atlantic", "+50.0 pp")
+    assert metrics["📈 Largest improving index"] == (
+        "Atlantic Vagrant Watch",
+        "+50.0 points",
+    )
     assert metrics["🌊 Best seawatch location"][0] == "Texel"
     assert any("Outside the winter season" in caption.value for caption in at.caption)
     captions = [caption.value for caption in at.caption]
@@ -1102,7 +1169,7 @@ def test_dashboard_does_not_use_skipped_or_mismatched_forecasts(tmp_path: Path) 
     at = AppTest.from_function(_dashboard_script, args=(str(tmp_path), True), default_timeout=30).run()
     assert not at.exception
     metrics = {m.label: m.value for m in at.metric}
-    for label in ("🌊 North Sea Vagrancy Index", "🔥 Atlantic Vagrant Watch",
+    for label in ("🌏 Eastern Vagrant Watch", "🔥 Atlantic Vagrant Watch",
                   "🌊 Seawatch Day Rating", "🪿 Goose Forecast"):
         assert metrics[label] == "Unavailable"
 
@@ -1122,8 +1189,8 @@ def test_species_explorer_uses_selected_date_and_peak_cell(tmp_path: Path) -> No
     date_selector.select_index(1).run()
     assert not at.exception
     metrics = {m.label: m.value for m in at.metric}
-    assert metrics["Best cell probability"] == "30.0%"
-    assert metrics["Change from previous forecast day"] == "+10.0 pp"
+    assert metrics["Best cell index score"] == "30.0/100"
+    assert metrics["Change from previous forecast day"] == "+10.0 points"
     assert metrics["Best region"] == "IJmuiden"
     assert metrics["Best forecast date"] == "2026-01-02"
     assert any("2026-01-02" in m.value and "IJmuiden and Texel" in m.value for m in at.markdown)
@@ -1177,11 +1244,17 @@ def test_leaderboard_row_selection_opens_species_and_search_still_works(tmp_path
     at._run(states)
     assert not at.exception
     assert at.selectbox[0].value == "Beta"
-    assert any(metric.label == "Best cell probability" and metric.value == "40.0%" for metric in at.metric)
+    assert any(
+        metric.label == "Best cell index score" and metric.value == "40.0/100"
+        for metric in at.metric
+    )
     at.selectbox[0].select("Alpha").run()
     assert not at.exception
     assert at.selectbox[0].value == "Alpha"
-    assert any(metric.label == "Best cell probability" and metric.value == "20.0%" for metric in at.metric)
+    assert any(
+        metric.label == "Best cell index score" and metric.value == "20.0/100"
+        for metric in at.metric
+    )
     assert at.session_state["species_leaderboard_Eastern vagrants"]["selection"]["rows"] == []
     states = at._tree.get_widget_states()
     selection = states.widgets.add()
@@ -1284,7 +1357,10 @@ def test_seawatching_contains_species_leaderboard_and_detailed_forecast(tmp_path
     at._run(states)
     assert not at.exception
     assert at.selectbox[0].value == "Great Shearwater"
-    assert any(metric.label == "First forecast day" and metric.value == "20.0%" for metric in at.metric)
+    assert any(
+        metric.label == "First forecast day score" and metric.value == "20.0/100"
+        for metric in at.metric
+    )
     assert sum("Dutch Birding Recommendations" in h.value for h in at.subheader) == 4
     assert len(at.get("vega_lite_chart")) > 0
     assert len(at.get("deck_gl_json_chart")) > 0
@@ -1294,4 +1370,4 @@ def test_seawatching_contains_species_leaderboard_and_detailed_forecast(tmp_path
         assert any("No independent species forecast" in item.value for item in at.info)
     at.selectbox[0].select("Great Shearwater").run()
     assert not at.exception
-    assert any(metric.label == "First forecast day" for metric in at.metric)
+    assert any(metric.label == "First forecast day score" for metric in at.metric)

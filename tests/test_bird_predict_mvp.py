@@ -571,6 +571,8 @@ class ProductionInferenceTests(unittest.TestCase):
                 "atlantic_hotspots"
             ]
             self.assertEqual(len(hotspots["top10_locations"]), 10)
+            self.assertIn("strongest_index_score", hotspots)
+            self.assertIn("index_score", hotspots["top10_locations"][0])
             self.assertIn("generated_at", hotspots)
             self.assertTrue((output_root / "eastern_forecast.csv").is_file())
             self.assertTrue((output_root / "eastern_forecast.png").is_file())
@@ -591,12 +593,24 @@ class ProductionInferenceTests(unittest.TestCase):
                 "eastern_hotspots"
             ]
             self.assertEqual(len(eastern_hotspots["top10_locations"]), 10)
+            self.assertIn("strongest_index_score", eastern_hotspots)
+            self.assertIn("index_score", eastern_hotspots["top10_locations"][0])
             seabird_hotspots = json.loads((output_root / "run.json").read_text())[
                 "seabird_hotspots"
             ]
             self.assertEqual(len(seabird_hotspots["top10_locations"]), 10)
             self.assertIn("best_dutch_site", seabird_hotspots)
             self.assertIn("Open-Meteo", metadata["weather_source"])
+            self.assertIn("mean_index_score", metadata["atlantic_vagrancy"])
+            self.assertNotIn("mean_probability", metadata["atlantic_vagrancy"])
+            self.assertGreaterEqual(
+                metadata["atlantic_vagrancy"]["mean_index_score"], 0
+            )
+            self.assertLessEqual(
+                metadata["atlantic_vagrancy"]["mean_index_score"], 100
+            )
+            self.assertIn("mean_index_score", metadata["eastern_vagrancy"])
+            self.assertNotIn("mean_probability", metadata["eastern_vagrancy"])
             self.assertEqual(
                 metadata["atlantic_vagrancy"]["forecast_csv"],
                 str(output_root / "atlantic_forecast.csv"),

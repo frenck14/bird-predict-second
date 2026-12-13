@@ -84,14 +84,18 @@ class ProbabilityDashboard:
             'weather_forecast_date': None,
             'weather_generated_at': None,
             'weather_input_source': None,
-            'weather_raw_probability': None,
+            'weather_index_score': None,
             'weather_status': 'unavailable',
             'weather_explanation': 'Weather Support is not present in this saved forecast; regenerate it.',
         }
+        if "weather_index_score" not in frame and "weather_raw_probability" in frame:
+            frame["weather_index_score"] = pd.to_numeric(
+                frame["weather_raw_probability"], errors="coerce"
+            ) * 100
         for column, default in defaults.items():
             if column not in frame:
                 frame[column] = default
-        for column in ('baseline_total_score', 'weather_support', 'near_term_opportunity_score', 'weather_raw_probability'):
+        for column in ('baseline_total_score', 'weather_support', 'near_term_opportunity_score', 'weather_index_score'):
             frame[column] = pd.to_numeric(frame[column], errors='coerce')
         now = pd.Timestamp.now(tz='UTC')
         generated = pd.to_datetime(frame['weather_generated_at'], utc=True, errors='coerce')
@@ -123,12 +127,12 @@ class ProbabilityDashboard:
                 f"Weather Support {self._value(row['weather_support'])}; "
                 f"Near-Term Opportunity Score {self._value(row['near_term_opportunity_score'])}"
             )
-            raw = row['weather_raw_probability']
-            raw_text = 'Unavailable' if pd.isna(raw) else f'{float(raw):.4f}'
+            score = row['weather_index_score']
+            index_score = 'Unavailable' if pd.isna(score) else f'{float(score):.1f} / 100'
             source = row['weather_source'] if pd.notna(row['weather_source']) else 'Unavailable'
             date = row['weather_forecast_date'] if pd.notna(row['weather_forecast_date']) else 'Unavailable'
             input_source = row['weather_input_source'] if pd.notna(row['weather_input_source']) else 'Unavailable'
-            lines.append(f"  Source: {source}; date: {date}; raw probability: {raw_text}; weather input: {input_source}")
+            lines.append(f"  Source: {source}; date: {date}; index score: {index_score}; weather input: {input_source}")
             lines.append(f"  {row['weather_status']}: {row['weather_explanation']}")
         return '\n'.join(lines)
 
@@ -143,8 +147,8 @@ class ProbabilityDashboard:
             '</tr></thead><tbody>'
         )
         for _, row in frame.iterrows():
-            raw = row['weather_raw_probability']
-            raw_text = 'Unavailable' if pd.isna(raw) else f'{float(raw):.4f}'
+            score = row['weather_index_score']
+            index_score = 'Unavailable' if pd.isna(score) else f'{float(score):.1f} / 100'
             def text(column):
                 return escape(str(row[column])) if pd.notna(row[column]) else 'Unavailable'
             html += (
@@ -153,7 +157,7 @@ class ProbabilityDashboard:
                 f'<td>{self._value(row["weather_support"])}</td>'
                 f'<td>{self._value(row["near_term_opportunity_score"])}</td>'
                 f'<td>{text("weather_status")}: {text("weather_source")}; date: '
-                f'{text("weather_forecast_date")}; raw probability: {raw_text}; '
+                f'{text("weather_forecast_date")}; index score: {index_score}; '
                 f'weather input: {text("weather_input_source")}<br>{text("weather_explanation")}</td></tr>'
             )
         return html + '</tbody></table></div>'

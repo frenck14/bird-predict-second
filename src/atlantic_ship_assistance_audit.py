@@ -1157,7 +1157,7 @@ def _build_summary(frame: pd.DataFrame, coverage: pd.DataFrame) -> str:
             "",
             f"The audit contains **{len(frame):,} unique events** from "
             f"**{int(frame['observation_count'].sum()):,} GBIF observations** for "
-            f"{frame['species'].nunique()} species in the project's Atlantic Vagrancy Index. "
+            f"{frame['species'].nunique()} species in Atlantic Vagrant Watch. "
             f"Event dates span {frame['date'].min():%Y-%m-%d} to {frame['date'].max():%Y-%m-%d}. "
             "Each event is one species, date, and location rounded to two decimal degrees. "
             "Multiple GBIF observations of the same event are merged and counted in "
@@ -1282,7 +1282,7 @@ def _build_summary(frame: pd.DataFrame, coverage: pd.DataFrame) -> str:
             "",
             "## Data and method sources",
             "",
-            "- [Project Atlantic Vagrancy Index occurrence builder](../../src/build_atlantic_vagrancy_dataset.py): species registry, countries and GBIF filters.",
+            "- [Atlantic Vagrant Watch occurrence builder](../../src/build_atlantic_vagrancy_dataset.py): species registry, countries and GBIF filters.",
             "- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): ERA5 hourly historical weather; global reanalysis availability from 1940 at 0.25° and API usage terms.",
             "- [EMODnet/EMSA Route Density Map metadata](https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/74eef9c6-13fe-4630-b935-f26871c8b661): 1 km AIS-derived route-density cells, CC BY 4.0; aggregate route restoration, not live ship tracks.",
             "- [EMODnet Human Activities WFS](https://ows.emodnet-humanactivities.eu/wfs): main-port locations and vessel traffic by vessel type; the latter includes data through 2025.",

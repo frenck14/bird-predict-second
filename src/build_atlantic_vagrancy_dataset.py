@@ -1,4 +1,4 @@
-"""Download and summarize GBIF occurrences for the Atlantic Vagrancy Index."""
+"""Download and summarize GBIF occurrences for Atlantic Vagrant Watch."""
 
 from __future__ import annotations
 

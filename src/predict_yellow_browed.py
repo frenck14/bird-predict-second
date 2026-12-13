@@ -206,6 +206,7 @@ def save_plot(
     path: Path,
     title: str = "Yellow-browed Warbler — 14-day daily risk forecast",
     bands: tuple[tuple[float, float, str, str], ...] | None = None,
+    y_label: str = "Predicted probability (%)",
 ) -> None:
     probabilities = predictions["probability"] * 100
     dates = predictions["date"]
@@ -223,7 +224,7 @@ def save_plot(
     axis.set(
         title=title,
         xlabel="Target date",
-        ylabel="Predicted probability (%)",
+        ylabel=y_label,
         ylim=(0, 100),
     )
     axis.grid(axis="y", alpha=0.3)

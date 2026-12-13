@@ -491,12 +491,13 @@ def calculate_atlantic_location_forecast(
 
 
 def simple_location_forecast(result: pd.DataFrame) -> pd.DataFrame:
-    """Return the compact public schema from the detailed location forecast."""
-    simple = result.rename(
+    """Return the compact public schema with Watch scores on a 0-100 scale."""
+    simple = result.assign(
+        index_score=result["forecast_probability"] * 100
+    ).rename(
         columns={
             "center_latitude": "latitude",
             "center_longitude": "longitude",
-            "forecast_probability": "probability",
         }
     )
     return simple.loc[
@@ -507,7 +508,7 @@ def simple_location_forecast(result: pd.DataFrame) -> pd.DataFrame:
             "country",
             "latitude",
             "longitude",
-            "probability",
+            "index_score",
             "anomaly_score",
             "rank",
         ],
@@ -530,7 +531,7 @@ def horizon_dates(dates: pd.Series) -> dict[int, pd.Timestamp]:
 
 
 def top_hotspots(result: pd.DataFrame, top_n: int = TOP_N) -> dict[int, pd.DataFrame]:
-    """Return the top-N cells for each forecast horizon, highest probability first."""
+    """Return the top-N cells for each horizon, highest index score first."""
     top: dict[int, pd.DataFrame] = {}
     for horizon, day in horizon_dates(result["date"]).items():
         selected = result.loc[result["date"].eq(day)]
@@ -541,12 +542,14 @@ def top_hotspots(result: pd.DataFrame, top_n: int = TOP_N) -> dict[int, pd.DataF
 def save_location_map(
     result: pd.DataFrame,
     output_path: Path = LOCATION_MAP_FILE,
-    title: str = "Atlantic Vagrancy hotspots",
+    title: str = "Atlantic Vagrant Watch hotspots",
 ) -> Path:
     """Draw one panel per horizon: red = strongest, yellow = moderate, blue = low."""
     top = top_hotspots(result)
     days = horizon_dates(result["date"])
-    ceiling = max(float(result["forecast_probability"].max()), 1e-9)
+    result = result.copy()
+    result["index_score"] = result["forecast_probability"] * 100
+    ceiling = max(float(result["index_score"].max()), 1e-9)
     figure, axes = plt.subplots(2, 2, figsize=(15, 11), sharex=True, sharey=True)
     scatter = None
     for axis, (horizon, label) in zip(axes.ravel(), HORIZONS.items()):
@@ -556,7 +559,7 @@ def save_location_map(
         scatter = axis.scatter(
             day["center_longitude"],
             day["center_latitude"],
-            c=day["forecast_probability"],
+            c=day["index_score"],
             cmap=HOTSPOT_COLORS,
             vmin=0,
             vmax=ceiling,
@@ -575,7 +578,7 @@ def save_location_map(
                 fontweight="bold",
             )
         listing = "\n".join(
-            f"{rank}. {row.location} {row.forecast_probability:.1%}"
+            f"{rank}. {row.location} {row.forecast_probability * 100:.1f} / 100"
             for rank, row in enumerate(top[horizon].itertuples(), start=1)
         )
         axis.text(
@@ -597,7 +600,7 @@ def save_location_map(
         axis.set_ylabel("Latitude")
     figure.suptitle(f"{title} (red = strongest, blue = low)")
     figure.colorbar(
-        scatter, ax=axes.ravel().tolist(), label="Cell probability", shrink=0.7
+        scatter, ax=axes.ravel().tolist(), label="Index score (/100)", shrink=0.7
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(output_path, dpi=150, bbox_inches="tight")
@@ -675,11 +678,11 @@ def main() -> None:
     )
     for horizon, frame in top_hotspots(result).items():
         print(f"\n{HORIZONS[horizon]}")
-        print(
-            frame[["rank", "location", "country", "forecast_probability"]].to_string(
-                index=False
-            )
+        display = frame[["rank", "location", "country", "forecast_probability"]].copy()
+        display["Index score"] = display.pop("forecast_probability").map(
+            lambda value: f"{value * 100:.1f} / 100"
         )
+        print(display.to_string(index=False))
 
 
 if __name__ == "__main__":

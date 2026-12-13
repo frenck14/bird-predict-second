@@ -50,10 +50,10 @@ def calculate(model, pathway):
 @pytest.mark.parametrize(
     ("pathway", "raw", "score", "source"),
     [
-        ("Atlantic", 0.1, 50, "Atlantic Vagrancy Index"),
-        ("Eastern", 0.4, 80, "Eastern Vagrancy Index"),
-        ("Pelagic", 0.5, 100, "Seabird Index"),
-        ("Seabird", 0.5, 100, "Seabird Index"),
+        ("Atlantic", 0.1, 50, "Atlantic Vagrant Watch"),
+        ("Eastern", 0.4, 80, "Eastern Vagrant Watch"),
+        ("Pelagic", 0.5, 100, "Seawatch Forecast"),
+        ("Seabird", 0.5, 100, "Seawatch Forecast"),
     ],
 )
 def test_weather_pathway_scaling_and_provenance(forecast_dir, pathway, raw, score, source):
@@ -66,6 +66,8 @@ def test_weather_pathway_scaling_and_provenance(forecast_dir, pathway, raw, scor
     assert result.weather_source == "Weather provider"
     assert result.status == "available"
     assert "threshold" in result.explanation
+    assert f"index score {raw * 100:.1f} / 100" in result.explanation
+    assert "probability" not in result.explanation.lower()
 
 
 def test_near_term_score_preserves_baseline_and_probabilities(forecast_dir):
@@ -77,7 +79,7 @@ def test_near_term_score_preserves_baseline_and_probabilities(forecast_dir):
     assert strong.near_term_opportunity_score == pytest.approx(strong.total_score + 7.5)
     assert len(strong.factor_breakdown) == 6
     assert strong.to_dict()["baseline_total_score"] == strong.total_score
-    assert strong.to_dict()["weather_raw_probability"] == 0.4
+    assert strong.to_dict()["weather_index_score"] == 40.0
     assert strong.to_dict()["weather_support"] == pytest.approx(80)
     baseline_factors = {k: v for k, v in strong.factor_breakdown.items() if k != "Weather Support"}
     assert (strong.probability_1yr, strong.probability_5yr, strong.probability_10yr) == (
@@ -138,7 +140,7 @@ def test_unknown_is_explicitly_neutral_even_when_forecasts_are_missing(tmp_path)
     result = calculate(ProbabilityModel(tmp_path), "Unknown")
     assert result.near_term_opportunity_score == result.total_score
     assert result.to_dict()["weather_status"] == "neutral"
-    assert result.to_dict()["weather_raw_probability"] is None
+    assert result.to_dict()["weather_index_score"] is None
 
 
 @pytest.mark.parametrize("failure", ["missing", "stale", "future", "range", "duplicate", "probability", "expired", "too_far"])
@@ -199,11 +201,14 @@ def test_dashboard_shows_provenance_sorting_and_legacy_unavailability(forecast_d
     assert "Baseline Total Score" in text
     assert "Weather Support 80.00" in text
     assert "Near-Term Opportunity Score" in text
-    assert "Eastern Vagrancy Index" in text
-    assert "raw probability: 0.4000" in text
+    assert "Eastern Vagrant Watch" in text
+    assert "index score: 40.0 / 100" in text
+    assert "raw probability" not in text
     html = dashboard._opportunity_html()
     assert "&lt;Strong&gt;" in html
     assert "Weather provider" in html
+    assert "index score: 40.0 / 100" in html
+    assert "raw probability" not in html
     html_path = tmp_path / "dashboard.html"
     dashboard.render_html_dashboard(str(html_path))
     assert "Near-Term Opportunity Score" in html_path.read_text()

@@ -1,4 +1,4 @@
-"""Train and evaluate the Eastern Vagrancy Index arrival-day model."""
+"""Train and evaluate the Eastern Vagrant Watch arrival-day model."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ IMPORTANCE_OUTPUT = ROOT / "outputs/eastern_vagrancy_feature_importance.csv"
 THRESHOLD_OUTPUT = ROOT / "outputs/eastern_influx_threshold.json"
 COMPARISON_OUTPUT = ROOT / "outputs/eastern_target_comparison.csv"
 INFLUX_PERCENTILE = 90
-INTERPRETATION = "The Eastern Influx Index represents the top 10% of eastern-vagrant days."
+INTERPRETATION = "Eastern Vagrant Watch represents the top 10% of eastern-vagrant days."
 TRAINING_HORIZON_DAYS = 1
 # Confusion-matrix cut-off, shared by both target definitions so they compare.
 CLASSIFICATION_THRESHOLD = 0.20
@@ -103,7 +103,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
     influx = _evaluate_forward_chaining(
         supervised,
         feature_columns,
-        "Eastern Influx Index",
+        "Eastern Vagrant Watch",
         CLASSIFICATION_THRESHOLD,
         influx_percentile=INFLUX_PERCENTILE,
     )
@@ -111,7 +111,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
     any_occurrence = _evaluate_forward_chaining(
         any_supervised,
         feature_columns,
-        "Eastern Vagrancy Index (count > 0)",
+        "Eastern Vagrant Watch (any occurrence day)",
         CLASSIFICATION_THRESHOLD,
     )
     evaluations = [influx, any_occurrence]
@@ -155,7 +155,7 @@ def train_model() -> tuple[dict[str, object], pd.DataFrame, pd.DataFrame]:
         "model": estimator,
         "feature_columns": feature_columns,
         "species": "Eastern Vagrancy Index",
-        "product_name": "Eastern Influx Index",
+        "product_name": "Eastern Vagrant Watch",
         "model_name": "Random Forest",
         "target_definition": (
             f"daily eastern-guild count >= P{INFLUX_PERCENTILE} of training-day counts"
@@ -192,8 +192,8 @@ def threshold_report(artifact: dict[str, object]) -> dict[str, object]:
 
 def target_comparison(evaluations: pd.DataFrame) -> pd.DataFrame:
     labels = {
-        "Eastern Vagrancy Index (count > 0)": "count_gt_0",
-        "Eastern Influx Index": "count_ge_p90",
+        "Eastern Vagrant Watch (any occurrence day)": "count_gt_0",
+        "Eastern Vagrant Watch": "count_ge_p90",
     }
     rows = evaluations.loc[evaluations["product"].isin(labels)].copy()
     rows["target_definition"] = rows["product"].map(labels)
@@ -224,7 +224,7 @@ def main() -> None:
         json.dumps(threshold_report(artifact), indent=2) + "\n", encoding="utf-8"
     )
     target_comparison(evaluations).to_csv(COMPARISON_OUTPUT, index=False)
-    print(f"Saved {artifact['model_name']} for {artifact['species']}: "
+    print(f"Saved {artifact['model_name']} for {artifact['product_name']}: "
           f"{MODEL_OUTPUT.relative_to(ROOT)}")
     print("\nSpecies record totals and unique dates:")
     print(pd.DataFrame(artifact["target_species"]).to_string(index=False))
