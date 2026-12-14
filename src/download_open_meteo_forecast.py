@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -23,7 +27,10 @@ OPEN_METEO_API = "https://api.open-meteo.com/v1/forecast"
 DEFAULT_FORECAST_FILE = ROOT / "inputs/open_meteo_forecast_current.csv"
 FORECAST_DAYS = 14
 REQUEST_TIMEOUT_SECONDS = 60
+MAX_RETRIES = 4
+RETRY_BACKOFF_SECONDS = 1
 OUTPUT_COLUMNS = ("date", "station_id", *WEATHER_VARIABLES)
+LOGGER = logging.getLogger(__name__)
 
 # Open-Meteo grid points approximate the locations used by the KNMI model data.
 STATION_COORDINATES = {
@@ -47,24 +54,93 @@ class DownloadedForecast:
     source_description: str
 
 
-def _request_json(url: str) -> dict[str, object]:
-    request = Request(url, headers={"User-Agent": "Bird-Predict/1.0"})
+def _retry_after_seconds(value: str | None) -> float | None:
+    if not value:
+        return None
     try:
-        with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-            payload = json.load(response)
-    except HTTPError as error:
-        raise RuntimeError(
-            f"Open-Meteo Forecast API returned HTTP {error.code}."
-        ) from error
-    except URLError as error:
-        raise RuntimeError(
-            f"Could not reach the Open-Meteo Forecast API: {error}"
-        ) from error
-    except json.JSONDecodeError as error:
-        raise ValueError("Open-Meteo returned invalid JSON.") from error
-    if not isinstance(payload, dict):
-        raise ValueError("Open-Meteo returned an unexpected JSON response.")
-    return payload
+        return max(0.0, float(int(value)))
+    except ValueError:
+        try:
+            retry_at = parsedate_to_datetime(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=timezone.utc)
+        return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+
+
+def _request_json(url: str) -> dict[str, object] | list[dict[str, object]]:
+    request = Request(url, headers={"User-Agent": "Bird-Predict/1.0"})
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                payload = json.load(response)
+        except HTTPError as error:
+            retryable = (
+                error.code == 408
+                or error.code == 429
+                or 500 <= error.code < 600
+            )
+            if not retryable or attempt == MAX_RETRIES:
+                LOGGER.error(
+                    "Open-Meteo Forecast API request failed with HTTP %s after "
+                    "%d attempt(s).",
+                    error.code,
+                    attempt + 1,
+                )
+                raise RuntimeError(
+                    f"Open-Meteo Forecast API returned HTTP {error.code} "
+                    f"after {attempt + 1} attempt(s)."
+                ) from error
+            retry_after = (
+                error.headers.get("Retry-After") if error.headers else None
+            )
+            delay = _retry_after_seconds(retry_after)
+            if delay is None:
+                delay = RETRY_BACKOFF_SECONDS * (2**attempt)
+            LOGGER.warning(
+                "Open-Meteo Forecast API returned HTTP %s; retrying in %.1f "
+                "seconds (attempt %d of %d).",
+                error.code,
+                delay,
+                attempt + 1,
+                MAX_RETRIES,
+            )
+        except (URLError, TimeoutError) as error:
+            if attempt == MAX_RETRIES:
+                LOGGER.error(
+                    "Could not reach the Open-Meteo Forecast API after %d "
+                    "attempt(s): %s",
+                    attempt + 1,
+                    error,
+                )
+                raise RuntimeError(
+                    "Could not reach the Open-Meteo Forecast API after "
+                    f"{attempt + 1} attempt(s): {error}"
+                ) from error
+            delay = RETRY_BACKOFF_SECONDS * (2**attempt)
+            LOGGER.warning(
+                "Temporary Open-Meteo connection failure; retrying in %.1f "
+                "seconds (attempt %d of %d): %s",
+                delay,
+                attempt + 1,
+                MAX_RETRIES,
+                error,
+            )
+        except json.JSONDecodeError as error:
+            raise ValueError("Open-Meteo returned invalid JSON.") from error
+        else:
+            if isinstance(payload, dict):
+                return payload
+            if isinstance(payload, list) and all(
+                isinstance(location, dict) for location in payload
+            ):
+                return payload
+            raise ValueError("Open-Meteo returned an unexpected JSON response.")
+
+        sleep(delay)
+
+    raise AssertionError("Open-Meteo retry loop exited unexpectedly.")
 
 
 def _daily_direction(
@@ -153,22 +229,36 @@ def download_open_meteo_forecast(
     output_path: Path = DEFAULT_FORECAST_FILE,
 ) -> DownloadedForecast:
     station_frames = []
-    for station_id, (latitude, longitude) in STATION_COORDINATES.items():
-        params = urlencode(
-            {
-                "latitude": latitude,
-                "longitude": longitude,
-                "hourly": ",".join(HOURLY_VARIABLES),
-                "forecast_days": FORECAST_DAYS,
-                "timezone": "Europe/Amsterdam",
-                "wind_speed_unit": "ms",
-                "temperature_unit": "celsius",
-                "precipitation_unit": "mm",
-            }
+    params = urlencode(
+        {
+            "latitude": ",".join(
+                str(latitude) for latitude, _ in STATION_COORDINATES.values()
+            ),
+            "longitude": ",".join(
+                str(longitude) for _, longitude in STATION_COORDINATES.values()
+            ),
+            "hourly": ",".join(HOURLY_VARIABLES),
+            "forecast_days": FORECAST_DAYS,
+            "timezone": "Europe/Amsterdam",
+            "wind_speed_unit": "ms",
+            "temperature_unit": "celsius",
+            "precipitation_unit": "mm",
+        }
+    )
+    payload = _request_json(f"{OPEN_METEO_API}?{params}")
+    if not isinstance(payload, list) or len(payload) != len(STATION_COORDINATES):
+        raise ValueError(
+            "Open-Meteo returned an unexpected number of location forecasts."
         )
-        payload = _request_json(f"{OPEN_METEO_API}?{params}")
+    for (station_id, _), location_payload in zip(
+        STATION_COORDINATES.items(), payload, strict=True
+    ):
+        if not isinstance(location_payload, dict):
+            raise ValueError(
+                f"Open-Meteo returned an invalid forecast for station {station_id}."
+            )
         station_frames.append(
-            normalize_hourly_forecast(payload, station_id)
+            normalize_hourly_forecast(location_payload, station_id)
         )
 
     forecast = pd.concat(station_frames, ignore_index=True)
