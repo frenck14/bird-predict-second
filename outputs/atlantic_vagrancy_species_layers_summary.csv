@@ -1,11 +1,11 @@
 species,slug,records,records_since_start,record_years,countries,occupied_cells,seasonal_peak,top_cell,top_index_score,positive_anomaly_rows,status,data_quality
-Yellow-browed Warbler,yellow_browed_warbler,68647,65446,27,"BE,DK,GB,IE,NL",1343,10-09,3720000-3350000,0.03140338769990779,260,OK,sufficient
-Red-eyed Vireo,red_eyed_vireo,1440,1049,23,"BE,DK,GB,IE,NL",53,10-22,3150000-3100000,0.04639614375515007,260,OK,sufficient
-Blackpoll Warbler,blackpoll_warbler,674,464,11,"DK,GB,IE,NL",15,10-20,3160000-3100000,0.05006472377683963,260,OK,sufficient
-American Redstart,american_redstart,65,13,1,GB,2,09-09,3270000-3890000,0.039044578003275224,260,OK,sparse
-Blackburnian Warbler,blackburnian_warbler,120,116,3,GB,3,10-17,3150000-3110000,0.041555903026547054,260,OK,sparse
-Northern Parula,northern_parula,156,9,4,"GB,IE",4,09-30,3160000-3110000,0.044707102091083126,260,OK,sparse
-Tennessee Warbler,tennessee_warbler,51,39,5,"GB,IE,NL",6,09-30,3000000-3570000,0.03239835704126601,260,OK,sparse
-Bobolink,bobolink,260,89,10,"GB,IE,NL",14,10-11,3160000-3100000,0.050189596818892686,260,OK,sparse
-American Robin,american_robin,733,679,11,"GB,NL",29,04-20,3150000-3110000,0.21258098313676274,260,OK,sufficient
-Dark-eyed Junco,dark_eyed_junco,1924,1764,17,"BE,DK,GB,IE,NL",32,02-09,3680000-3120000,0.019976905672967397,260,OK,sufficient
+Yellow-browed Warbler,yellow_browed_warbler,70667,67039,27,"BE,DK,GB,IE,NL",1418,10-09,3670000-3430000,0.007831239445991133,260,OK,sufficient
+Red-eyed Vireo,red_eyed_vireo,1510,1056,23,"BE,DK,GB,IE,NL",53,10-22,3150000-3100000,0.011579208526926342,260,OK,sufficient
+Blackpoll Warbler,blackpoll_warbler,727,484,12,"DK,GB,IE,NL",16,10-20,3160000-3100000,0.012494785763108692,260,OK,sufficient
+American Redstart,american_redstart,73,15,1,GB,2,09-09,3270000-3890000,0.009744458783723388,260,OK,sparse
+Blackburnian Warbler,blackburnian_warbler,111,107,3,GB,3,10-17,3150000-3110000,0.010371216823719434,260,OK,sparse
+Northern Parula,northern_parula,197,18,4,"GB,IE",4,10-01,3160000-3110000,0.011157669923586558,260,OK,sparse
+Tennessee Warbler,tennessee_warbler,55,43,5,"GB,IE,NL",6,09-30,3000000-3570000,0.008085743808589464,260,OK,sparse
+Bobolink,bobolink,298,97,10,"GB,IE,NL",15,10-11,3160000-3100000,0.01252595065907407,260,OK,sparse
+American Robin,american_robin,742,684,11,"GB,NL",28,04-20,3150000-3110000,0.05969035697975235,260,OK,sufficient
+Dark-eyed Junco,dark_eyed_junco,2356,2174,17,"BE,DK,GB,IE,NL",31,02-09,3680000-3120000,0.004985689279065368,260,OK,sufficient
