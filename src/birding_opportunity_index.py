@@ -197,13 +197,27 @@ def _csv_species(
     if not path.is_file():
         return []
     frame = pd.read_csv(path)
+    score_column = "index_score" if as_index_score else "probability"
+    required_columns = ("date", "horizon_days", "rank", "species", score_column)
+    missing_columns = [column for column in required_columns if column not in frame]
+    if missing_columns:
+        raise ValueError(
+            f"Invalid target-species CSV schema in {path}: missing required "
+            f"columns: {', '.join(missing_columns)}"
+        )
     rows = frame.loc[
         frame["horizon_days"].eq(horizon) & frame["date"].eq(f"{day:%Y-%m-%d}")
     ].sort_values("rank").head(limit)
-    format_value = _format_index_score if as_index_score else lambda value: f"{value:.0%}"
+    format_value = (
+        (lambda value: f"{float(value):.1f} / 100")
+        if as_index_score
+        else lambda value: f"{value:.0%}"
+    )
     return [
-        f"{r.species} ({format_value(r.probability)})"
-        for r in rows.itertuples()
+        f"{species} ({format_value(value)})"
+        for species, value in rows[["species", score_column]].itertuples(
+            index=False, name=None
+        )
     ]
 
 
