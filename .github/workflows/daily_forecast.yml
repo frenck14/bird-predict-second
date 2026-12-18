@@ -72,6 +72,11 @@ jobs:
           trap 'echo "Forecast end (UTC): $(date -u --iso-8601=seconds)"' EXIT
           python src/run_daily_forecast.py
 
+      - name: Verify New Species forecast output
+        if: steps.schedule.outputs.run_forecast == 'true'
+        run: |
+          python -c "from src.potential_firsts import load_forecast; frame = load_forecast(); assert not frame.empty; print('Validated New Species forecast rows:', len(frame))"
+
       - name: Commit and push changed forecast files
         if: steps.schedule.outputs.run_forecast == 'true'
         run: |
