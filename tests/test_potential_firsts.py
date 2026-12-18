@@ -9,6 +9,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from src.potential_firsts import (
+    SPECIES_MASTER_FILE,
     build_forecast,
     load_candidates,
     load_forecast,
@@ -23,6 +24,7 @@ def _candidates() -> pd.DataFrame:
                 "dutch_name": "Common Bird",
                 "english_name": "Common Bird",
                 "scientific_name": "Birdus commonus",
+                "name_source": "Test taxonomy source",
                 "pathway": "Atlantic",
                 "origin_region": "North America",
                 "accepted_record_status": "no_accepted_record_found",
@@ -34,6 +36,7 @@ def _candidates() -> pd.DataFrame:
                 "dutch_name": "Rare Bird",
                 "english_name": "Rare Bird",
                 "scientific_name": "Birdus rarus",
+                "name_source": "Test taxonomy source",
                 "pathway": "Atlantic",
                 "origin_region": "North America",
                 "accepted_record_status": "no_accepted_record_found",
@@ -45,6 +48,7 @@ def _candidates() -> pd.DataFrame:
                 "dutch_name": "Recorded Bird",
                 "english_name": "Recorded Bird",
                 "scientific_name": "Birdus recordedus",
+                "name_source": "Test taxonomy source",
                 "pathway": "Atlantic",
                 "origin_region": "North America",
                 "accepted_record_status": "accepted_record_found",
@@ -59,19 +63,19 @@ def _candidates() -> pd.DataFrame:
 def _occurrences() -> pd.DataFrame:
     return pd.DataFrame(
         [
-            ("Common Bird", "United Kingdom", 3, "GBIF"),
-            ("Common Bird", "Belgium", 2, "GBIF"),
-            ("Common Bird", "Ireland", 0, "GBIF"),
-            ("Common Bird", "Germany", 0, "GBIF"),
-            ("Common Bird", "Denmark", 0, "GBIF"),
-            ("Rare Bird", "United Kingdom", float("nan"), "manual_review_required"),
-            ("Rare Bird", "Ireland", float("nan"), "manual_review_required"),
-            ("Rare Bird", "Belgium", float("nan"), "manual_review_required"),
-            ("Rare Bird", "Germany", float("nan"), "manual_review_required"),
-            ("Rare Bird", "Denmark", float("nan"), "manual_review_required"),
-            ("Outside Region", "France", 100, "GBIF"),
+            ("Common Bird", "Birdus commonus", "United Kingdom", 3, "GBIF"),
+            ("Common Bird", "Birdus commonus", "Belgium", 2, "GBIF"),
+            ("Common Bird", "Birdus commonus", "Ireland", 0, "GBIF"),
+            ("Common Bird", "Birdus commonus", "Germany", 0, "GBIF"),
+            ("Common Bird", "Birdus commonus", "Denmark", 0, "GBIF"),
+            ("Rare Bird", "Birdus rarus", "United Kingdom", float("nan"), "manual_review_required"),
+            ("Rare Bird", "Birdus rarus", "Ireland", float("nan"), "manual_review_required"),
+            ("Rare Bird", "Birdus rarus", "Belgium", float("nan"), "manual_review_required"),
+            ("Rare Bird", "Birdus rarus", "Germany", float("nan"), "manual_review_required"),
+            ("Rare Bird", "Birdus rarus", "Denmark", float("nan"), "manual_review_required"),
+            ("Outside Region", "Birdus outside", "France", 100, "GBIF"),
         ],
-        columns=["species", "country", "record_count", "source"],
+        columns=["species", "scientific_name", "country", "record_count", "source"],
     )
 
 
@@ -139,7 +143,15 @@ def _write_eligibility_sources(tmp_path: Path, candidates: pd.DataFrame) -> tupl
         {
             "species": candidates["english_name"],
             "scientific_name": candidates["scientific_name"],
-            "record_count": recorded_status.astype(int),
+            "record_count": recorded_status.map(
+                {True: 1, False: pd.NA}
+            ).astype("Int64"),
+            "source": recorded_status.map(
+                {
+                    True: "CDNA accepted record evidence",
+                    False: "Dutch Avifauna official list: absent",
+                }
+            ),
         }
     ).to_csv(records_path, index=False)
     pd.DataFrame(
@@ -182,8 +194,35 @@ def test_candidate_loader_filters_records_and_rejects_bad_taxa(tmp_path: Path):
 
 def test_repository_candidates_match_no_record_sources():
     loaded = load_candidates()
-    assert len(loaded) == 9
+    master = pd.read_csv(SPECIES_MASTER_FILE)
+    expected_taxa = set(
+        master.loc[master["dutch_status"].eq("no_dutch_record"), "scientific_name"]
+    )
+    assert len(loaded) == 25
+    assert set(loaded["scientific_name"]) == expected_taxa
     assert loaded["accepted_record_status"].eq("no_accepted_record_found").all()
+    names = loaded.set_index("scientific_name")["dutch_name"]
+    assert names["Passerina ciris"] == "Purpergors"
+    assert names["Leiothlypis ruficapilla"] == "Nashvillezanger"
+
+
+def test_missing_dutch_record_count_requires_explicit_absence_evidence(
+    tmp_path: Path,
+):
+    candidates = _candidates().iloc[:2].copy()
+    candidate_path = tmp_path / "candidates.csv"
+    candidates.to_csv(candidate_path, index=False)
+    records_path, master_path = _write_eligibility_sources(tmp_path, candidates)
+    records = pd.read_csv(records_path)
+    records.loc[0, "source"] = "Source unavailable"
+    records.to_csv(records_path, index=False)
+
+    with pytest.raises(ValueError, match="missing without explicit absence evidence"):
+        load_candidates(
+            candidate_path,
+            dutch_records_path=records_path,
+            species_master_path=master_path,
+        )
 
 
 def test_candidate_loader_rejects_conflicting_dutch_record_sources(tmp_path: Path):
@@ -286,6 +325,33 @@ def test_missing_occurrence_coverage_is_not_treated_as_zero_records():
     rare = forecast.loc[forecast["english_name"].eq("Rare Bird")].iloc[0]
     assert rare["evidence_class"] == "Speculative (neighboring-country data incomplete)"
     assert "counts are incomplete" in rare["main_factors"]
+    assert pd.isna(rare["neighbor_record_count"])
+    assert pd.isna(rare["neighbor_country_count"])
+
+
+def test_partial_zero_occurrence_counts_remain_unknown():
+    occurrences = _occurrences()
+    rare_rows = occurrences["species"].eq("Rare Bird")
+    first_rare_row = occurrences.index[rare_rows][0]
+    occurrences.loc[first_rare_row, "record_count"] = 0
+    occurrences.loc[first_rare_row, "source"] = "GBIF"
+    forecast = build_forecast(_candidates(), occurrences, _weather())
+    rare = forecast.loc[forecast["english_name"].eq("Rare Bird")].iloc[0]
+    assert pd.isna(rare["neighbor_record_count"])
+    assert pd.isna(rare["neighbor_country_count"])
+    assert "counts are incomplete" in rare["main_factors"]
+
+
+def test_occurrence_evidence_matches_scientific_name_not_common_name():
+    occurrences = _occurrences()
+    occurrences.loc[
+        occurrences["species"].eq("Common Bird"), "scientific_name"
+    ] = "Birdus differentus"
+    forecast = build_forecast(_candidates(), occurrences, _weather())
+    common = forecast.loc[forecast["english_name"].eq("Common Bird")].iloc[0]
+    assert pd.isna(common["neighbor_record_count"])
+    assert common["baseline_index"] == 0
+    assert "counts are incomplete" in common["main_factors"]
 
 
 def test_forecast_output_round_trips_and_rejects_accepted_record(tmp_path: Path):
@@ -345,6 +411,21 @@ def _show_new_species(path: str) -> None:
         app.show_new_species()
 
 
+def _candidate_pool(count: int) -> pd.DataFrame:
+    template = _candidates().iloc[0].to_dict()
+    return pd.DataFrame(
+        [
+            {
+                **template,
+                "dutch_name": f"Candidate {index:02}",
+                "english_name": f"Candidate {index:02}",
+                "scientific_name": f"Birdus candidate{index:02}",
+            }
+            for index in range(count)
+        ]
+    )
+
+
 def test_streamlit_potential_firsts_shows_ranked_species_and_full_list(tmp_path: Path):
     forecast = build_forecast(_candidates(), _occurrences(), _weather())
     path = tmp_path / "forecast.csv"
@@ -388,3 +469,45 @@ def test_new_species_page_uses_existing_ranked_forecast(tmp_path: Path):
         "Wadden Islands",
         "Wadden Islands",
     ]
+    assert len(at.dataframe) == 1
+
+
+def test_new_species_page_hides_full_list_at_ten_candidates(tmp_path: Path):
+    forecast = build_forecast(_candidate_pool(10), _occurrences(), _weather())
+    path = tmp_path / "forecast.csv"
+    save_forecast(forecast, path)
+    at = AppTest.from_function(
+        _show_new_species,
+        args=(str(path),),
+        default_timeout=30,
+    ).run()
+
+    assert not at.exception
+    assert len(at.dataframe) == 1
+    assert len(at.dataframe[0].value) == 10
+
+
+def test_new_species_page_limits_main_table_and_shows_all_candidates(tmp_path: Path):
+    candidates = _candidate_pool(11)
+    forecast = build_forecast(candidates, _occurrences(), _weather())
+    path = tmp_path / "forecast.csv"
+    save_forecast(forecast, path)
+    at = AppTest.from_function(
+        _show_new_species,
+        args=(str(path),),
+        default_timeout=30,
+    ).run()
+
+    assert not at.exception
+    assert len(at.dataframe) == 2
+    assert len(at.dataframe[0].value) == 10
+    assert len(at.dataframe[1].value) == 11
+    assert set(at.dataframe[1].value["scientific_name"]) == set(
+        candidates["scientific_name"]
+    )
+    assert {
+        "main_factors",
+        "neighbor_record_count",
+        "status_evidence",
+        "name_source",
+    }.issubset(at.dataframe[1].value.columns)

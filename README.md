@@ -688,19 +688,26 @@ records are marked as low-confidence regional evidence; candidates without
 that evidence are marked speculative. No arrival probability is reported
 because none is calibrated.
 
-The initial catalog at
-`inputs/next_dutch_firsts/potential_firsts_candidates.csv` contains the nine
-2024 game species that could be matched to the repository's existing English
-and scientific-name candidate records. Eligibility is checked against the
-repository's `species_master.csv` and `dutch_avifauna_records.csv`, as well as
-the catalog's record-status evidence. It is not a complete crosswalk of the
-full Dutch Birding game list. The catalog screening references the CSNA
-checklist dated 1 February 2025 and Dutch Birding's 2025 update; current CDNA
-decisions still need rechecking before relying on eligibility. Species-specific
-seasonality, distance-to-source modelling, and first-arrival calibration are
-not available, so evidence quality remains low or insufficient. The daily
-forecast runner writes `outputs/potential_firsts_forecast.csv` and records its
-regional forecast inputs in run metadata.
+The catalog at `inputs/next_dutch_firsts/potential_firsts_candidates.csv`
+contains the 25 curated no-record taxa in `species_master.csv`; it does not
+enumerate all global species. Candidate status was checked against the Dutch
+Avifauna official species list, accessed 2026-12-18, and cross-checked with
+the repository's Dutch record data. An absent record count is accepted only
+when the source explicitly documents checklist absence; it is not interpreted
+as zero. English and scientific names were checked against the GBIF species
+match API, and Dutch names are sourced per candidate row. Avibase was not
+accessible for this verification, so its nomenclature has not been
+independently checked. Three candidates have incomplete neighboring-country
+GBIF coverage and are labelled for manual review in their evidence. The
+curated pool has North American and East Asian candidates; no European-origin
+species was present in the existing master list, and none was added without
+source evidence. The presentation shows the top 10 and only shows the full
+supporting list when there are more than 10 eligible candidates.
+Species-specific seasonality,
+distance-to-source modelling, and first-arrival calibration are not available,
+so evidence quality remains low or insufficient. The daily forecast runner
+writes `outputs/potential_firsts_forecast.csv` and records its regional
+forecast inputs in run metadata.
 
 The transport score uses positive cosine alignment with 90° easterly or 270°
 westerly winds, scaled by wind speed capped at 15 m/s. Persistence and

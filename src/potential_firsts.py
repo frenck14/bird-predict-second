@@ -30,6 +30,7 @@ CANDIDATE_COLUMNS = {
     "dutch_name",
     "english_name",
     "scientific_name",
+    "name_source",
     "pathway",
     "origin_region",
     "accepted_record_status",
@@ -41,6 +42,7 @@ FORECAST_COLUMNS = {
     "dutch_name",
     "english_name",
     "scientific_name",
+    "name_source",
     "pathway",
     "prediction_score",
     "prediction_date",
@@ -64,6 +66,7 @@ FORECAST_COLUMNS = {
     "evidence_class",
 }
 OPTIONAL_FORECAST_COLUMNS = {
+    "name_source",
     "arrival_region",
     "arrival_region_index",
     "region_historical_records",
@@ -136,7 +139,21 @@ def _validate_dutch_record_status(
         record_count = pd.to_numeric(
             pd.Series([record["record_count"]]), errors="raise"
         ).iloc[0]
-        source_has_record = pd.notna(record_count) and record_count > 0
+        if pd.isna(record_count):
+            source = record.get("source")
+            if not (
+                isinstance(source, str)
+                and source.startswith("Dutch Avifauna official list: absent")
+            ):
+                raise ValueError(
+                    "Dutch record count is missing without explicit absence evidence "
+                    f"for {scientific_name}."
+                )
+            source_has_record = False
+        else:
+            if not np.isfinite(record_count) or record_count < 0:
+                raise ValueError(f"Invalid Dutch record count for {scientific_name}.")
+            source_has_record = record_count > 0
         master_has_record = master["dutch_status"] != "no_dutch_record"
         candidate_has_record = (
             candidate.accepted_record_status == "accepted_record_found"
@@ -146,6 +163,25 @@ def _validate_dutch_record_status(
                 f"Dutch-record status sources disagree for {scientific_name}."
             )
 
+    candidate_no_record_taxa = set(
+        candidates.loc[
+            candidates["accepted_record_status"].eq("no_accepted_record_found"),
+            "scientific_name",
+        ]
+    )
+    master_no_record_taxa = set(
+        species_master.loc[
+            species_master["dutch_status"].eq("no_dutch_record"), "scientific_name"
+        ]
+    )
+    if candidate_no_record_taxa != master_no_record_taxa:
+        missing = sorted(master_no_record_taxa - candidate_no_record_taxa)
+        extra = sorted(candidate_no_record_taxa - master_no_record_taxa)
+        raise ValueError(
+            "Candidate catalog must include the complete curated no-record set; "
+            f"missing={missing}, extra={extra}."
+        )
+
 
 def _validate_candidates(candidates: pd.DataFrame) -> None:
     missing = CANDIDATE_COLUMNS - set(candidates.columns)
@@ -153,7 +189,14 @@ def _validate_candidates(candidates: pd.DataFrame) -> None:
         raise ValueError(
             f"Potential-first candidate file is missing columns: {sorted(missing)}"
         )
-    names = ["dutch_name", "english_name", "scientific_name", "pathway", "origin_region"]
+    names = [
+        "dutch_name",
+        "english_name",
+        "scientific_name",
+        "name_source",
+        "pathway",
+        "origin_region",
+    ]
     if candidates[names].isna().any().any():
         raise ValueError("Potential-first candidates must have names and a pathway.")
     if not candidates["accepted_record_status"].isin(
@@ -172,7 +215,11 @@ def load_forecast(path: Path = FORECAST_FILE) -> pd.DataFrame:
     if missing:
         raise ValueError(f"Potential-first forecast is missing columns: {sorted(missing)}")
     for column in OPTIONAL_FORECAST_COLUMNS - set(frame.columns):
-        frame[column] = "Unavailable" if column == "arrival_region" else np.nan
+        frame[column] = (
+            "Unavailable"
+            if column in {"arrival_region", "name_source"}
+            else np.nan
+        )
     frame["arrival_region"] = frame["arrival_region"].fillna("Unavailable")
     if "neighbor_record_count" in frame:
         has_regional_evidence = (
@@ -319,16 +366,22 @@ def _validate_weather(frame: pd.DataFrame, pathway: str) -> pd.DataFrame:
 
 
 def _regional_evidence(
-    species: str,
+    scientific_name: str,
     occurrences: pd.DataFrame,
-) -> tuple[int, int, bool]:
-    required = {"species", "country", "record_count", "source"}
+) -> tuple[int | None, int | None, bool]:
+    required = {
+        "species",
+        "scientific_name",
+        "country",
+        "record_count",
+        "source",
+    }
     if not required.issubset(occurrences.columns):
         raise ValueError(
             f"Western European occurrence data is missing columns: {sorted(required - set(occurrences.columns))}"
         )
     rows = occurrences.loc[
-        occurrences["species"].eq(species)
+        occurrences["scientific_name"].eq(scientific_name)
         & occurrences["country"].isin(NEIGHBOR_COUNTRIES)
     ].copy()
     counts = pd.to_numeric(rows["record_count"], errors="raise")
@@ -338,13 +391,27 @@ def _regional_evidence(
         or not np.isfinite(counts.dropna()).all()
         or counts.dropna().lt(0).any()
     ):
-        raise ValueError(f"Invalid neighboring-country occurrence counts for {species}.")
+        raise ValueError(
+            f"Invalid neighboring-country occurrence counts for {scientific_name}."
+        )
     positive = rows.loc[counts.fillna(0).gt(0)]
-    return (
-        int(positive["country"].nunique()),
-        int(counts.sum(min_count=1)) if counts.notna().any() else 0,
+    data_complete = (
         NEIGHBOR_COUNTRIES.issubset(set(rows["country"]))
-        and not missing_counts.any(),
+        and not missing_counts.any()
+    )
+    neighbor_country_count = int(positive["country"].nunique())
+    neighbor_record_count = (
+        int(counts.sum(min_count=1)) if counts.notna().any() else None
+    )
+    if not data_complete:
+        if neighbor_country_count == 0:
+            neighbor_country_count = None
+        if neighbor_record_count == 0:
+            neighbor_record_count = None
+    return (
+        neighbor_country_count,
+        neighbor_record_count,
+        data_complete,
     )
 
 
@@ -389,12 +456,15 @@ def build_forecast(
             neighbor_country_count,
             neighbor_record_count,
             regional_data_complete,
-        ) = _regional_evidence(str(candidate["english_name"]), occurrences)
+        ) = _regional_evidence(str(candidate["scientific_name"]), occurrences)
+        known_neighbor_country_count = neighbor_country_count or 0
+        known_neighbor_record_count = neighbor_record_count or 0
         baseline_score = min(
             40.0,
-            4.0 * neighbor_country_count + 2.0 * np.log1p(neighbor_record_count),
+            4.0 * known_neighbor_country_count
+            + 2.0 * np.log1p(known_neighbor_record_count),
         )
-        has_regional_evidence = neighbor_record_count > 0
+        has_regional_evidence = known_neighbor_record_count > 0
 
         if weather is None or weather.empty:
             rows.append(
@@ -456,8 +526,8 @@ def _forecast_row(
     prediction_date: str | None,
     prediction_score: float | None,
     weather_index: float | None,
-    neighbor_country_count: int,
-    neighbor_record_count: int,
+    neighbor_country_count: int | None,
+    neighbor_record_count: int | None,
     forecast_status: str,
     *,
     baseline_score: float | None = None,
@@ -524,6 +594,7 @@ def _forecast_row(
         "dutch_name": candidate["dutch_name"],
         "english_name": candidate["english_name"],
         "scientific_name": candidate["scientific_name"],
+        "name_source": candidate["name_source"],
         "pathway": candidate["pathway"],
         "origin_region": candidate["origin_region"],
         "prediction_score": (

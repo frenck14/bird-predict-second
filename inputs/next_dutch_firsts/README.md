@@ -5,9 +5,11 @@ These CSV files provide inputs to the Next Dutch Firsts probability model.
 - `species_master.csv`: Candidate species, origins, pathways, regional record
   counts, trends, and notes.
 - `dutch_avifauna_records.csv`: Dutch record counts, first and last record
-  years, and sources by species.
+  years, and sources by species. A blank count is not evidence of no records;
+  no-record candidates have explicit absence evidence from the official list.
 - `western_europe_occurrences.csv`: Species record counts by country and time
-  period, with sources. A blank `record_count` with source
+  period, with both English and scientific names. The scientific name is the
+  matching key. A blank `record_count` with source
   `manual_review_required` means coverage is unknown, not zero occurrences.
 - `current_season_records.csv`: Recent observations with `species`, `country`,
   `observation_date`, `location`, `observation_count`, and `source`. Blank
@@ -33,11 +35,23 @@ Weather is pooled at pathway-guild level and can contribute at most 5 score
 points; no species-level first-arrival calibration or seasonal window is
 available.
 
-The seed catalog includes only nine game species matched to existing scientific
-names in the repository. It is not a complete crosswalk of the entire Dutch
-Birding game list. Current Dutch-record status also needs checking against the
-latest CDNA decisions; the included screening references the 2025 checklist and
-the 2025 Dutch Birding update.
+The 25 New Species candidates are the curated `no_dutch_record` taxa in
+`species_master.csv`, not an enumeration of all global species. Their status
+was checked against the Dutch Avifauna official species list on 2026-12-18;
+the species were absent from that list. Three taxa have incomplete
+neighboring-country GBIF coverage and remain labelled for manual review by the
+forecast evidence classification. Missing occurrence counts are kept blank and
+are not treated as zero.
+
+The curated no-record pool covers North America and East Asia. No
+European-origin taxon is present in the existing master list, so none was
+added without a sourced checklist and occurrence record.
+
+English and scientific-name mappings were checked against the GBIF species
+match API; Dutch names use GBIF Catalogue of Life vernaculars except where the
+candidate row cites another source. Avibase was not accessible for this check,
+so its nomenclature has not been independently verified here. Each candidate
+row records its name source.
 
 Run the eBird refresh from the repository root:
 

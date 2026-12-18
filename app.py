@@ -2043,10 +2043,10 @@ def show_new_species() -> None:
         "probability is available, so none is reported."
     )
     st.warning(
-        "Candidates are checked against the repository's Dutch species master "
-        "and avifauna record data. The checklist screening references 2025 "
-        "sources and still needs a current CDNA review. Regional forecasts and "
-        "site-history details are guild-level context, not species-specific predictions."
+        "Candidate eligibility was checked against the Dutch Avifauna official "
+        "species list, accessed 2026-12-18, and cross-checked with repository "
+        "records. Regional forecasts and site-history details are guild-level "
+        "context, not species-specific predictions."
     )
     ranked = _load_ranked_potential_firsts("New Species forecasts are unavailable")
     if ranked is None:
@@ -2058,7 +2058,6 @@ def show_new_species() -> None:
         "prediction_score",
         "prediction_date",
         "arrival_region",
-        "main_factors",
         "evidence_class",
     ]
     st.dataframe(
@@ -2074,32 +2073,34 @@ def show_new_species() -> None:
             "arrival_region": st.column_config.TextColumn(
                 "Most likely arrival region (guild proxy)"
             ),
-            "main_factors": st.column_config.TextColumn(
-                "Score drivers and supporting context"
-            ),
             "evidence_class": st.column_config.TextColumn("Evidence classification"),
         },
         width="stretch",
         hide_index=True,
     )
-    with st.expander("Full candidate list and supporting context"):
-        st.dataframe(
-            ranked[
-                columns
-                + [
-                    "pathway",
-                    "arrival_region_index",
-                    "region_historical_records",
-                    "region_historical_years",
-                    "region_coastal_suitability",
-                    "region_suitability",
-                    "region_vagrancy_anomaly",
-                    "status_evidence",
-                ]
-            ],
-            width="stretch",
-            hide_index=True,
-        )
+    if len(ranked) > 10:
+        with st.expander("Full candidate list and supporting context"):
+            st.dataframe(
+                ranked[
+                    columns
+                    + [
+                        "pathway",
+                        "neighbor_country_count",
+                        "neighbor_record_count",
+                        "main_factors",
+                        "status_evidence",
+                        "name_source",
+                        "arrival_region_index",
+                        "region_historical_records",
+                        "region_historical_years",
+                        "region_coastal_suitability",
+                        "region_suitability",
+                        "region_vagrancy_anomaly",
+                    ]
+                ],
+                width="stretch",
+                hide_index=True,
+            )
 
 
 def show_next_dutch_firsts() -> None:
