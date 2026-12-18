@@ -58,6 +58,10 @@ from src.next_dutch_firsts import (
     timeline,
 )
 from src.next_dutch_firsts_probability_dashboard import ProbabilityDashboard
+from src.potential_firsts import (
+    FORECAST_FILE as POTENTIAL_FIRSTS_FORECAST_FILE,
+    load_forecast as load_potential_firsts_forecast,
+)
 from src.predict_yellow_browed import load_weather_forecast, risk_category
 from src.run_daily_forecast import RUN_METADATA
 from src.seabird_decision_support import (
@@ -1943,6 +1947,84 @@ def show_next_dutch_firsts_probabilities() -> None:
     )
 
 
+def show_potential_firsts() -> None:
+    st.subheader("Potential Firsts for the Netherlands")
+    show_prediction_status("Forecast Model", "Experimental")
+    st.caption(
+        "BirdCast index scores are ranking signals, not calibrated probabilities. "
+        "They combine neighboring-country record evidence with an existing Atlantic "
+        "or Eastern guild forecast; pathway weather can add at most 5 index points."
+    )
+    st.warning(
+        "The guild forecast is not species-specific. Candidate seasonality, exact "
+        "source-to-Netherlands distance, and first-arrival calibration are not "
+        "available, so evidence quality is Low or Insufficient. Dutch-record status "
+        "was screened against the 2025 checklist/update and needs a current CDNA recheck."
+    )
+    try:
+        frame = load_potential_firsts_forecast(POTENTIAL_FIRSTS_FORECAST_FILE)
+    except (OSError, ValueError, KeyError, pd.errors.ParserError) as exc:
+        st.error(f"Potential-first forecasts are unavailable: {exc}")
+        return
+
+    ranked = (
+        frame.sort_values(
+            ["prediction_score", "prediction_date"],
+            ascending=[False, True],
+            na_position="last",
+            kind="stable",
+        )
+        .drop_duplicates("scientific_name")
+        .sort_values(
+            ["prediction_score", "dutch_name"],
+            ascending=[False, True],
+            na_position="last",
+            kind="stable",
+        )
+    )
+    if ranked["prediction_score"].isna().all():
+        st.warning("No current pathway forecast is available for these candidates.")
+    display_columns = [
+        "dutch_name",
+        "english_name",
+        "scientific_name",
+        "prediction_score",
+        "prediction_date",
+        "main_factors",
+        "evidence_quality",
+    ]
+    st.dataframe(
+        ranked[display_columns].head(10),
+        column_config={
+            "dutch_name": st.column_config.TextColumn("Dutch name"),
+            "english_name": st.column_config.TextColumn("English name"),
+            "scientific_name": st.column_config.TextColumn("Scientific name"),
+            "prediction_score": st.column_config.NumberColumn(
+                "BirdCast index (/100; not probability)", format="%.0f"
+            ),
+            "prediction_date": st.column_config.TextColumn("Strongest forecast date"),
+            "main_factors": st.column_config.TextColumn("Main factors"),
+            "evidence_quality": st.column_config.TextColumn("Evidence quality"),
+        },
+        width="stretch",
+        hide_index=True,
+    )
+    with st.expander("Full candidate list and Dutch Birding reference data"):
+        st.caption(
+            "Dutch Birding points and prediction counts are historical game "
+            "reference fields only; they are not occurrence probabilities and "
+            "do not contribute to BirdCast scores."
+        )
+        st.dataframe(
+            ranked[
+                display_columns
+                + ["pathway", "game_points", "game_prediction_count", "status_evidence"]
+            ],
+            width="stretch",
+            hide_index=True,
+        )
+
+
 def show_next_dutch_firsts() -> None:
     st.subheader("⭐ Next Dutch Firsts")
     show_prediction_status("Statistical Risk Model", "Experimental")
@@ -2649,6 +2731,7 @@ def show_rare_birds() -> None:
                 "🌊 Atlantic Vagrant Watch",
                 "🌏 Eastern Vagrant Watch",
                 "⭐ Next Dutch Firsts",
+                "🧭 Potential Firsts for the Netherlands",
             ],
             default="🌊 Atlantic Vagrant Watch",
             key="rare_forecast_view",
@@ -2700,8 +2783,10 @@ def show_rare_birds() -> None:
                     as_index_score=True,
                 )
                 show_eastern_target_species()
-        else:
+        elif view == "⭐ Next Dutch Firsts":
             show_next_dutch_firsts()
+        else:
+            show_potential_firsts()
         return
 
     if section == "Atmospheric Indices":

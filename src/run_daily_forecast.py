@@ -122,6 +122,14 @@ if __package__:
         make_predictions as make_atlantic_predictions,
         save_plot as save_atlantic_plot,
     )
+    from .potential_firsts import (
+        CANDIDATES_FILE as POTENTIAL_FIRSTS_CANDIDATES_FILE,
+        FORECAST_FILE as POTENTIAL_FIRSTS_FORECAST_FILE,
+        OCCURRENCES_FILE as POTENTIAL_FIRSTS_OCCURRENCES_FILE,
+        build_forecast as build_potential_firsts_forecast,
+        load_candidates as load_potential_firsts_candidates,
+        save_forecast as save_potential_firsts_forecast,
+    )
 else:
     from forecast_location import (
         LOCATION_FORECAST_FILE,
@@ -234,6 +242,14 @@ else:
         DEFAULT_PLOT as DEFAULT_ATLANTIC_PLOT,
         make_predictions as make_atlantic_predictions,
         save_plot as save_atlantic_plot,
+    )
+    from potential_firsts import (
+        CANDIDATES_FILE as POTENTIAL_FIRSTS_CANDIDATES_FILE,
+        FORECAST_FILE as POTENTIAL_FIRSTS_FORECAST_FILE,
+        OCCURRENCES_FILE as POTENTIAL_FIRSTS_OCCURRENCES_FILE,
+        build_forecast as build_potential_firsts_forecast,
+        load_candidates as load_potential_firsts_candidates,
+        save_forecast as save_potential_firsts_forecast,
     )
 
 
@@ -667,6 +683,40 @@ def run_daily_forecast() -> dict[str, object]:
         "json": "outputs/birding_opportunity_index.json",
         "tomorrow_score": float(boi_frame.iloc[0]["boi_score"]),
         "tomorrow_category": str(boi_frame.iloc[0]["rating_category"]),
+    }
+    potential_firsts_candidates = load_potential_firsts_candidates(
+        POTENTIAL_FIRSTS_CANDIDATES_FILE
+    )
+    potential_firsts_forecast = build_potential_firsts_forecast(
+        potential_firsts_candidates,
+        pd.read_csv(POTENTIAL_FIRSTS_OCCURRENCES_FILE),
+        {
+            "Atlantic": atlantic_predictions,
+            "Eastern": eastern_predictions,
+        },
+        generated_at=datetime.fromisoformat(str(metadata["generated_at"])),
+    )
+    save_potential_firsts_forecast(
+        potential_firsts_forecast,
+        POTENTIAL_FIRSTS_FORECAST_FILE,
+    )
+    available_potential_dates = potential_firsts_forecast["prediction_date"].dropna()
+    metadata["potential_firsts"] = {
+        "product": "Potential Firsts for the Netherlands",
+        "forecast_csv": _record_path(POTENTIAL_FIRSTS_FORECAST_FILE),
+        "candidate_count": int(potential_firsts_candidates.shape[0]),
+        "forecast_rows": int(potential_firsts_forecast.shape[0]),
+        "forecast_start": (
+            min(available_potential_dates) if not available_potential_dates.empty else None
+        ),
+        "forecast_end": (
+            max(available_potential_dates) if not available_potential_dates.empty else None
+        ),
+        "score_type": "Non-probabilistic ranking index; pathway guild weather is capped.",
+        "weather_inputs": [
+            _record_path(DEFAULT_ATLANTIC_OUTPUT),
+            _record_path(DEFAULT_EASTERN_OUTPUT),
+        ],
     }
     RUN_METADATA.write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8"

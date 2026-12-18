@@ -186,6 +186,7 @@ def _rare_birds_script() -> None:
         show_species_leaderboard=lambda *_: st.write("Atlantic species ranking"),
         show_eastern_target_species=lambda: st.write("Eastern species ranking"),
         show_next_dutch_firsts=lambda: st.write("Next Dutch Firsts view"),
+        show_potential_firsts=lambda: st.write("Potential firsts view"),
         show_rare_hotspot_sites=lambda *_: st.write("Requested site outlook"),
         show_atlantic_location_forecasts=lambda: st.write("Atlantic hotspot map"),
         show_eastern_hotspots=lambda: st.write("Eastern hotspot map"),
@@ -915,6 +916,7 @@ def test_rare_birds_has_nested_views_for_all_three_sections() -> None:
         "Atlantic Vagrant Watch",
         "Eastern Vagrant Watch",
         "Next Dutch Firsts",
+        "Potential Firsts for the Netherlands",
     ]
     at.segmented_control[0].set_value("🌏 Eastern Vagrant Watch").run()
     assert not at.exception
@@ -925,6 +927,10 @@ def test_rare_birds_has_nested_views_for_all_three_sections() -> None:
     at.segmented_control[0].set_value("⭐ Next Dutch Firsts").run()
     assert not at.exception
     assert any(item.value == "Next Dutch Firsts view" for item in at.markdown)
+
+    at.segmented_control[0].set_value("🧭 Potential Firsts for the Netherlands").run()
+    assert not at.exception
+    assert any(item.value == "Potential firsts view" for item in at.markdown)
 
     at.radio[0].set_value("Hotspots").run()
     assert not at.exception
