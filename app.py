@@ -1947,26 +1947,14 @@ def show_next_dutch_firsts_probabilities() -> None:
     )
 
 
-def show_potential_firsts() -> None:
-    st.subheader("Potential Firsts for the Netherlands")
-    show_prediction_status("Forecast Model", "Experimental")
-    st.caption(
-        "BirdCast index scores are ranking signals, not calibrated probabilities. "
-        "They combine neighboring-country record evidence with an existing Atlantic "
-        "or Eastern guild forecast; pathway weather can add at most 5 index points."
-    )
-    st.warning(
-        "The guild forecast is not species-specific. Candidate seasonality, exact "
-        "source-to-Netherlands distance, and first-arrival calibration are not "
-        "available, so evidence quality is Low or Insufficient. Dutch-record status "
-        "was screened against the 2025 checklist/update and needs a current CDNA recheck."
-    )
+def _load_ranked_potential_firsts(
+    unavailable_message: str,
+) -> pd.DataFrame | None:
     try:
         frame = load_potential_firsts_forecast(POTENTIAL_FIRSTS_FORECAST_FILE)
     except (OSError, ValueError, KeyError, pd.errors.ParserError) as exc:
-        st.error(f"Potential-first forecasts are unavailable: {exc}")
-        return
-
+        st.error(f"{unavailable_message}: {exc}")
+        return None
     ranked = (
         frame.sort_values(
             ["prediction_score", "prediction_date"],
@@ -1984,6 +1972,26 @@ def show_potential_firsts() -> None:
     )
     if ranked["prediction_score"].isna().all():
         st.warning("No current pathway forecast is available for these candidates.")
+    return ranked
+
+
+def show_potential_firsts() -> None:
+    st.subheader("Potential Firsts for the Netherlands")
+    show_prediction_status("Forecast Model", "Experimental")
+    st.caption(
+        "BirdCast index scores are ranking signals, not calibrated probabilities. "
+        "They combine neighboring-country record evidence with an existing Atlantic "
+        "or Eastern guild forecast; pathway weather can add at most 5 index points."
+    )
+    st.warning(
+        "The guild forecast is not species-specific. Candidate seasonality, exact "
+        "source-to-Netherlands distance, and first-arrival calibration are not "
+        "available, so evidence quality is Low or Insufficient. Dutch-record status "
+        "was screened against the 2025 checklist/update and needs a current CDNA recheck."
+    )
+    ranked = _load_ranked_potential_firsts("Potential-first forecasts are unavailable")
+    if ranked is None:
+        return
     display_columns = [
         "dutch_name",
         "english_name",
@@ -2019,6 +2027,75 @@ def show_potential_firsts() -> None:
             ranked[
                 display_columns
                 + ["pathway", "game_points", "game_prediction_count", "status_evidence"]
+            ],
+            width="stretch",
+            hide_index=True,
+        )
+
+
+def show_new_species() -> None:
+    st.title("🆕 New Species")
+    show_prediction_status("Forecast Model", "Experimental")
+    st.caption(
+        "The BirdCast score is an uncalibrated ranking index, not an arrival "
+        "probability. It reuses existing Atlantic/Eastern guild weather and "
+        "neighboring-country occurrence evidence. No calibrated arrival "
+        "probability is available, so none is reported."
+    )
+    st.warning(
+        "Candidates are checked against the repository's Dutch species master "
+        "and avifauna record data. The checklist screening references 2025 "
+        "sources and still needs a current CDNA review. Regional forecasts and "
+        "site-history details are guild-level context, not species-specific predictions."
+    )
+    ranked = _load_ranked_potential_firsts("New Species forecasts are unavailable")
+    if ranked is None:
+        return
+    columns = [
+        "dutch_name",
+        "english_name",
+        "scientific_name",
+        "prediction_score",
+        "prediction_date",
+        "arrival_region",
+        "main_factors",
+        "evidence_class",
+    ]
+    st.dataframe(
+        ranked[columns].head(10),
+        column_config={
+            "dutch_name": st.column_config.TextColumn("Dutch name"),
+            "english_name": st.column_config.TextColumn("Species"),
+            "scientific_name": st.column_config.TextColumn("Scientific name"),
+            "prediction_score": st.column_config.NumberColumn(
+                "BirdCast index (/100; not probability)", format="%.0f"
+            ),
+            "prediction_date": st.column_config.TextColumn("Strongest forecast date"),
+            "arrival_region": st.column_config.TextColumn(
+                "Most likely arrival region (guild proxy)"
+            ),
+            "main_factors": st.column_config.TextColumn(
+                "Score drivers and supporting context"
+            ),
+            "evidence_class": st.column_config.TextColumn("Evidence classification"),
+        },
+        width="stretch",
+        hide_index=True,
+    )
+    with st.expander("Full candidate list and supporting context"):
+        st.dataframe(
+            ranked[
+                columns
+                + [
+                    "pathway",
+                    "arrival_region_index",
+                    "region_historical_records",
+                    "region_historical_years",
+                    "region_coastal_suitability",
+                    "region_suitability",
+                    "region_vagrancy_anomaly",
+                    "status_evidence",
+                ]
             ],
             width="stretch",
             hide_index=True,
@@ -4526,6 +4603,7 @@ def main() -> None:
         "🌊 Seawatching": show_seawatching,
         "🦆 Migration": show_migration,
         "🎯 Species Explorer": show_species_explorer,
+        "🆕 New Species": show_new_species,
         "🛳 Ship Assistance Audit": show_ship_assistance_audit,
         "🔬 Methods": show_methods,
     }

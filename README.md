@@ -671,27 +671,36 @@ rankings, hotspot tables and map tooltips display index scores on a 0–100 scal
 
 ## Potential Firsts for the Netherlands
 
-The Rare Birds → Forecasts view includes a separate potential-first outlook.
-The daily forecast reuses the already-generated Atlantic and Eastern Vagrant
-Watch outputs, plus the neighboring-country occurrence snapshot; it makes no
-additional weather API requests. Each candidate is shown with its best date in
-the current forecast horizon, a BirdCast ranking index, its regional baseline,
-weather contribution, and evidence-quality label. The score is not a calibrated
-probability, and pathway guild weather can add at most 5 points. Dutch Birding
-game points and prediction counts are retained for reference but never enter
-the score.
+The sidebar's **🆕 New Species** page and Rare Birds → Forecasts → Potential
+Firsts view share the same ranked output; neither replaces Species Explorer or
+the other view. The daily forecast reuses already-generated Atlantic and
+Eastern Vagrant Watch national and location outputs, plus the
+neighboring-country occurrence snapshot; it makes no additional weather API
+requests. Each candidate is shown with its best date, existing BirdCast ranking
+index, and the strongest Dutch-site regional forecast proxy for that date.
+Region history, coastal/regional suitability and vagrancy anomaly context come
+from the existing guild location forecast. These regional indicators are not
+species-specific and do not alter the candidate ranking score. The score is
+not a calibrated probability, and pathway guild weather can add at most 5
+points. Dutch Birding game points and prediction counts are retained for
+reference but never enter the score. Candidates with neighboring-country
+records are marked as low-confidence regional evidence; candidates without
+that evidence are marked speculative. No arrival probability is reported
+because none is calibrated.
 
 The initial catalog at
 `inputs/next_dutch_firsts/potential_firsts_candidates.csv` contains the nine
 2024 game species that could be matched to the repository's existing English
-and scientific-name candidate records. It is not yet a complete crosswalk of
-the full Dutch Birding game list. Record screening uses the CSNA checklist dated
-1 February 2025 and Dutch Birding's 2025 update; it must be refreshed against
-current CDNA decisions before relying on eligibility. Species-specific
+and scientific-name candidate records. Eligibility is checked against the
+repository's `species_master.csv` and `dutch_avifauna_records.csv`, as well as
+the catalog's record-status evidence. It is not a complete crosswalk of the
+full Dutch Birding game list. The catalog screening references the CSNA
+checklist dated 1 February 2025 and Dutch Birding's 2025 update; current CDNA
+decisions still need rechecking before relying on eligibility. Species-specific
 seasonality, distance-to-source modelling, and first-arrival calibration are
-not available, so evidence quality is Low or Insufficient and no probability
-is reported. The new CSV is written to `outputs/potential_firsts_forecast.csv`
-by the existing daily forecast runner and committed by its scheduled workflow.
+not available, so evidence quality remains low or insufficient. The daily
+forecast runner writes `outputs/potential_firsts_forecast.csv` and records its
+regional forecast inputs in run metadata.
 
 The transport score uses positive cosine alignment with 90° easterly or 270°
 westerly winds, scaled by wind speed capped at 15 m/s. Persistence and

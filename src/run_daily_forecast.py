@@ -694,6 +694,10 @@ def run_daily_forecast() -> dict[str, object]:
             "Atlantic": atlantic_predictions,
             "Eastern": eastern_predictions,
         },
+        pathway_location_forecasts={
+            "Atlantic": atlantic_locations,
+            "Eastern": eastern_locations,
+        },
         generated_at=datetime.fromisoformat(str(metadata["generated_at"])),
     )
     save_potential_firsts_forecast(
@@ -716,6 +720,10 @@ def run_daily_forecast() -> dict[str, object]:
         "weather_inputs": [
             _record_path(DEFAULT_ATLANTIC_OUTPUT),
             _record_path(DEFAULT_EASTERN_OUTPUT),
+        ],
+        "regional_forecast_inputs": [
+            _record_path(ATLANTIC_LOCATION_FORECAST_FILE),
+            _record_path(EASTERN_LOCATION_FORECAST_FILE),
         ],
     }
     RUN_METADATA.write_text(

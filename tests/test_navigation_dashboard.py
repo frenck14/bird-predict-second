@@ -113,6 +113,7 @@ def _navigation_script(directory: str) -> None:
         show_seawatching=lambda: st.write("seawatching page"),
         show_migration=lambda: st.write("migration page"),
         show_species_explorer=lambda: st.write("species explorer page"),
+        show_new_species=lambda: st.write("new species page"),
         show_ship_assistance_audit=lambda: st.write("ship assistance audit page"),
         show_methods=lambda: st.write("methods page"),
     ):
@@ -254,6 +255,7 @@ def test_sidebar_navigation_routes_to_each_page(tmp_path: Path) -> None:
         "🌊 Seawatching": "seawatching page",
         "🦆 Migration": "migration page",
         "🎯 Species Explorer": "species explorer page",
+        "🆕 New Species": "new species page",
         "🛳 Ship Assistance Audit": "ship assistance audit page",
         "🔬 Methods": "methods page",
     }
