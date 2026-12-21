@@ -1,6 +1,6 @@
 {
   "product": "Seawatch Forecast",
-  "generated_at": "2026-12-20T10:50:56.777328+00:00",
+  "generated_at": "2026-12-21T12:33:37.832428+00:00",
   "formula": {
     "weights": {
       "General Seabird Index": 0.4,
@@ -43,14 +43,14 @@
   },
   "horizons": [
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "label": "Tomorrow",
       "score": 3,
       "rating": "Poor",
       "confidence": "High",
       "best_coast": {
         "coast": "Wadden islands",
-        "mean_probability": 0.004258399098182111,
+        "mean_probability": 0.003889123332694315,
         "top_site": "Texel (NW)"
       },
       "top3_dutch_sites": [
@@ -58,44 +58,44 @@
           "location": "Texel (NW)",
           "score": 1,
           "rating": "Poor",
-          "probability": 0.008326782895617115
+          "probability": 0.007606264717671495
         },
         {
           "location": "Vlieland",
           "score": 1,
           "rating": "Poor",
-          "probability": 0.007881368417748988
+          "probability": 0.0071986516921638995
         },
         {
           "location": "Terschelling",
           "score": 1,
           "rating": "Poor",
-          "probability": 0.007659918095404856
+          "probability": 0.0069972357080262835
         }
       ],
       "drivers": [
         {
           "name": "General Seabird Index",
-          "points": 1.5684656084656086
+          "points": 1.4337037037037035
         },
         {
           "name": "European Storm-petrel",
-          "points": 0.5297763347763347
+          "points": 0.6590620490620489
         },
         {
           "name": "Manx Shearwater",
-          "points": 0.12222222222222222
+          "points": 0.013333333333333336
         },
         {
           "name": "Sooty Shearwater",
-          "points": 0.9138359788359791
+          "points": 0.6739153439153438
         }
       ],
       "component_points": {
-        "General Seabird Index": 1.5684656084656086,
-        "European Storm-petrel": 0.5297763347763347,
-        "Manx Shearwater": 0.12222222222222222,
-        "Sooty Shearwater": 0.9138359788359791
+        "General Seabird Index": 1.4337037037037035,
+        "European Storm-petrel": 0.6590620490620489,
+        "Manx Shearwater": 0.013333333333333336,
+        "Sooty Shearwater": 0.6739153439153438
       },
       "weather_bonuses": {
         "strong_westerly_wind": 0,
@@ -104,17 +104,17 @@
         "peak_seawatching_season": 0
       },
       "input_probabilities": {
-        "General Seabird Index": 0.03921164021164021,
-        "European Storm-petrel": 0.01765921115921116,
-        "Manx Shearwater": 0.0061111111111111106,
-        "Sooty Shearwater": 0.0913835978835979
+        "General Seabird Index": 0.035842592592592586,
+        "European Storm-petrel": 0.021968734968734964,
+        "Manx Shearwater": 0.0006666666666666668,
+        "Sooty Shearwater": 0.06739153439153438
       },
       "weather": {
-        "wind_speed_ms": 3.9104166666666664,
-        "wind_speed_kt": 7.601248467601267,
-        "wind_direction_degrees": 132.6306916043203,
-        "wind_direction": "SE",
-        "minimum_pressure_hpa": 1000.9,
+        "wind_speed_ms": 3.353125,
+        "wind_speed_kt": 6.517959194781161,
+        "wind_direction_degrees": 215.02122695983687,
+        "wind_direction": "SW",
+        "minimum_pressure_hpa": 1003.4,
         "wind_change_ms": null
       },
       "top10_hotspots": [
@@ -122,7 +122,7 @@
           "rank": 1,
           "location": "Fair Isle",
           "country": "GB",
-          "score": 2,
+          "score": 1,
           "rating": "Poor",
           "latitude": 59.56048458102276,
           "longitude": -1.6368796943660695
@@ -241,13 +241,13 @@
         {
           "name": "strong_westerly_wind",
           "label": "Strong W-WNW airflow",
-          "detail": "SE 8 kt; needs W-WNW at 20 kt or more",
+          "detail": "SW 7 kt; needs W-WNW at 20 kt or more",
           "points": -10.0
         },
         {
           "name": "deep_atlantic_low",
           "label": "Deep Atlantic low",
-          "detail": "1001 hPa; no deep low (1000 hPa or lower)",
+          "detail": "1003 hPa; no deep low (1000 hPa or lower)",
           "points": -10.0
         },
         {
@@ -266,34 +266,34 @@
           "name": "storm_petrel_signal",
           "label": "Weak Storm-petrel signal",
           "detail": "2% event probability (elevated at 25%)",
-          "points": -6.970223665223665
+          "points": -6.84093795093795
         },
         {
           "name": "manx_signal",
           "label": "Weak Manx signal",
-          "detail": "1% event probability (elevated at 25%)",
-          "points": -4.877777777777778
+          "detail": "0% event probability (elevated at 25%)",
+          "points": -4.986666666666667
         },
         {
           "name": "sooty_signal",
           "label": "Weak Sooty signal",
-          "detail": "9% event probability (elevated at 25%)",
-          "points": -1.586164021164021
+          "detail": "7% event probability (elevated at 25%)",
+          "points": -1.8260846560846562
         }
       ],
-      "historical_percentile": 18.7,
+      "historical_percentile": 18.4,
       "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 19% of historical forecast days"
+      "historical_rank_text": "Higher than 18% of historical forecast days"
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "label": "+3 days",
       "score": 6,
       "rating": "Poor",
       "confidence": "High",
       "best_coast": {
         "coast": "Wadden islands",
-        "mean_probability": 0.0012859273271692822,
+        "mean_probability": 0.0011382798067065508,
         "top_site": "Texel (NW)"
       },
       "top3_dutch_sites": [
@@ -301,37 +301,37 @@
           "location": "Texel (NW)",
           "score": 5,
           "rating": "Poor",
-          "probability": 0.0025076241907862912
+          "probability": 0.0022224627819217475
         },
         {
           "location": "Vlieland",
           "score": 5,
           "rating": "Poor",
-          "probability": 0.0023729032936843763
+          "probability": 0.0021032910491831746
         },
         {
           "location": "Terschelling",
           "score": 5,
           "rating": "Poor",
-          "probability": 0.0023065875168310082
+          "probability": 0.0020441645952955717
         }
       ],
       "drivers": [
         {
           "name": "General Seabird Index",
-          "points": 0.47111111111111115
+          "points": 0.41777777777777775
         },
         {
           "name": "European Storm-petrel",
-          "points": 0.2576190476190476
+          "points": 0.16666666666666663
         },
         {
           "name": "Manx Shearwater",
-          "points": 0.013333333333333336
+          "points": 0.044444444444444446
         },
         {
           "name": "Sooty Shearwater",
-          "points": 0.6153968253968253
+          "points": 0.4281746031746033
         },
         {
           "name": "increasing_wind",
@@ -339,10 +339,10 @@
         }
       ],
       "component_points": {
-        "General Seabird Index": 0.47111111111111115,
-        "European Storm-petrel": 0.2576190476190476,
-        "Manx Shearwater": 0.013333333333333336,
-        "Sooty Shearwater": 0.6153968253968253
+        "General Seabird Index": 0.41777777777777775,
+        "European Storm-petrel": 0.16666666666666663,
+        "Manx Shearwater": 0.044444444444444446,
+        "Sooty Shearwater": 0.4281746031746033
       },
       "weather_bonuses": {
         "strong_westerly_wind": 0,
@@ -351,18 +351,18 @@
         "peak_seawatching_season": 0
       },
       "input_probabilities": {
-        "General Seabird Index": 0.011777777777777778,
-        "European Storm-petrel": 0.008587301587301586,
-        "Manx Shearwater": 0.0006666666666666668,
-        "Sooty Shearwater": 0.061539682539682526
+        "General Seabird Index": 0.010444444444444444,
+        "European Storm-petrel": 0.005555555555555555,
+        "Manx Shearwater": 0.0022222222222222222,
+        "Sooty Shearwater": 0.04281746031746033
       },
       "weather": {
-        "wind_speed_ms": 4.6409375,
-        "wind_speed_kt": 9.021268592888632,
-        "wind_direction_degrees": 164.10759463078904,
-        "wind_direction": "SSE",
-        "minimum_pressure_hpa": 1013.5,
-        "wind_change_ms": 1.410729166666667
+        "wind_speed_ms": 7.8386458333333335,
+        "wind_speed_kt": 15.237121695137533,
+        "wind_direction_degrees": 240.95593401447871,
+        "wind_direction": "WSW",
+        "minimum_pressure_hpa": 1016.0,
+        "wind_change_ms": 2.431354166666666
       },
       "top10_hotspots": [
         {
@@ -495,13 +495,13 @@
         {
           "name": "strong_westerly_wind",
           "label": "Strong W-WNW airflow",
-          "detail": "SSE 9 kt; needs W-WNW at 20 kt or more",
+          "detail": "WSW 15 kt; needs W-WNW at 20 kt or more",
           "points": -10.0
         },
         {
           "name": "deep_atlantic_low",
           "label": "Deep Atlantic low",
-          "detail": "1014 hPa; no deep low (1000 hPa or lower)",
+          "detail": "1016 hPa; no deep low (1000 hPa or lower)",
           "points": -10.0
         },
         {
@@ -514,72 +514,76 @@
           "name": "storm_petrel_signal",
           "label": "Weak Storm-petrel signal",
           "detail": "1% event probability (elevated at 25%)",
-          "points": -7.242380952380952
+          "points": -7.333333333333333
         },
         {
           "name": "manx_signal",
           "label": "Weak Manx signal",
           "detail": "0% event probability (elevated at 25%)",
-          "points": -4.986666666666667
+          "points": -4.955555555555556
         },
         {
           "name": "sooty_signal",
           "label": "Weak Sooty signal",
-          "detail": "6% event probability (elevated at 25%)",
-          "points": -1.8846031746031748
+          "detail": "4% event probability (elevated at 25%)",
+          "points": -2.071825396825397
         }
       ],
-      "historical_percentile": 39.5,
+      "historical_percentile": 38.0,
       "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 39% of historical forecast days"
+      "historical_rank_text": "Higher than 38% of historical forecast days"
     },
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "label": "+7 days",
-      "score": 8,
+      "score": 17,
       "rating": "Poor",
       "confidence": "Medium",
       "best_coast": {
         "coast": "Wadden islands",
-        "mean_probability": 0.004231792082811179,
+        "mean_probability": 0.003932888429668289,
         "top_site": "Texel (NW)"
       },
       "top3_dutch_sites": [
         {
           "location": "Texel (NW)",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
-          "probability": 0.008286622521271464
+          "probability": 0.007698370240099753
         },
         {
           "location": "Vlieland",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
-          "probability": 0.007842919120255124
+          "probability": 0.007291432588468938
         },
         {
           "location": "Terschelling",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
-          "probability": 0.007621441495077479
+          "probability": 0.007087062348677957
         }
       ],
       "drivers": [
         {
           "name": "General Seabird Index",
-          "points": 1.5615873015873014
+          "points": 1.4551322751322755
         },
         {
           "name": "European Storm-petrel",
-          "points": 0.4544444444444443
+          "points": 0.04
         },
         {
           "name": "Manx Shearwater",
-          "points": 0.22444444444444442
+          "points": 0.01666666666666667
         },
         {
           "name": "Sooty Shearwater",
-          "points": 0.38458994708994715
+          "points": 0.3055555555555556
+        },
+        {
+          "name": "strong_westerly_wind",
+          "points": 10
         },
         {
           "name": "increasing_wind",
@@ -587,37 +591,37 @@
         }
       ],
       "component_points": {
-        "General Seabird Index": 1.5615873015873014,
-        "European Storm-petrel": 0.4544444444444443,
-        "Manx Shearwater": 0.22444444444444442,
-        "Sooty Shearwater": 0.38458994708994715
+        "General Seabird Index": 1.4551322751322755,
+        "European Storm-petrel": 0.04,
+        "Manx Shearwater": 0.01666666666666667,
+        "Sooty Shearwater": 0.3055555555555556
       },
       "weather_bonuses": {
-        "strong_westerly_wind": 0,
+        "strong_westerly_wind": 10,
         "deep_atlantic_low": 0,
         "increasing_wind": 5,
         "peak_seawatching_season": 0
       },
       "input_probabilities": {
-        "General Seabird Index": 0.039039682539682534,
-        "European Storm-petrel": 0.015148148148148145,
-        "Manx Shearwater": 0.011222222222222222,
-        "Sooty Shearwater": 0.03845899470899471
+        "General Seabird Index": 0.036378306878306885,
+        "European Storm-petrel": 0.0013333333333333335,
+        "Manx Shearwater": 0.0008333333333333334,
+        "Sooty Shearwater": 0.030555555555555555
       },
       "weather": {
-        "wind_speed_ms": 8.066979166666666,
-        "wind_speed_kt": 15.680966571029433,
-        "wind_direction_degrees": 269.83218240112217,
-        "wind_direction": "W",
-        "minimum_pressure_hpa": 1023.6,
-        "wind_change_ms": 2.998541666666666
+        "wind_speed_ms": 10.915729166666669,
+        "wind_speed_kt": 21.21849835291435,
+        "wind_direction_degrees": 256.1232215709026,
+        "wind_direction": "WSW",
+        "minimum_pressure_hpa": 1019.1,
+        "wind_change_ms": 0.6444791666666685
       },
       "top10_hotspots": [
         {
           "rank": 1,
           "location": "Fair Isle",
           "country": "GB",
-          "score": 7,
+          "score": 16,
           "rating": "Poor",
           "latitude": 59.56048458102276,
           "longitude": -1.6368796943660695
@@ -626,7 +630,7 @@
           "rank": 2,
           "location": "Scilly Isles",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 49.89913376686885,
           "longitude": -6.240444835091222
@@ -635,7 +639,7 @@
           "rank": 3,
           "location": "Scilly Isles (SW)",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 49.879271879947936,
           "longitude": -6.376755276552173
@@ -644,7 +648,7 @@
           "rank": 4,
           "location": "Scilly Isles (N)",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 49.98651177359376,
           "longitude": -6.270737825295558
@@ -653,34 +657,34 @@
           "rank": 5,
           "location": "Fair Isle (S)",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 59.471927001650656,
           "longitude": -1.6066624123044293
         },
         {
           "rank": 6,
-          "location": "Scilly Isles (NW)",
-          "country": "GB",
-          "score": 6,
-          "rating": "Poor",
-          "latitude": 49.96660807548946,
-          "longitude": -6.407280774373756
-        },
-        {
-          "rank": 7,
           "location": "Shetland",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 60.2384254365565,
           "longitude": -1.1430098707669825
         },
         {
+          "rank": 7,
+          "location": "Scilly Isles (NW)",
+          "country": "GB",
+          "score": 16,
+          "rating": "Poor",
+          "latitude": 49.96660807548946,
+          "longitude": -6.407280774373756
+        },
+        {
           "rank": 8,
           "location": "North Ronaldsay",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 59.39602016082837,
           "longitude": -2.474020432857617
@@ -689,7 +693,7 @@
           "rank": 9,
           "location": "Shetland (W)",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 60.22421424114578,
           "longitude": -1.3208703050177297
@@ -698,7 +702,7 @@
           "rank": 10,
           "location": "Outer Hebrides",
           "country": "GB",
-          "score": 6,
+          "score": 16,
           "rating": "Poor",
           "latitude": 58.198296511298466,
           "longitude": -6.750785707625786
@@ -708,30 +712,36 @@
       "coast_ranking": [
         {
           "coast": "Delta Coast",
-          "score": 6.0,
+          "score": 16.0,
           "top_site": "Neeltje Jans",
           "rank": 1
         },
         {
           "coast": "North Holland Coast",
-          "score": 6.0,
+          "score": 16.0,
           "top_site": "Bloemendaal aan Zee",
           "rank": 2
         },
         {
           "coast": "South Holland Coast",
-          "score": 6.0,
+          "score": 16.0,
           "top_site": "Maasvlakte",
           "rank": 3
         },
         {
           "coast": "Wadden Islands",
-          "score": 6.0,
+          "score": 16.0,
           "top_site": "Schiermonnikoog",
           "rank": 4
         }
       ],
       "positive_drivers": [
+        {
+          "name": "strong_westerly_wind",
+          "label": "Strong W-WNW airflow",
+          "detail": "WSW 21 kt",
+          "points": 10.0
+        },
         {
           "name": "increasing_wind",
           "label": "Increasing wind",
@@ -741,15 +751,9 @@
       ],
       "negative_drivers": [
         {
-          "name": "strong_westerly_wind",
-          "label": "Strong W-WNW airflow",
-          "detail": "W 16 kt; needs W-WNW at 20 kt or more",
-          "points": -10.0
-        },
-        {
           "name": "deep_atlantic_low",
           "label": "Deep Atlantic low",
-          "detail": "1024 hPa; no deep low (1000 hPa or lower)",
+          "detail": "1019 hPa; no deep low (1000 hPa or lower)",
           "points": -10.0
         },
         {
@@ -761,73 +765,73 @@
         {
           "name": "storm_petrel_signal",
           "label": "Weak Storm-petrel signal",
-          "detail": "2% event probability (elevated at 25%)",
-          "points": -7.0455555555555565
+          "detail": "0% event probability (elevated at 25%)",
+          "points": -7.46
         },
         {
           "name": "manx_signal",
           "label": "Weak Manx signal",
-          "detail": "1% event probability (elevated at 25%)",
-          "points": -4.775555555555556
+          "detail": "0% event probability (elevated at 25%)",
+          "points": -4.983333333333334
         },
         {
           "name": "sooty_signal",
           "label": "Weak Sooty signal",
-          "detail": "4% event probability (elevated at 25%)",
-          "points": -2.115410052910053
+          "detail": "3% event probability (elevated at 25%)",
+          "points": -2.1944444444444446
         }
       ],
-      "historical_percentile": 43.9,
-      "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 44% of historical forecast days"
+      "historical_percentile": 72.3,
+      "historical_label": "Above Average",
+      "historical_rank_text": "Higher than 72% of historical forecast days"
     },
     {
-      "date": "2027-01-03",
+      "date": "2027-01-04",
       "label": "+14 days",
-      "score": 5,
+      "score": 6,
       "rating": "Poor",
       "confidence": "Low",
       "best_coast": {
         "coast": "Wadden islands",
-        "mean_probability": 2.0467711385941526e-07,
-        "top_site": "Texel (N)"
+        "mean_probability": 0.0004160254932448536,
+        "top_site": "Texel (NW)"
       },
       "top3_dutch_sites": [
         {
-          "location": "53.42N 3.89E (NL)",
+          "location": "Texel (NW)",
           "score": 5,
           "rating": "Poor",
-          "probability": 4.2287394720499547e-07
+          "probability": 0.0008110047412302322
         },
         {
-          "location": "53.43N 4.19E (NL)",
+          "location": "Vlieland",
           "score": 5,
           "rating": "Poor",
-          "probability": 4.2287394720499547e-07
+          "probability": 0.0007671199032603183
         },
         {
-          "location": "53.52N 4.17E (NL)",
+          "location": "Terschelling",
           "score": 5,
           "rating": "Poor",
-          "probability": 4.2287394720499547e-07
+          "probability": 0.000744875620110485
         }
       ],
       "drivers": [
         {
           "name": "General Seabird Index",
-          "points": 0.0
+          "points": 0.1511111111111111
         },
         {
           "name": "European Storm-petrel",
-          "points": 0.0
+          "points": 0.025
         },
         {
           "name": "Manx Shearwater",
-          "points": 0.0
+          "points": 0.09888888888888887
         },
         {
           "name": "Sooty Shearwater",
-          "points": 0.011111111111111112
+          "points": 0.29724867724867726
         },
         {
           "name": "increasing_wind",
@@ -835,10 +839,10 @@
         }
       ],
       "component_points": {
-        "General Seabird Index": 0.0,
-        "European Storm-petrel": 0.0,
-        "Manx Shearwater": 0.0,
-        "Sooty Shearwater": 0.011111111111111112
+        "General Seabird Index": 0.1511111111111111,
+        "European Storm-petrel": 0.025,
+        "Manx Shearwater": 0.09888888888888887,
+        "Sooty Shearwater": 0.29724867724867726
       },
       "weather_bonuses": {
         "strong_westerly_wind": 0,
@@ -847,109 +851,109 @@
         "peak_seawatching_season": 0
       },
       "input_probabilities": {
-        "General Seabird Index": 0.0,
-        "European Storm-petrel": 0.0,
-        "Manx Shearwater": 0.0,
-        "Sooty Shearwater": 0.0011111111111111111
+        "General Seabird Index": 0.0037777777777777775,
+        "European Storm-petrel": 0.0008333333333333334,
+        "Manx Shearwater": 0.004944444444444444,
+        "Sooty Shearwater": 0.029724867724867727
       },
       "weather": {
-        "wind_speed_ms": 5.5175,
-        "wind_speed_kt": 10.725171252847735,
-        "wind_direction_degrees": 208.96086784608207,
-        "wind_direction": "SSW",
-        "minimum_pressure_hpa": 1016.5,
-        "wind_change_ms": 1.538333333333333
+        "wind_speed_ms": 8.812083333333334,
+        "wind_speed_kt": 17.12933445298873,
+        "wind_direction_degrees": 166.9681808829368,
+        "wind_direction": "SSE",
+        "minimum_pressure_hpa": 1007.9,
+        "wind_change_ms": 2.7780208333333345
       },
       "top10_hotspots": [
         {
           "rank": 1,
-          "location": "49.41N -7.07E (GB)",
+          "location": "Fair Isle",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.40821937114799,
-          "longitude": -7.066245222012545
+          "latitude": 59.56048458102276,
+          "longitude": -1.6368796943660695
         },
         {
           "rank": 2,
-          "location": "49.54N -6.83E (GB)",
+          "location": "Scilly Isles",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.53661112332338,
-          "longitude": -6.8274674440251335
+          "latitude": 49.89913376686885,
+          "longitude": -6.240444835091222
         },
         {
           "rank": 3,
-          "location": "49.56N -6.69E (GB)",
+          "location": "Scilly Isles (SW)",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.556995537913096,
-          "longitude": -6.692256119541626
+          "latitude": 49.879271879947936,
+          "longitude": -6.376755276552173
         },
         {
           "rank": 4,
-          "location": "49.64N -6.15E (GB)",
+          "location": "Scilly Isles (N)",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.63691712643017,
-          "longitude": -6.150389605427912
+          "latitude": 49.98651177359376,
+          "longitude": -6.270737825295558
         },
         {
           "rank": 5,
-          "location": "49.64N -6.72E (GB)",
+          "location": "Fair Isle (S)",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.64424809355053,
-          "longitude": -6.723052875020652
+          "latitude": 59.471927001650656,
+          "longitude": -1.6066624123044293
         },
         {
           "rank": 6,
-          "location": "49.65N -7.30E (GB)",
+          "location": "Scilly Isles (NW)",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.64863836579126,
-          "longitude": -7.296022238705293
+          "latitude": 49.96660807548946,
+          "longitude": -6.407280774373756
         },
         {
           "rank": 7,
-          "location": "49.66N -6.59E (GB)",
+          "location": "Shetland",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.66451322402125,
-          "longitude": -6.587511122297913
+          "latitude": 60.2384254365565,
+          "longitude": -1.1430098707669825
         },
         {
           "rank": 8,
-          "location": "49.73N -6.75E (GB)",
+          "location": "North Ronaldsay",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.731486146301044,
-          "longitude": -6.753989405708132
+          "latitude": 59.39602016082837,
+          "longitude": -2.474020432857617
         },
         {
           "rank": 9,
-          "location": "49.76N -5.91E (GB)",
+          "location": "Shetland (W)",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.76340644231516,
-          "longitude": -5.908273397829012
+          "latitude": 60.22421424114578,
+          "longitude": -1.3208703050177297
         },
         {
           "rank": 10,
-          "location": "49.78N -5.77E (GB)",
+          "location": "Outer Hebrides",
           "country": "GB",
           "score": 5,
           "rating": "Poor",
-          "latitude": 49.78269724207658,
-          "longitude": -5.772124768657436
+          "latitude": 58.198296511298466,
+          "longitude": -6.750785707625786
         }
       ],
       "forecast_day": 14,
@@ -991,13 +995,13 @@
         {
           "name": "strong_westerly_wind",
           "label": "Strong W-WNW airflow",
-          "detail": "SSW 11 kt; needs W-WNW at 20 kt or more",
+          "detail": "SSE 17 kt; needs W-WNW at 20 kt or more",
           "points": -10.0
         },
         {
           "name": "deep_atlantic_low",
           "label": "Deep Atlantic low",
-          "detail": "1016 hPa; no deep low (1000 hPa or lower)",
+          "detail": "1008 hPa; no deep low (1000 hPa or lower)",
           "points": -10.0
         },
         {
@@ -1010,24 +1014,24 @@
           "name": "storm_petrel_signal",
           "label": "Weak Storm-petrel signal",
           "detail": "0% event probability (elevated at 25%)",
-          "points": -7.5
+          "points": -7.475
         },
         {
           "name": "manx_signal",
           "label": "Weak Manx signal",
           "detail": "0% event probability (elevated at 25%)",
-          "points": -5.0
+          "points": -4.901111111111112
         },
         {
           "name": "sooty_signal",
           "label": "Weak Sooty signal",
-          "detail": "0% event probability (elevated at 25%)",
-          "points": -2.488888888888889
+          "detail": "3% event probability (elevated at 25%)",
+          "points": -2.2027513227513227
         }
       ],
-      "historical_percentile": 22.1,
+      "historical_percentile": 34.4,
       "historical_label": "Common Conditions",
-      "historical_rank_text": "Higher than 22% of historical forecast days"
+      "historical_rank_text": "Higher than 34% of historical forecast days"
     }
   ],
   "historical_context": {
