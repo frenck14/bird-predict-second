@@ -12,77 +12,77 @@
     {
       "horizon_days": 1,
       "label": "Tomorrow",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "species": [
         {
           "rank": 1,
           "species": "Siberian Chiffchaff",
-          "index_score": 3.5224034025111592,
-          "historical_percentile": 88.0,
+          "index_score": 3.6248227338447783,
+          "historical_percentile": 88.1,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
           "species": "Dusky Warbler",
-          "index_score": 3.043808199302264,
-          "historical_percentile": 86.8,
+          "index_score": 2.789950029699739,
+          "historical_percentile": 86.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 3,
           "species": "Olive-backed Pipit",
-          "index_score": 1.5594904673048466,
+          "index_score": 1.6141819082080355,
           "historical_percentile": 85.8,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 4,
-          "species": "Pallas's Leaf Warbler",
-          "index_score": 0.9035212226504027,
-          "historical_percentile": 85.2,
+          "species": "Rustic Bunting",
+          "index_score": 0.8463504647765877,
+          "historical_percentile": 81.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 5,
-          "species": "Rustic Bunting",
-          "index_score": 0.7643152828000229,
-          "historical_percentile": 80.6,
+          "species": "Pallas's Leaf Warbler",
+          "index_score": 0.8390500547573099,
+          "historical_percentile": 84.7,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
           "species": "Red-flanked Bluetail",
-          "index_score": 0.22012280144640659,
-          "historical_percentile": 77.5,
+          "index_score": 0.21507258869616822,
+          "historical_percentile": 77.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Yellow-browed Warbler",
-          "index_score": 0.18810493941783837,
+          "index_score": 0.18378930306763466,
           "historical_percentile": 81.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
-          "species": "Two-barred Warbler",
-          "index_score": 0.15895587472247258,
-          "historical_percentile": 80.7,
+          "species": "Radde's Warbler",
+          "index_score": 0.1408058800924673,
+          "historical_percentile": 80.9,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
-          "species": "Radde's Warbler",
-          "index_score": 0.14411220404226677,
-          "historical_percentile": 80.9,
+          "species": "Two-barred Warbler",
+          "index_score": 0.11266961767715793,
+          "historical_percentile": 78.7,
           "historical_label": "Strong",
           "star_rating": 3
         }
@@ -91,28 +91,107 @@
     {
       "horizon_days": 3,
       "label": "+3 days",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "species": [
         {
           "rank": 1,
           "species": "Siberian Chiffchaff",
-          "index_score": 2.0283971744997173,
-          "historical_percentile": 84.9,
+          "index_score": 3.4937056213146698,
+          "historical_percentile": 88.0,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
           "species": "Dusky Warbler",
-          "index_score": 1.4761925811525978,
-          "historical_percentile": 83.2,
+          "index_score": 2.7630350892698297,
+          "historical_percentile": 86.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 3,
           "species": "Olive-backed Pipit",
-          "index_score": 0.9132730687207281,
+          "index_score": 1.492491661337897,
+          "historical_percentile": 85.6,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 4,
+          "species": "Rustic Bunting",
+          "index_score": 1.0187162451382632,
+          "historical_percentile": 83.0,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 5,
+          "species": "Pallas's Leaf Warbler",
+          "index_score": 0.8007418936434557,
+          "historical_percentile": 84.4,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 6,
+          "species": "Red-flanked Bluetail",
+          "index_score": 0.20003882631805894,
+          "historical_percentile": 76.5,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 7,
+          "species": "Yellow-browed Warbler",
+          "index_score": 0.17094226976270493,
+          "historical_percentile": 81.4,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 8,
+          "species": "Radde's Warbler",
+          "index_score": 0.1309634257119086,
+          "historical_percentile": 80.7,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 9,
+          "species": "Two-barred Warbler",
+          "index_score": 0.10479391269002127,
+          "historical_percentile": 78.4,
+          "historical_label": "Strong",
+          "star_rating": 3
+        }
+      ]
+    },
+    {
+      "horizon_days": 7,
+      "label": "+7 days",
+      "date": "2026-12-29",
+      "species": [
+        {
+          "rank": 1,
+          "species": "Dusky Warbler",
+          "index_score": 2.19452720972199,
+          "historical_percentile": 85.3,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 2,
+          "species": "Siberian Chiffchaff",
+          "index_score": 2.1709380197637587,
+          "historical_percentile": 85.4,
+          "historical_label": "Strong",
+          "star_rating": 3
+        },
+        {
+          "rank": 3,
+          "species": "Olive-backed Pipit",
+          "index_score": 0.9355740906448963,
           "historical_percentile": 84.6,
           "historical_label": "Strong",
           "star_rating": 3
@@ -120,208 +199,129 @@
         {
           "rank": 4,
           "species": "Rustic Bunting",
-          "index_score": 0.5304893681544719,
-          "historical_percentile": 77.1,
+          "index_score": 0.786051881135001,
+          "historical_percentile": 80.9,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 5,
           "species": "Pallas's Leaf Warbler",
-          "index_score": 0.4817047553923451,
-          "historical_percentile": 80.4,
+          "index_score": 0.5778537545314247,
+          "historical_percentile": 82.2,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
           "species": "Red-flanked Bluetail",
-          "index_score": 0.12061653002249045,
-          "historical_percentile": 69.5,
-          "historical_label": "Above Average",
-          "star_rating": 2
+          "index_score": 0.3141262590861072,
+          "historical_percentile": 80.3,
+          "historical_label": "Strong",
+          "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Yellow-browed Warbler",
-          "index_score": 0.10307230747376459,
-          "historical_percentile": 78.2,
+          "index_score": 0.10747472992973107,
+          "historical_percentile": 78.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
           "species": "Radde's Warbler",
-          "index_score": 0.07896643996557269,
-          "historical_percentile": 78.0,
+          "index_score": 0.0823392530624431,
+          "historical_percentile": 78.3,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
           "species": "Two-barred Warbler",
-          "index_score": 0.0631871239638897,
-          "historical_percentile": 74.6,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        }
-      ]
-    },
-    {
-      "horizon_days": 7,
-      "label": "+7 days",
-      "date": "2026-12-28",
-      "species": [
-        {
-          "rank": 1,
-          "species": "Siberian Chiffchaff",
-          "index_score": 1.1903019314963068,
-          "historical_percentile": 81.4,
+          "index_score": 0.06588597121282096,
+          "historical_percentile": 75.0,
           "historical_label": "Strong",
           "star_rating": 3
-        },
-        {
-          "rank": 2,
-          "species": "Dusky Warbler",
-          "index_score": 1.1298322458056658,
-          "historical_percentile": 81.5,
-          "historical_label": "Strong",
-          "star_rating": 3
-        },
-        {
-          "rank": 3,
-          "species": "Olive-backed Pipit",
-          "index_score": 0.49792983443892475,
-          "historical_percentile": 81.6,
-          "historical_label": "Strong",
-          "star_rating": 3
-        },
-        {
-          "rank": 4,
-          "species": "Rustic Bunting",
-          "index_score": 0.4171099504695889,
-          "historical_percentile": 74.3,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        },
-        {
-          "rank": 5,
-          "species": "Pallas's Leaf Warbler",
-          "index_score": 0.30231310211377804,
-          "historical_percentile": 74.6,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        },
-        {
-          "rank": 6,
-          "species": "Red-flanked Bluetail",
-          "index_score": 0.16668771045927996,
-          "historical_percentile": 74.2,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        },
-        {
-          "rank": 7,
-          "species": "Yellow-browed Warbler",
-          "index_score": 0.057030305955114706,
-          "historical_percentile": 69.1,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        },
-        {
-          "rank": 8,
-          "species": "Radde's Warbler",
-          "index_score": 0.04369243632746941,
-          "historical_percentile": 68.8,
-          "historical_label": "Above Average",
-          "star_rating": 2
-        },
-        {
-          "rank": 9,
-          "species": "Two-barred Warbler",
-          "index_score": 0.034961679818816746,
-          "historical_percentile": 65.0,
-          "historical_label": "Above Average",
-          "star_rating": 2
         }
       ]
     },
     {
       "horizon_days": 14,
       "label": "+14 days",
-      "date": "2027-01-04",
+      "date": "2027-01-05",
       "species": [
         {
           "rank": 1,
           "species": "Dusky Warbler",
-          "index_score": 1.9211283775012709,
-          "historical_percentile": 84.7,
+          "index_score": 2.351621961662982,
+          "historical_percentile": 85.6,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 2,
           "species": "Siberian Chiffchaff",
-          "index_score": 1.714472267891107,
-          "historical_percentile": 83.9,
+          "index_score": 2.2431930299152207,
+          "historical_percentile": 85.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 3,
-          "species": "Rustic Bunting",
-          "index_score": 0.5261396976030115,
-          "historical_percentile": 77.0,
+          "species": "Red-flanked Bluetail",
+          "index_score": 0.6522453675799395,
+          "historical_percentile": 84.4,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 4,
-          "species": "Red-flanked Bluetail",
-          "index_score": 0.48705964229613774,
-          "historical_percentile": 82.9,
+          "species": "Rustic Bunting",
+          "index_score": 0.5815414957631911,
+          "historical_percentile": 78.1,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 5,
           "species": "Pallas's Leaf Warbler",
-          "index_score": 0.4594069593676693,
-          "historical_percentile": 79.9,
+          "index_score": 0.49628053900039215,
+          "historical_percentile": 80.8,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 6,
           "species": "Olive-backed Pipit",
-          "index_score": 0.28134225432223614,
-          "historical_percentile": 79.4,
+          "index_score": 0.19027946707594706,
+          "historical_percentile": 77.5,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 7,
           "species": "Yellow-browed Warbler",
-          "index_score": 0.08828711091017807,
-          "historical_percentile": 76.7,
+          "index_score": 0.11299156488015151,
+          "historical_percentile": 79.1,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 8,
           "species": "Radde's Warbler",
-          "index_score": 0.0676391070918537,
-          "historical_percentile": 76.3,
+          "index_score": 0.08656584725238334,
+          "historical_percentile": 78.8,
           "historical_label": "Strong",
           "star_rating": 3
         },
         {
           "rank": 9,
           "species": "Two-barred Warbler",
-          "index_score": 0.05412325345403806,
-          "historical_percentile": 72.7,
-          "historical_label": "Above Average",
-          "star_rating": 2
+          "index_score": 0.06926799440066182,
+          "historical_percentile": 75.6,
+          "historical_label": "Strong",
+          "star_rating": 3
         }
       ]
     }
