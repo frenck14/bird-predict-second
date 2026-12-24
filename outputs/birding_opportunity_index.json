@@ -20,125 +20,125 @@
     {
       "horizon_days": 1,
       "label": "Tomorrow",
-      "date": "2026-12-24",
-      "boi_score": 51.5,
-      "historical_percentile": 55.6,
-      "rating_category": "Average",
+      "date": "2026-12-25",
+      "boi_score": 61.3,
+      "historical_percentile": 70.0,
+      "rating_category": "Good",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 39.2,
-        "Eastern": 78.8,
-        "Seawatch": 16.8,
+        "Atlantic": 57.6,
+        "Eastern": 83.4,
+        "Seawatch": 18.0,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 16.12,
-        "Eastern": 32.44,
-        "Seawatch": 2.96
+        "Atlantic": 23.74,
+        "Eastern": 34.34,
+        "Seawatch": 3.18
       },
       "best_hotspots": [
-        "Shetland Mainland (5.6 / 100)",
-        "Fair Isle (5.5 / 100)",
-        "Shetland Mainland (S) (5.5 / 100)"
+        "Shetland Mainland (9.6 / 100)",
+        "Fair Isle (9.5 / 100)",
+        "Shetland Mainland (S) (9.4 / 100)"
       ],
       "target_species": [
-        "Siberian Chiffchaff (2.0 / 100)",
-        "Dusky Warbler (1.2 / 100)",
-        "Olive-backed Pipit (0.8 / 100)"
+        "Siberian Chiffchaff (3.5 / 100)",
+        "Dusky Warbler (2.3 / 100)",
+        "Olive-backed Pipit (1.4 / 100)"
       ]
     },
     {
       "horizon_days": 3,
       "label": "+3 days",
-      "date": "2026-12-26",
-      "boi_score": 60.0,
-      "historical_percentile": 68.0,
-      "rating_category": "Good",
+      "date": "2026-12-27",
+      "boi_score": 56.0,
+      "historical_percentile": 62.6,
+      "rating_category": "Average",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 52.9,
-        "Eastern": 85.3,
-        "Seawatch": 17.6,
+        "Atlantic": 34.8,
+        "Eastern": 82.9,
+        "Seawatch": 42.6,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 21.79,
-        "Eastern": 35.11,
-        "Seawatch": 3.11
+        "Atlantic": 14.33,
+        "Eastern": 34.12,
+        "Seawatch": 7.52
       },
       "best_hotspots": [
-        "Shetland Mainland (13.7 / 100)",
-        "Fair Isle (13.4 / 100)",
-        "Shetland Mainland (S) (13.3 / 100)"
+        "Shetland Mainland (8.7 / 100)",
+        "Fair Isle (8.6 / 100)",
+        "Shetland Mainland (S) (8.5 / 100)"
       ],
       "target_species": [
-        "Siberian Chiffchaff (5.1 / 100)",
-        "Dusky Warbler (3.7 / 100)",
-        "Olive-backed Pipit (2.0 / 100)"
+        "Siberian Chiffchaff (3.3 / 100)",
+        "Dusky Warbler (2.6 / 100)",
+        "Olive-backed Pipit (1.3 / 100)"
       ]
     },
     {
       "horizon_days": 7,
       "label": "+7 days",
-      "date": "2026-12-30",
-      "boi_score": 55.0,
-      "historical_percentile": 61.3,
+      "date": "2026-12-31",
+      "boi_score": 52.8,
+      "historical_percentile": 58.0,
       "rating_category": "Average",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 44.2,
-        "Eastern": 75.6,
-        "Seawatch": 32.4,
+        "Atlantic": 48.0,
+        "Eastern": 76.2,
+        "Seawatch": 9.5,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 18.2,
-        "Eastern": 31.13,
-        "Seawatch": 5.72
+        "Atlantic": 19.78,
+        "Eastern": 31.39,
+        "Seawatch": 1.68
       },
       "best_hotspots": [
-        "Shetland Mainland (4.5 / 100)",
-        "Fair Isle (4.4 / 100)",
-        "Shetland Mainland (S) (4.4 / 100)"
+        "Shetland Mainland (4.7 / 100)",
+        "Fair Isle (4.6 / 100)",
+        "Shetland Mainland (S) (4.5 / 100)"
       ],
       "target_species": [
-        "Siberian Chiffchaff (1.6 / 100)",
-        "Dusky Warbler (1.4 / 100)",
-        "Olive-backed Pipit (0.7 / 100)"
+        "Siberian Chiffchaff (1.7 / 100)",
+        "Dusky Warbler (1.5 / 100)",
+        "Olive-backed Pipit (0.6 / 100)"
       ]
     },
     {
       "horizon_days": 14,
       "label": "+14 days",
-      "date": "2027-01-06",
-      "boi_score": 44.0,
-      "historical_percentile": 44.1,
+      "date": "2027-01-07",
+      "boi_score": 51.8,
+      "historical_percentile": 56.3,
       "rating_category": "Average",
       "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
       "main_module": "Eastern",
       "module_percentiles": {
-        "Atlantic": 32.1,
-        "Eastern": 60.2,
-        "Seawatch": 34.0,
+        "Atlantic": 50.9,
+        "Eastern": 69.9,
+        "Seawatch": 11.9,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 13.23,
-        "Eastern": 24.79,
-        "Seawatch": 6.0
+        "Atlantic": 20.94,
+        "Eastern": 28.8,
+        "Seawatch": 2.1
       },
       "best_hotspots": [
-        "Shetland Mainland (2.4 / 100)",
-        "Fair Isle (2.4 / 100)",
-        "Shetland Mainland (S) (2.4 / 100)"
+        "Shetland Mainland (3.4 / 100)",
+        "Fair Isle (3.3 / 100)",
+        "Shetland Mainland (S) (3.3 / 100)"
       ],
       "target_species": [
-        "Siberian Chiffchaff (0.8 / 100)",
-        "Dusky Warbler (0.7 / 100)",
-        "Red-flanked Bluetail (0.3 / 100)"
+        "Siberian Chiffchaff (1.1 / 100)",
+        "Dusky Warbler (1.0 / 100)",
+        "Red-flanked Bluetail (0.5 / 100)"
       ]
     }
   ]
