@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:25:16.691385+00:00",
+  "generated_at": "2026-12-25T14:52:09.635086+00:00",
   "species": "Yellow-browed Warbler",
   "model_name": "XGBoost",
   "weather_source": "Open-Meteo Forecast API (best-match forecast model; hourly forecast aggregated to local daily values at four coastal grid points approximating KNMI stations)",
@@ -8,9 +8,9 @@
   "location_forecast_csv": "outputs/yellow_browed_location_forecast.csv",
   "forecast_plot": "outputs/yellow_browed_forecast.png",
   "daily_report": "outputs/yellow_browed_report.md",
-  "forecast_start": "2026-12-25",
-  "forecast_end": "2027-01-07",
-  "mean_probability": 0.17675136029720306,
+  "forecast_start": "2026-12-26",
+  "forecast_end": "2027-01-08",
+  "mean_probability": 0.20768655836582184,
   "location_cells": 241,
   "atlantic_vagrancy": {
     "product": "Atlantic Vagrant Watch",
@@ -28,9 +28,9 @@
     ],
     "forecast_csv": "outputs/atlantic_vagrancy_forecast.csv",
     "forecast_plot": "outputs/atlantic_vagrancy_forecast.png",
-    "forecast_start": "2026-12-25",
-    "forecast_end": "2027-01-07",
-    "mean_index_score": 3.4348802652374077,
+    "forecast_start": "2026-12-26",
+    "forecast_end": "2027-01-08",
+    "mean_index_score": 3.062386621315193,
     "location_forecast_csv": "outputs/atlantic_vagrancy_location_forecast.csv",
     "location_cells": 124,
     "location_forecast_simple_csv": "outputs/atlantic_location_forecast.csv",
@@ -46,8 +46,8 @@
         "occupied_cells": 1422,
         "seasonal_peak": "10-09",
         "top_cell": "3670000-3430000",
-        "top_index_score": 0.024244659106767066,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.021447787876055946,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -61,8 +61,8 @@
         "occupied_cells": 54,
         "seasonal_peak": "10-22",
         "top_cell": "3150000-3100000",
-        "top_index_score": 0.03584796064500483,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.03171252902824542,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -76,8 +76,8 @@
         "occupied_cells": 16,
         "seasonal_peak": "10-20",
         "top_cell": "3160000-3100000",
-        "top_index_score": 0.038682487430994034,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.0342200639441695,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -91,8 +91,8 @@
         "occupied_cells": 2,
         "seasonal_peak": "09-09",
         "top_cell": "3270000-3890000",
-        "top_index_score": 0.0301677765085135,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.026687612657183713,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sparse"
       },
@@ -106,8 +106,8 @@
         "occupied_cells": 3,
         "seasonal_peak": "10-17",
         "top_cell": "3150000-3110000",
-        "top_index_score": 0.032108150714528653,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.028404144706057427,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sparse"
       },
@@ -121,8 +121,8 @@
         "occupied_cells": 4,
         "seasonal_peak": "10-01",
         "top_cell": "3160000-3110000",
-        "top_index_score": 0.034542923325076184,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.030558041209509557,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sparse"
       },
@@ -136,8 +136,8 @@
         "occupied_cells": 6,
         "seasonal_peak": "09-30",
         "top_cell": "3000000-3570000",
-        "top_index_score": 0.02503257672248245,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.022144811076557643,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sparse"
       },
@@ -151,8 +151,8 @@
         "occupied_cells": 15,
         "seasonal_peak": "10-11",
         "top_cell": "3160000-3100000",
-        "top_index_score": 0.03877897053357178,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.03430541672675961,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sparse"
       },
@@ -166,8 +166,8 @@
         "occupied_cells": 29,
         "seasonal_peak": "04-20",
         "top_cell": "3150000-3110000",
-        "top_index_score": 0.15982253301650087,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.20765974326327177,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -181,8 +181,8 @@
         "occupied_cells": 33,
         "seasonal_peak": "02-09",
         "top_cell": "3680000-3120000",
-        "top_index_score": 0.015435147631079081,
-        "positive_anomaly_rows": 160,
+        "top_index_score": 0.013654544317127164,
+        "positive_anomaly_rows": 180,
         "status": "OK",
         "data_quality": "sufficient"
       }
@@ -210,74 +210,74 @@
     ],
     "forecast_csv": "outputs/seabird_forecast.csv",
     "forecast_plot": "outputs/seabird_forecast.png",
-    "forecast_start": "2026-12-25",
-    "forecast_end": "2027-01-07",
-    "mean_probability": 0.010664871504157219,
+    "forecast_start": "2026-12-26",
+    "forecast_end": "2027-01-08",
+    "mean_probability": 0.01195995670995671,
     "strongest_location": "Fair Isle",
-    "strongest_probability": 0.020012049079834445,
+    "strongest_probability": 0.021730436120678907,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Fair Isle",
         "country": "GB",
-        "probability": 0.020012049079834445
+        "probability": 0.021730436120678907
       },
       {
         "rank": 2,
         "location": "Scilly Isles",
         "country": "GB",
-        "probability": 0.019192974709256013
+        "probability": 0.020841029782680497
       },
       {
         "rank": 3,
         "location": "Scilly Isles (SW)",
         "country": "GB",
-        "probability": 0.018428425651760238
+        "probability": 0.020010830716669883
       },
       {
         "rank": 4,
         "location": "Scilly Isles (N)",
         "country": "GB",
-        "probability": 0.01790877057747838
+        "probability": 0.019446554097548075
       },
       {
         "rank": 5,
         "location": "Fair Isle (S)",
         "country": "GB",
-        "probability": 0.0174325391884204
+        "probability": 0.018929429852184588
       },
       {
         "rank": 6,
         "location": "Shetland",
         "country": "GB",
-        "probability": 0.016519328707955746
+        "probability": 0.01793780416051724
       },
       {
         "rank": 7,
         "location": "Scilly Isles (NW)",
         "country": "GB",
-        "probability": 0.01643039337211974
+        "probability": 0.017841232158992276
       },
       {
         "rank": 8,
         "location": "North Ronaldsay",
         "country": "GB",
-        "probability": 0.015077679932370022
+        "probability": 0.016372364434612884
       },
       {
         "rank": 9,
         "location": "Shetland (W)",
         "country": "GB",
-        "probability": 0.014903542592294872
+        "probability": 0.016183274335461517
       },
       {
         "rank": 10,
         "location": "Outer Hebrides",
         "country": "GB",
-        "probability": 0.01478054714529905
+        "probability": 0.016049717562068914
       }
     ],
-    "generated_at": "2026-12-24T12:25:16.691359+00:00",
+    "generated_at": "2026-12-25T14:52:09.635059+00:00",
     "location_forecast_csv": "outputs/seabird_location_forecast.csv",
     "location_forecast_detail_csv": "outputs/seabird_location_forecast_detail.csv",
     "location_forecast_simple_csv": "outputs/seabird_location_forecast.csv",
@@ -291,73 +291,73 @@
       "location_forecast_csv": "outputs/storm_petrel_location_forecast.csv",
       "hotspots_csv": "outputs/storm_petrel_hotspots.csv",
       "map": "outputs/storm_petrel_location_forecast.png",
-      "forecast_start": "2026-12-25",
-      "forecast_end": "2027-01-07",
-      "mean_probability": 0.005010582010582011
+      "forecast_start": "2026-12-26",
+      "forecast_end": "2027-01-08",
+      "mean_probability": 0.005430873359444788
     },
     "Northern Fulmar": {
       "forecast_csv": "outputs/fulmar_forecast.csv",
       "location_forecast_csv": "outputs/fulmar_location_forecast.csv",
       "hotspots_csv": "outputs/fulmar_hotspots.csv",
       "map": "outputs/fulmar_location_forecast.png",
-      "forecast_start": "2026-12-25",
-      "forecast_end": "2027-01-07",
-      "mean_probability": 0.015427721088435374
+      "forecast_start": "2026-12-26",
+      "forecast_end": "2027-01-08",
+      "mean_probability": 0.01842054043839758
     },
     "Sooty Shearwater": {
       "forecast_csv": "outputs/sooty_shearwater_forecast.csv",
       "location_forecast_csv": "outputs/sooty_shearwater_location_forecast.csv",
       "hotspots_csv": "outputs/sooty_shearwater_hotspots.csv",
       "map": "outputs/sooty_shearwater_location_forecast.png",
-      "forecast_start": "2026-12-25",
-      "forecast_end": "2027-01-07",
-      "mean_probability": 0.02736895313681028
+      "forecast_start": "2026-12-26",
+      "forecast_end": "2027-01-08",
+      "mean_probability": 0.027726250601250602
     },
     "Manx Shearwater": {
       "forecast_csv": "outputs/manx_shearwater_forecast.csv",
       "location_forecast_csv": "outputs/manx_shearwater_location_forecast.csv",
       "hotspots_csv": "outputs/manx_shearwater_hotspots.csv",
       "map": "outputs/manx_shearwater_location_forecast.png",
-      "forecast_start": "2026-12-25",
-      "forecast_end": "2027-01-07",
-      "mean_probability": 0.0037699357520786093
+      "forecast_start": "2026-12-26",
+      "forecast_end": "2027-01-08",
+      "mean_probability": 0.00312197656840514
     },
     "Great Shearwater": {
       "forecast_csv": "outputs/great_shearwater_forecast.csv",
       "location_forecast_csv": "outputs/great_shearwater_location_forecast.csv",
       "hotspots_csv": "outputs/great_shearwater_hotspots.csv",
       "map": "outputs/great_shearwater_location_forecast.png",
-      "forecast_start": "2026-12-25",
-      "forecast_end": "2027-01-07",
-      "mean_probability": 0.005722144918573489
+      "forecast_start": "2026-12-26",
+      "forecast_end": "2027-01-08",
+      "mean_probability": 0.004483182161753591
     }
   },
   "rarity_index": {
     "csv": "outputs/rarity_index.csv",
     "json": "outputs/rarity_index.json",
-    "generated_at": "2026-12-24T12:14:03.239018+00:00",
-    "tomorrow_score": 12.3,
+    "generated_at": "2026-12-25T14:49:38.416518+00:00",
+    "tomorrow_score": 10.3,
     "tomorrow_leading_species": "Sooty Shearwater",
     "horizons": [
       {
-        "date": "2026-12-25",
-        "rarity_index": 12.3,
+        "date": "2026-12-26",
+        "rarity_index": 10.3,
         "leading_rarity_species": "Sooty Shearwater"
       },
       {
-        "date": "2026-12-27",
-        "rarity_index": 6.4,
+        "date": "2026-12-28",
+        "rarity_index": 10.1,
         "leading_rarity_species": "Sooty Shearwater"
       },
       {
-        "date": "2026-12-31",
-        "rarity_index": 3.2,
+        "date": "2027-01-01",
+        "rarity_index": 6.6,
         "leading_rarity_species": "Sooty Shearwater"
       },
       {
-        "date": "2027-01-07",
-        "rarity_index": 1.5,
-        "leading_rarity_species": "Sooty Shearwater"
+        "date": "2027-01-08",
+        "rarity_index": 0.5,
+        "leading_rarity_species": "Great Shearwater"
       }
     ]
   },
@@ -365,7 +365,7 @@
     "rating_csv": "outputs/seawatch_day_rating.csv",
     "hotspots_csv": "outputs/seawatch_day_hotspots.csv",
     "rating_json": "outputs/seawatch_day_rating.json",
-    "generated_at": "2026-12-24T12:14:07.264697+00:00",
+    "generated_at": "2026-12-25T14:49:41.003361+00:00",
     "tomorrow_score": 2,
     "tomorrow_rating": "Poor",
     "tomorrow_best_coast": "Wadden islands",
@@ -373,31 +373,31 @@
     "historical_percentiles_csv": "outputs/historical_percentiles.csv",
     "historical_percentiles": [
       {
-        "date": "2026-12-25",
-        "seawatch_percentile": 18.0,
+        "date": "2026-12-26",
+        "seawatch_percentile": 17.2,
         "seawatch_label": "Common Conditions",
-        "rarity_percentile": 50.9,
-        "rarity_label": "Above Average"
-      },
-      {
-        "date": "2026-12-27",
-        "seawatch_percentile": 42.6,
-        "seawatch_label": "Common Conditions",
-        "rarity_percentile": 39.7,
+        "rarity_percentile": 47.6,
         "rarity_label": "Common Conditions"
       },
       {
-        "date": "2026-12-31",
-        "seawatch_percentile": 9.5,
+        "date": "2026-12-28",
+        "seawatch_percentile": 42.3,
         "seawatch_label": "Common Conditions",
-        "rarity_percentile": 29.9,
+        "rarity_percentile": 47.2,
         "rarity_label": "Common Conditions"
       },
       {
-        "date": "2027-01-07",
-        "seawatch_percentile": 11.9,
+        "date": "2027-01-01",
+        "seawatch_percentile": 56.3,
+        "seawatch_label": "Above Average",
+        "rarity_percentile": 40.1,
+        "rarity_label": "Common Conditions"
+      },
+      {
+        "date": "2027-01-08",
+        "seawatch_percentile": 28.5,
         "seawatch_label": "Common Conditions",
-        "rarity_percentile": 20.4,
+        "rarity_percentile": 10.8,
         "rarity_label": "Common Conditions"
       }
     ],
@@ -406,25 +406,25 @@
     "recommendation": "STAY HOME",
     "recommendations": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "decision": "STAY HOME",
         "best_coast": "Delta Coast",
         "best_site": "Neeltje Jans"
       },
       {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
+        "decision": "STAY HOME",
+        "best_coast": "Wadden Islands",
+        "best_site": "Texel"
+      },
+      {
+        "date": "2027-01-01",
         "decision": "STAY HOME",
         "best_coast": "Delta Coast",
         "best_site": "Neeltje Jans"
       },
       {
-        "date": "2026-12-31",
-        "decision": "STAY HOME",
-        "best_coast": "Delta Coast",
-        "best_site": "Neeltje Jans"
-      },
-      {
-        "date": "2027-01-07",
+        "date": "2027-01-08",
         "decision": "STAY HOME",
         "best_coast": "Delta Coast",
         "best_site": "Neeltje Jans"
@@ -432,26 +432,26 @@
     ],
     "horizons": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "score": 2,
         "rating": "Poor",
         "best_coast": "Wadden islands"
       },
       {
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "score": 7,
         "rating": "Poor",
         "best_coast": "Wadden islands"
       },
       {
-        "date": "2026-12-31",
-        "score": 0,
+        "date": "2027-01-01",
+        "score": 11,
         "rating": "Poor",
         "best_coast": "Wadden islands"
       },
       {
-        "date": "2027-01-07",
-        "score": 0,
+        "date": "2027-01-08",
+        "score": 5,
         "rating": "Poor",
         "best_coast": "Wadden islands"
       }
@@ -477,9 +477,9 @@
     ],
     "forecast_csv": "outputs/eastern_vagrancy_forecast.csv",
     "forecast_plot": "outputs/eastern_vagrancy_forecast.png",
-    "forecast_start": "2026-12-25",
-    "forecast_end": "2027-01-07",
-    "mean_index_score": 7.542510135367278,
+    "forecast_start": "2026-12-26",
+    "forecast_end": "2027-01-08",
+    "mean_index_score": 7.518021198378341,
     "location_forecast_csv": "outputs/eastern_vagrancy_location_forecast.csv",
     "location_cells": 1647,
     "location_forecast_simple_csv": "outputs/eastern_location_forecast.csv",
@@ -487,70 +487,70 @@
   },
   "eastern_hotspots": {
     "strongest_location": "Shetland Mainland",
-    "strongest_index_score": 9.649508869924423,
+    "strongest_index_score": 15.447997640709143,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Shetland Mainland",
         "country": "GB",
-        "index_score": 9.649508869924423
+        "index_score": 15.447997640709143
       },
       {
         "rank": 2,
         "location": "Fair Isle",
         "country": "GB",
-        "index_score": 9.460566818385388
+        "index_score": 15.145518374069677
       },
       {
         "rank": 3,
         "location": "Shetland Mainland (S)",
         "country": "GB",
-        "index_score": 9.374813246108692
+        "index_score": 15.008234601385487
       },
       {
         "rank": 4,
         "location": "Shetland Mainland (NE)",
         "country": "GB",
-        "index_score": 9.1337128089033
+        "index_score": 14.622254440599129
       },
       {
         "rank": 5,
         "location": "Shetland Mainland (W)",
         "country": "GB",
-        "index_score": 8.987182610197188
+        "index_score": 14.387672743808336
       },
       {
         "rank": 6,
         "location": "Shetland Mainland (SE)",
         "country": "GB",
-        "index_score": 8.907170266482115
+        "index_score": 14.259580162766156
       },
       {
         "rank": 7,
         "location": "Shetland Mainland (N)",
         "country": "GB",
-        "index_score": 8.768562495430551
+        "index_score": 14.03768156159877
       },
       {
         "rank": 8,
         "location": "Shetland Mainland (SW)",
         "country": "GB",
-        "index_score": 8.768052471884351
+        "index_score": 14.036865059676792
       },
       {
         "rank": 9,
         "location": "North Norfolk coast",
         "country": "GB",
-        "index_score": 8.588245406391032
+        "index_score": 13.749010085815788
       },
       {
         "rank": 10,
         "location": "Unst",
         "country": "GB",
-        "index_score": 8.572245538829726
+        "index_score": 13.723395733865807
       }
     ],
-    "generated_at": "2026-12-24T12:25:16.709427+00:00",
+    "generated_at": "2026-12-25T14:52:09.647102+00:00",
     "species_layers": [
       {
         "species": "Yellow-browed Warbler",
@@ -559,7 +559,7 @@
         "records_since_start": 67040,
         "record_years": 27,
         "top_cell": "3660000-4100000",
-        "top_index_score": 0.16168968744149573,
+        "top_index_score": 0.2588506776659181,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -570,7 +570,7 @@
         "records_since_start": 12166,
         "record_years": 27,
         "top_cell": "4200000-3600000",
-        "top_index_score": 0.7574001836073028,
+        "top_index_score": 1.3273419985602757,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -581,7 +581,7 @@
         "records_since_start": 10914,
         "record_years": 27,
         "top_cell": "3670000-3430000",
-        "top_index_score": 2.2957821044163835,
+        "top_index_score": 4.159152592969739,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -592,7 +592,7 @@
         "records_since_start": 2668,
         "record_years": 27,
         "top_cell": "3670000-3430000",
-        "top_index_score": 0.12387477596396093,
+        "top_index_score": 0.19831239834381645,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -603,7 +603,7 @@
         "records_since_start": 1356,
         "record_years": 10,
         "top_cell": "3660000-3430000",
-        "top_index_score": 0.09912173865564106,
+        "top_index_score": 0.15868500724092544,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -614,7 +614,7 @@
         "records_since_start": 9452,
         "record_years": 27,
         "top_cell": "4200000-3600000",
-        "top_index_score": 3.5145934524710265,
+        "top_index_score": 5.762199221204599,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -625,18 +625,18 @@
         "records_since_start": 6258,
         "record_years": 26,
         "top_cell": "3660000-4100000",
-        "top_index_score": 0.1892113363677078,
+        "top_index_score": 0.30291036748139355,
         "status": "OK",
         "data_quality": "sufficient"
       },
       {
         "species": "Olive-backed Pipit",
         "slug": "eastern_olive_backed_pipit",
-        "records": 4971,
-        "records_since_start": 4421,
+        "records": 4972,
+        "records_since_start": 4422,
         "record_years": 26,
         "top_cell": "3660000-4100000",
-        "top_index_score": 1.411707651745554,
+        "top_index_score": 2.2600172472515867,
         "status": "OK",
         "data_quality": "sufficient"
       },
@@ -647,7 +647,7 @@
         "records_since_start": 706,
         "record_years": 27,
         "top_cell": "3660000-4100000",
-        "top_index_score": 0.9635762500207338,
+        "top_index_score": 1.8931897967587097,
         "status": "OK",
         "data_quality": "sufficient"
       }
@@ -655,143 +655,143 @@
   },
   "atlantic_hotspots": {
     "strongest_location": "Scilly Isles",
-    "strongest_index_score": 1.8698813389697786,
+    "strongest_index_score": 1.6541712603591683,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Scilly Isles",
         "country": "GB",
-        "index_score": 1.8698813389697786
+        "index_score": 1.6541712603591683
       },
       {
         "rank": 2,
         "location": "Fair Isle",
         "country": "GB",
-        "index_score": 1.8289551180706398
+        "index_score": 1.6179663007205187
       },
       {
         "rank": 3,
         "location": "Scilly Isles (SW)",
         "country": "GB",
-        "index_score": 1.7333256178858514
+        "index_score": 1.533368648692319
       },
       {
         "rank": 4,
         "location": "Shetland Mainland",
         "country": "GB",
-        "index_score": 1.7096142762651398
+        "index_score": 1.5123926546353117
       },
       {
         "rank": 5,
         "location": "Scilly Isles (N)",
         "country": "GB",
-        "index_score": 1.692297204284832
+        "index_score": 1.4970732853328839
       },
       {
         "rank": 6,
         "location": "Scilly Isles (NW)",
         "country": "GB",
-        "index_score": 1.5739781964739796
+        "index_score": 1.392403594162664
       },
       {
         "rank": 7,
         "location": "Shetland Mainland (N)",
         "country": "GB",
-        "index_score": 1.5578168875185225
+        "index_score": 1.378106658711866
       },
       {
         "rank": 8,
         "location": "Uists",
         "country": "GB",
-        "index_score": 1.5479462294875785
+        "index_score": 1.3693746827862616
       },
       {
         "rank": 9,
         "location": "Lewis",
         "country": "GB",
-        "index_score": 1.5179966117561838
+        "index_score": 1.3428800620434762
       },
       {
         "rank": 10,
         "location": "Shetland Mainland (S)",
         "country": "GB",
-        "index_score": 1.503586076585888
+        "index_score": 1.330131930582775
       }
     ],
-    "generated_at": "2026-12-24T12:25:16.716704+00:00"
+    "generated_at": "2026-12-25T14:52:09.651710+00:00"
   },
   "seabird_hotspots": {
     "strongest_location": "Fair Isle",
-    "strongest_probability": 0.020012049079834445,
+    "strongest_probability": 0.021730436120678907,
     "top10_locations": [
       {
         "rank": 1,
         "location": "Fair Isle",
         "country": "GB",
-        "probability": 0.020012049079834445
+        "probability": 0.021730436120678907
       },
       {
         "rank": 2,
         "location": "Scilly Isles",
         "country": "GB",
-        "probability": 0.019192974709256013
+        "probability": 0.020841029782680497
       },
       {
         "rank": 3,
         "location": "Scilly Isles (SW)",
         "country": "GB",
-        "probability": 0.018428425651760238
+        "probability": 0.020010830716669883
       },
       {
         "rank": 4,
         "location": "Scilly Isles (N)",
         "country": "GB",
-        "probability": 0.01790877057747838
+        "probability": 0.019446554097548075
       },
       {
         "rank": 5,
         "location": "Fair Isle (S)",
         "country": "GB",
-        "probability": 0.0174325391884204
+        "probability": 0.018929429852184588
       },
       {
         "rank": 6,
         "location": "Shetland",
         "country": "GB",
-        "probability": 0.016519328707955746
+        "probability": 0.01793780416051724
       },
       {
         "rank": 7,
         "location": "Scilly Isles (NW)",
         "country": "GB",
-        "probability": 0.01643039337211974
+        "probability": 0.017841232158992276
       },
       {
         "rank": 8,
         "location": "North Ronaldsay",
         "country": "GB",
-        "probability": 0.015077679932370022
+        "probability": 0.016372364434612884
       },
       {
         "rank": 9,
         "location": "Shetland (W)",
         "country": "GB",
-        "probability": 0.014903542592294872
+        "probability": 0.016183274335461517
       },
       {
         "rank": 10,
         "location": "Outer Hebrides",
         "country": "GB",
-        "probability": 0.01478054714529905
+        "probability": 0.016049717562068914
       }
     ],
-    "generated_at": "2026-12-24T12:25:16.691359+00:00",
+    "generated_at": "2026-12-25T14:52:09.635059+00:00",
     "best_dutch_site": {
       "location": "Texel (NW)",
       "country": "NL",
-      "probability": 0.010942983571251404,
+      "probability": 0.011882631534435781,
       "risk_level": "LOW",
-      "rationale": "Strong WSW airflow at 8.5 m/s favouring an exposed Dutch seawatching site."
+      "rationale": "Strong WSW airflow at 6.4 m/s favouring an exposed Dutch seawatching site."
     }
   },
   "goose_module": {
@@ -801,7 +801,7 @@
   "birding_opportunity_index": {
     "csv": "outputs/birding_opportunity_index.csv",
     "json": "outputs/birding_opportunity_index.json",
-    "tomorrow_score": 61.3,
+    "tomorrow_score": 60.9,
     "tomorrow_category": "Good"
   },
   "potential_firsts": {
@@ -809,8 +809,8 @@
     "forecast_csv": "outputs/potential_firsts_forecast.csv",
     "candidate_count": 25,
     "forecast_rows": 350,
-    "forecast_start": "2026-12-25",
-    "forecast_end": "2027-01-07",
+    "forecast_start": "2026-12-26",
+    "forecast_end": "2027-01-08",
     "score_type": "Non-probabilistic ranking index; pathway guild weather is capped.",
     "weather_inputs": [
       "outputs/atlantic_vagrancy_forecast.csv",
