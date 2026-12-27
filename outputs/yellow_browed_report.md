@@ -1,13 +1,13 @@
 # Bird-Predict Daily Report: Yellow-browed Warbler
 
-Generated: 2026-12-26 12:05 UTC
+Generated: 2026-12-27 12:22 UTC
 
-Forecast dates: 2026-12-27 to 2027-01-09
+Forecast dates: 2026-12-28 to 2027-01-10
 
 ## Summary
 
-- Mean predicted daily risk: 21.8%
-- Highest predicted risk: 35.5% on 2027-01-03 (Low)
+- Mean predicted daily risk: 15.7%
+- Highest predicted risk: 39.8% on 2027-01-04 (Low)
 - Model: XGBoost; target is at least 10 records.
 - Experiment reference: 14-day lead PR-AUC 0.7502, ROC-AUC 0.9396.
 - Weather input: Open-Meteo Forecast API (best-match forecast model; hourly forecast aggregated to local daily values at four coastal grid points approximating KNMI stations).
@@ -16,20 +16,20 @@ Forecast dates: 2026-12-27 to 2027-01-09
 
 | Date | Probability | Risk category |
 |---|---:|---|
-| 2026-12-27 | 18.3% | Very Low |
 | 2026-12-28 | 17.4% | Very Low |
-| 2026-12-29 | 16.0% | Very Low |
-| 2026-12-30 | 16.8% | Very Low |
-| 2026-12-31 | 18.9% | Very Low |
-| 2027-01-01 | 31.3% | Low |
-| 2027-01-02 | 18.0% | Very Low |
-| 2027-01-03 | 35.5% | Low |
-| 2027-01-04 | 31.0% | Low |
-| 2027-01-05 | 29.5% | Low |
-| 2027-01-06 | 32.4% | Low |
-| 2027-01-07 | 22.1% | Low |
-| 2027-01-08 | 8.9% | Very Low |
-| 2027-01-09 | 8.5% | Very Low |
+| 2026-12-29 | 17.5% | Very Low |
+| 2026-12-30 | 15.2% | Very Low |
+| 2026-12-31 | 16.1% | Very Low |
+| 2027-01-01 | 21.7% | Low |
+| 2027-01-02 | 22.3% | Low |
+| 2027-01-03 | 22.5% | Low |
+| 2027-01-04 | 39.8% | Low |
+| 2027-01-05 | 7.5% | Very Low |
+| 2027-01-06 | 6.6% | Very Low |
+| 2027-01-07 | 19.5% | Very Low |
+| 2027-01-08 | 4.7% | Very Low |
+| 2027-01-09 | 5.9% | Very Low |
+| 2027-01-10 | 3.6% | Very Low |
 
 ## Interpretation and limitations
 
