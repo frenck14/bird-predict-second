@@ -1,5 +1,5 @@
 date,horizon_days,seawatch_score,seawatch_percentile,seawatch_label,rarity_score,rarity_percentile,rarity_label
-2026-12-29,1,4,19.1,Common Conditions,14.7,55.6,Above Average
-2026-12-31,3,3,18.3,Common Conditions,9.9,46.8,Common Conditions
-2027-01-04,7,0,9.8,Common Conditions,1.0,15.1,Common Conditions
-2027-01-11,14,5,29.7,Common Conditions,3.7,32.0,Common Conditions
+2026-12-30,1,2,17.1,Common Conditions,9.0,45.1,Common Conditions
+2027-01-01,3,17,72.0,Above Average,8.5,44.0,Common Conditions
+2027-01-05,7,0,1.8,Common Conditions,0.7,12.7,Common Conditions
+2027-01-12,14,16,69.2,Above Average,2.9,28.7,Common Conditions
