@@ -548,6 +548,20 @@ class ProductionInferenceTests(unittest.TestCase):
                         return_value=seabird_occurrences,
                     )
                 )
+                stack.enter_context(
+                    patch.object(
+                        run_daily_forecast,
+                        "run_local_patches",
+                        return_value={"status": "ok"},
+                    )
+                )
+                stack.enter_context(
+                    patch.object(
+                        run_daily_forecast,
+                        "run_local_sightings",
+                        return_value={"status": "skipped"},
+                    )
+                )
                 metadata = run_daily_forecast.run_daily_forecast()
 
             self.assertTrue((output_root / "forecast.csv").is_file())

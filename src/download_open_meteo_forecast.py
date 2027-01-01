@@ -39,6 +39,13 @@ STATION_COORDINATES = {
     225: (52.463, 4.555),  # IJmuiden
     310: (51.442, 3.596),  # Vlissingen
 }
+# Local birding patches, fetched separately so they never enter the national CSV.
+PATCH_LOCATIONS = {
+    "kennemerland": ("Kennemerland", 52.42, 4.63),
+    "aw_duinen": ("AW Duinen", 52.34, 4.53),  # Amsterdamse Waterleidingduinen
+}
+# Both patches are closest to IJmuiden, whose model inputs their weather replaces.
+PATCH_REFERENCE_STATION = 225
 HOURLY_VARIABLES = (
     "temperature_2m",
     "precipitation",
@@ -225,18 +232,11 @@ def normalize_hourly_forecast(
     return normalized.loc[:, OUTPUT_COLUMNS]
 
 
-def download_open_meteo_forecast(
-    output_path: Path = DEFAULT_FORECAST_FILE,
-) -> DownloadedForecast:
-    station_frames = []
+def _forecast_url(coordinates: list[tuple[float, float]]) -> str:
     params = urlencode(
         {
-            "latitude": ",".join(
-                str(latitude) for latitude, _ in STATION_COORDINATES.values()
-            ),
-            "longitude": ",".join(
-                str(longitude) for _, longitude in STATION_COORDINATES.values()
-            ),
+            "latitude": ",".join(str(latitude) for latitude, _ in coordinates),
+            "longitude": ",".join(str(longitude) for _, longitude in coordinates),
             "hourly": ",".join(HOURLY_VARIABLES),
             "forecast_days": FORECAST_DAYS,
             "timezone": "Europe/Amsterdam",
@@ -245,7 +245,34 @@ def download_open_meteo_forecast(
             "precipitation_unit": "mm",
         }
     )
-    payload = _request_json(f"{OPEN_METEO_API}?{params}")
+    return f"{OPEN_METEO_API}?{params}"
+
+
+def download_patch_forecast() -> pd.DataFrame:
+    """Return daily model-unit weather for every local patch."""
+    payload = _request_json(
+        _forecast_url(
+            [(latitude, longitude) for _, latitude, longitude in PATCH_LOCATIONS.values()]
+        )
+    )
+    if not isinstance(payload, list) or len(payload) != len(PATCH_LOCATIONS):
+        raise ValueError(
+            "Open-Meteo returned an unexpected number of patch forecasts."
+        )
+    frames = []
+    for patch_id, location_payload in zip(PATCH_LOCATIONS, payload, strict=True):
+        frame = normalize_hourly_forecast(location_payload, PATCH_REFERENCE_STATION)
+        frame = frame.drop(columns="station_id")
+        frame.insert(1, "patch_id", patch_id)
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True)
+
+
+def download_open_meteo_forecast(
+    output_path: Path = DEFAULT_FORECAST_FILE,
+) -> DownloadedForecast:
+    station_frames = []
+    payload = _request_json(_forecast_url(list(STATION_COORDINATES.values())))
     if not isinstance(payload, list) or len(payload) != len(STATION_COORDINATES):
         raise ValueError(
             "Open-Meteo returned an unexpected number of location forecasts."

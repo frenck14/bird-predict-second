@@ -66,6 +66,7 @@ from src.predict_yellow_browed import load_weather_forecast, risk_category
 from src.run_daily_forecast import RUN_METADATA
 from src.seabird_decision_support import (
     DECISION_SUPPORT_FILE,
+    compass_label,
     confidence_label,
     event_status,
     index_score,
@@ -89,7 +90,13 @@ from src.rarity_index import RARITY_INDEX_JSON_OUTPUT
 from src.goose_module import MODULE_JSON_OUTPUT as GOOSE_JSON_OUTPUT
 from src.download_open_meteo_forecast import (
     DEFAULT_FORECAST_FILE as WEATHER_FORECAST_FILE,
+    PATCH_LOCATIONS,
+    STATION_COORDINATES,
+    _daily_direction,
 )
+from src.local_patches import PATCH_OUTPUT_DIRECTORY
+from src.local_sightings import load_sightings, status_path
+from src.target_species import TARGET_SPECIES_OUTPUT
 from src.forecast_seabird_species import (
     species_output_paths as seabird_species_output_paths,
 )
@@ -2612,6 +2619,232 @@ def dashboard_product_horizon(
     return horizon
 
 
+ALL_NETHERLANDS = "All Netherlands"
+LOCAL_PATCH_OPTIONS = (ALL_NETHERLANDS, *(name for name, _, _ in PATCH_LOCATIONS.values()))
+
+
+def briefing_rows(
+    path: Path, date: pd.Timestamp | None, patch_id: str | None
+) -> pd.DataFrame:
+    """Rows of an optional briefing CSV for one date and, if given, one patch."""
+    frame = read_forecast(path) if date is not None else None
+    if frame is None:
+        return pd.DataFrame()
+    selected = frame["date"].eq(date)
+    if patch_id is not None:
+        selected &= frame["patch_id"].eq(patch_id)
+    return frame.loc[selected]
+
+
+def local_sightings() -> pd.DataFrame | None:
+    return load_sightings(PATCH_OUTPUT_DIRECTORY / "sightings.csv")
+
+
+def reported_note(sightings: pd.DataFrame | None, species: object) -> str:
+    """Flag a forecast species reported anywhere in the region within 48 hours."""
+    if sightings is None:
+        return ""
+    recent = sightings.loc[sightings["last_48h"] & sightings["species"].eq(species)]
+    if recent.empty:
+        return ""
+    return f" · ✅ Reported nearby in last 48 h ({', '.join(sorted(set(recent['patch'])))})"
+
+
+def show_local_sightings(patch: str) -> None:
+    st.subheader("Recent Local Patch Sightings")
+    path = PATCH_OUTPUT_DIRECTORY / "sightings.csv"
+    status = read_output(status_path(path)) or {}
+    sightings = local_sightings()
+    if status.get("status") == "skipped":
+        st.info("Live eBird sightings are off: EBIRD_API_KEY is not configured.")
+    elif status.get("status") == "failed":
+        st.warning("Sightings could not be refreshed; any rows shown are from an earlier run.")
+    if sightings is None:
+        st.caption("Sightings unavailable")
+        return
+
+    if patch != ALL_NETHERLANDS:
+        sightings = sightings.loc[sightings["patch"].eq(patch)]
+    area = "Kennemerland and AW Duinen" if patch == ALL_NETHERLANDS else patch
+    details = [f"{area} · last 7 days"]
+    if status.get("source"):
+        details.append(f"Source: {status['source']}")
+    if status.get("fetched_at"):
+        fetched = pd.Timestamp(status["fetched_at"]).tz_convert("Europe/Amsterdam")
+        details.append(f"Last attempt: {fetched:%Y-%m-%d %H:%M}")
+    st.caption(" · ".join(details))
+    if sightings.empty:
+        st.caption("No sightings available for this selection.")
+        return
+
+    flagged = sightings.loc[sightings["last_48h"] & sightings["watchlist"].ne("")]
+    if not flagged.empty:
+        st.success(
+            "Forecast species reported in the last 48 hours: "
+            + ", ".join(sorted(set(flagged["species"])))
+        )
+    table = pd.DataFrame({
+        "Species": sightings["species"],
+        "Count": sightings["observation_count"].map(
+            lambda value: "Not reported" if pd.isna(value) else str(int(value))
+        ),
+        "Date": (sightings["observation_date"] + " " + sightings["observation_time"]).str.strip(),
+        "Location": sightings["location"],
+        "Patch": sightings["patch"],
+        "Rarity status": sightings["rarity_status"],
+        "Forecast match": [
+            f"{group} · ✅ last 48 h" if group and recent else group
+            for group, recent in zip(sightings["watchlist"], sightings["last_48h"])
+        ],
+    })
+    if patch != ALL_NETHERLANDS:
+        table = table.drop(columns="Patch")
+    st.dataframe(table, width="stretch", hide_index=True)
+    st.caption(
+        "Species reported by observers, not a complete census. eBird lists the latest "
+        "report per species plus all notable reports. Data: eBird.org or the named export."
+    )
+
+
+def show_local_patch_briefing(
+    metadata: dict | None,
+    patch: str,
+    regional_date: pd.Timestamp | None,
+    goose: dict | None = None,
+) -> None:
+    st.subheader("Local Patch Briefing")
+    patch_id = next(
+        (key for key, (name, _, _) in PATCH_LOCATIONS.items() if name == patch), None
+    )
+    date = regional_date
+    weather_path = WEATHER_FORECAST_FILE
+    seabird_path = TARGET_SPECIES_OUTPUT
+    eastern_path = EASTERN_TARGET_SPECIES_CSV
+    if patch_id is not None:
+        # Files left behind by an earlier successful run are not current.
+        current = (
+            metadata is not None
+            and metadata.get("local_patches", {}).get("status") == "ok"
+            and metadata.get("forecast_start")
+        )
+        date = pd.Timestamp(metadata["forecast_start"]) if current else None
+        weather_path = PATCH_OUTPUT_DIRECTORY / "weather.csv"
+        seabird_path = PATCH_OUTPUT_DIRECTORY / "target_species.csv"
+        eastern_path = PATCH_OUTPUT_DIRECTORY / "eastern_target_species.csv"
+    if metadata is None:
+        date = None
+
+    weather = briefing_rows(weather_path, date, patch_id)
+    # A regional average is only meaningful when every station is present.
+    if patch_id is None and not weather.empty:
+        if set(weather["station_id"]) != set(STATION_COORDINATES):
+            weather = pd.DataFrame()
+    targets = []
+    for path in (seabird_path, eastern_path):
+        rows = briefing_rows(path, date, patch_id)
+        if not rows.empty:
+            rows = rows.loc[rows["horizon_days"].eq(1) & rows["rank"].eq(1)]
+        targets.append(None if rows.empty else rows.iloc[0])
+    seabird, eastern = targets
+
+    temperature = wind = None
+    temperature_note = "Weather forecast unavailable"
+    wind_note = "Wind forecast unavailable"
+    if not weather.empty:
+        # Stored in KNMI units: tenths of °C, mm, hPa and m/s.
+        values = weather[["TG", "TN", "TX", "RH", "PX", "FG", "FHX"]]
+        mean, low, high = values.mean() / 10, values.min() / 10, values.max() / 10
+        if pd.notna(mean["TG"]):
+            temperature = f"{mean['TG']:.1f} °C"
+            details = []
+            if pd.notna(low["TN"]) and pd.notna(high["TX"]):
+                details.append(f"Range {low['TN']:.1f} to {high['TX']:.1f} °C")
+            if pd.notna(mean["RH"]):
+                details.append(f"Precipitation {mean['RH']:.1f} mm")
+            if pd.notna(mean["PX"]):
+                details.append(f"Max pressure {mean['PX']:.0f} hPa")
+            temperature_note = " · ".join(details) or "Daily mean temperature"
+        direction = _daily_direction(weather["DDVEC"], weather["FG"])
+        if pd.notna(direction) and pd.notna(mean["FG"]):
+            wind = f"{compass_label(direction)} {mean['FG']:.1f} m/s"
+            wind_note = (
+                f"Peak hourly wind {high['FHX']:.1f} m/s"
+                if pd.notna(high["FHX"]) else "Peak hourly wind unavailable"
+            )
+
+    scope = (
+        "Regional summary: average of four coastal stations"
+        if patch_id is None else patch
+    )
+    st.caption(
+        f"{scope} · Forecast date: {date:%Y-%m-%d}"
+        if date is not None else f"{scope} · Forecast unavailable"
+    )
+    source_note = (
+        "National model output."
+        if patch_id is None
+        else "Patch weather replaces the IJmuiden inputs of the national models; "
+        "not a validated site-level forecast."
+    )
+    seabird_note = (
+        "Seabird target unavailable" if seabird is None
+        else f"Probability: {seabird['probability']:.1%}"
+    )
+    seabird_help = f"Ranked by probability × rarity weight. {source_note}"
+    if patch_id is not None:
+        if seabird is not None and pd.notna(seabird.get("patch_score")):
+            seabird_note += (
+                f" · Patch score: {seabird['patch_score']:.3f}"
+                f" (onshore wind {seabird['onshore_wind_ms']:.1f} m/s,"
+                f" ×{seabird['coastal_wind_factor']:.2f})"
+            )
+        seabird_help += (
+            " Patch score scales probability × rarity weight from ×0.5 with no "
+            "onshore wind to ×1.0 at 10 m/s from WNW."
+        )
+    # Two per row so wind values and species names are not truncated.
+    cards = [*st.columns(2), *st.columns(2)]
+    briefing = [
+        (cards[0], "🌡️ Weather", temperature, temperature_note,
+         "Open-Meteo forecast daily mean temperature."),
+        (cards[1], "🌬️ Wind", wind, wind_note,
+         "Daily mean 10 m wind; direction is where the wind comes from."),
+        (cards[2], "🌊 Top seabird target",
+         None if seabird is None else seabird["species"],
+         seabird_note, seabird_help),
+        (cards[3],
+         "🌏 Top eastern target" if patch_id is None
+         else "🌳 Top dune/woodland target",
+         None if eastern is None else eastern["species"],
+         "Eastern target unavailable" if eastern is None
+         else f"Index score: {format_score_100(eastern['index_score'])}",
+         f"Highest Eastern Vagrant Watch species index score. {source_note}"),
+    ]
+    if patch_id is not None:
+        geese = []
+        if goose and date is not None and pd.Timestamp(goose["date"]) == date:
+            geese = goose.get("target_geese", [])
+        leader = max(geese, key=lambda item: item["target_score"]) if geese else None
+        note = "Wetland target unavailable"
+        if leader:
+            note = f"Probability: {leader['probability']:.1%} · National goose forecast"
+            if goose.get("off_season"):
+                note += " · Outside the winter season"
+        briefing.append((
+            st.columns(2)[0], "🪿 Top wetland target",
+            leader["species"] if leader else None, note,
+            "Leading rare goose. Not adjusted for patch weather or wind.",
+        ))
+    sightings = local_sightings()
+    for column, label, value, note, help_text in briefing:
+        # Weather and wind values never match a species name.
+        if value is not None:
+            note += reported_note(sightings, value)
+        with column.container(border=True):
+            st.metric(label, "Unavailable" if value is None else value, help=help_text)
+            st.caption(note)
+
+
 def show_dashboard() -> None:
     st.title("Dutch BirdCast")
     st.caption("A forecast briefing for birders across the Netherlands and North Sea.")
@@ -2718,6 +2951,14 @@ def show_dashboard() -> None:
         st.caption(f"Rating: {goose['goose_day_rating']['rating']} · Leading rare-goose target: {goose_leader or 'unavailable'}" if goose else "Leading rare-goose target: unavailable")
         if goose and not goose_trend:
             st.caption("Previous forecast day: unavailable")
+
+    show_local_patch_briefing(
+        metadata,
+        st.session_state.get("local_patch", ALL_NETHERLANDS),
+        eastern_date or expected,
+        goose,
+    )
+    show_local_sightings(st.session_state.get("local_patch", ALL_NETHERLANDS))
 
     st.subheader("Birding outlook")
     with st.container(border=True):
@@ -4609,6 +4850,12 @@ def main() -> None:
         "🔬 Methods": show_methods,
     }
     selected = st.sidebar.radio("Navigation", list(pages))
+    st.sidebar.selectbox(
+        "Local Patch",
+        LOCAL_PATCH_OPTIONS,
+        key="local_patch",
+        help="Sets the area for the Dashboard's Local Patch Briefing and sightings.",
+    )
     st.sidebar.divider()
     st.sidebar.caption(
         "Forecasts and occurrence-derived indicators are refreshed daily by "

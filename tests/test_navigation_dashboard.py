@@ -6,6 +6,8 @@ from pathlib import Path
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
+from src.local_sightings import SIGHTING_COLUMNS
+
 
 def test_index_score_display_uses_one_decimal_without_percentage_units() -> None:
     import app
@@ -35,6 +37,10 @@ def _dashboard_script(directory: str, ready: bool) -> None:
         GOOSE_JSON_OUTPUT=root / "goose.json",
         DECISION_SUPPORT_FILE=root / "support.json",
         BOI_JSON=root / "boi.json",
+        WEATHER_FORECAST_FILE=root / "weather.csv",
+        TARGET_SPECIES_OUTPUT=root / "target_species.csv",
+        EASTERN_TARGET_SPECIES_CSV=root / "eastern_target_species.csv",
+        PATCH_OUTPUT_DIRECTORY=root / "local_patches",
         SPECIES_LAYERS=[
             {"species": "Atlantic Bird", "slug": "atlantic_bird"},
             {"species": "Skipped Bird", "slug": "skipped_bird"},
@@ -260,6 +266,10 @@ def test_sidebar_navigation_routes_to_each_page(tmp_path: Path) -> None:
         "🔬 Methods": "methods page",
     }
     assert at.sidebar.radio[0].options == list(pages)
+    assert at.sidebar.selectbox[0].label == "Local Patch"
+    assert at.sidebar.selectbox[0].options == [
+        "All Netherlands", "Kennemerland", "AW Duinen"
+    ]
     options = at.sidebar.radio[0].options
     assert options.count("Ship Assistance Audit 🇳🇱") == 0
     for label, content in pages.items():
@@ -1139,6 +1149,103 @@ def test_dashboard_uses_product_values_and_compares_forecast_dates(tmp_path: Pat
     assert any("Leading species contribution: Sooty Shearwater" in c for c in captions)
     assert any("Leading rare-goose target: Snow Goose" in c for c in captions)
     assert not any("demo" in c.lower() for c in captions)
+
+
+def test_local_patch_briefing_follows_selection_and_hides_failed_runs(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "local_patches").mkdir()
+    weather = {
+        "date": "2026-01-01", "TG": 75, "TN": 20, "TX": 90, "RH": 12, "PX": 10100,
+        "FG": 50, "FHX": 80,
+    }
+    pd.DataFrame([
+        {**weather, "station_id": station, "DDVEC": direction}
+        for station, direction in ((235, 350), (242, 10), (225, 350), (310, 10))
+    ]).to_csv(tmp_path / "weather.csv", index=False)
+    pd.DataFrame([
+        {**weather, "patch_id": "aw_duinen", "DDVEC": 270},
+        {**weather, "patch_id": "kennemerland", "DDVEC": 90},
+    ]).to_csv(tmp_path / "local_patches/weather.csv", index=False)
+    target = {"date": "2026-01-01", "horizon_days": 1, "rank": 1}
+    pd.DataFrame([{**target, "species": "National Petrel", "probability": 0.1}]).to_csv(
+        tmp_path / "target_species.csv", index=False
+    )
+    pd.DataFrame([
+        {
+            **target, "patch_id": "aw_duinen", "species": "Dune Shearwater",
+            "probability": 0.2, "onshore_wind_ms": 4.7,
+            "coastal_wind_factor": 0.735, "patch_score": 0.147,
+        },
+    ]).to_csv(tmp_path / "local_patches/target_species.csv", index=False)
+    _write_json(tmp_path / "goose.json", {"horizons": [{
+        "date": "2026-01-01", "forecast_day": 1,
+        "goose_day_rating": {"score": 10, "rating": "Poor"},
+        "target_geese": [
+            {"species": "Black Brant", "probability": 0.1, "target_score": 0.3},
+        ],
+    }]})
+    metadata = {
+        "forecast_start": "2026-01-01",
+        "local_patches": {"status": "ok"},
+        "goose_module": {"status": "ok"},
+    }
+    _write_json(tmp_path / "run.json", metadata)
+    at = AppTest.from_function(
+        _dashboard_script, args=(str(tmp_path), True), default_timeout=30
+    ).run()
+
+    def briefing() -> dict[str, str]:
+        assert not at.exception
+        return {metric.label: metric.value for metric in at.metric}
+
+    assert briefing()["🌬️ Wind"] == "N 5.0 m/s"
+    assert briefing()["🌊 Top seabird target"] == "National Petrel"
+    assert briefing()["🌏 Top eastern target"] == "Unavailable"
+
+    at.session_state["local_patch"] = "AW Duinen"
+    at.run()
+    assert briefing()["🌡️ Weather"] == "7.5 °C"
+    assert briefing()["🌬️ Wind"] == "W 5.0 m/s"
+    assert briefing()["🌊 Top seabird target"] == "Dune Shearwater"
+    assert briefing()["🪿 Top wetland target"] == "Black Brant"
+    assert any("Patch score: 0.147" in caption.value for caption in at.caption)
+
+    metadata["local_patches"]["status"] = "failed"
+    _write_json(tmp_path / "run.json", metadata)
+    at.run()
+    assert briefing()["🌬️ Wind"] == "Unavailable"
+    assert briefing()["🌊 Top seabird target"] == "Unavailable"
+
+    now = pd.Timestamp.now(tz="Europe/Amsterdam")
+    pd.DataFrame([
+        {
+            "patch": patch_name, "species": species, "scientific_name": "",
+            "observation_count": count,
+            "observation_date": (now - pd.Timedelta(days=age)).strftime("%Y-%m-%d"),
+            "observation_time": "", "location": "Dunes", "rarity_status": "Notable",
+        }
+        for patch_name, species, count, age in (
+            ("AW Duinen", "Black Brant", 2, 0),
+            ("Kennemerland", "Great Tit", None, 4),
+        )
+    ]).reindex(columns=SIGHTING_COLUMNS).to_csv(
+        tmp_path / "local_patches/sightings.csv", index=False
+    )
+    metadata["local_patches"]["status"] = "ok"
+    _write_json(tmp_path / "run.json", metadata)
+    at.run()
+    assert not at.exception
+    table = at.dataframe[-1].value
+    assert table["Species"].tolist() == ["Black Brant"]
+    assert table["Forecast match"].tolist() == ["Rare goose · ✅ last 48 h"]
+    assert any("Reported nearby in last 48 h" in c.value for c in at.caption)
+
+    at.session_state["local_patch"] = "All Netherlands"
+    at.run()
+    table = at.dataframe[-1].value
+    assert table["Patch"].tolist() == ["AW Duinen", "Kennemerland"]
+    assert table["Count"].tolist() == ["2", "Not reported"]
 
 
 def test_dashboard_uses_newer_forecasts_when_run_metadata_is_stale(tmp_path: Path) -> None:

@@ -105,6 +105,8 @@ if __package__:
         DEFAULT_FORECAST_FILE,
         download_open_meteo_forecast,
     )
+    from .local_patches import run_local_patches
+    from .local_sightings import run_local_sightings
     from .predict_yellow_browed import (
         DEFAULT_MODEL,
         DEFAULT_OUTPUT,
@@ -226,6 +228,8 @@ else:
         DEFAULT_FORECAST_FILE,
         download_open_meteo_forecast,
     )
+    from local_patches import run_local_patches
+    from local_sightings import run_local_sightings
     from predict_yellow_browed import (
         DEFAULT_MODEL,
         DEFAULT_OUTPUT,
@@ -726,6 +730,17 @@ def run_daily_forecast() -> dict[str, object]:
             _record_path(EASTERN_LOCATION_FORECAST_FILE),
         ],
     }
+    metadata["local_patches"] = run_local_patches(
+        weather,
+        predictor_dates,
+        {
+            "yellow_browed": artifact,
+            "atlantic": atlantic_artifact,
+            "eastern": eastern_artifact,
+            "seabird": seabird_artifact,
+        },
+    )
+    metadata["local_sightings"] = run_local_sightings()
     RUN_METADATA.write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
     )
@@ -739,6 +754,8 @@ def main() -> None:
         f"{metadata['forecast_start']} to {metadata['forecast_end']}."
     )
     print(f"Weather source: {metadata['weather_source']}")
+    print(f"Local patches: {metadata['local_patches']['status']}")
+    print(f"Local sightings: {metadata['local_sightings']['status']}")
     print(f"Report: {metadata['daily_report']}")
     eastern = metadata["eastern_vagrancy"]
     print(

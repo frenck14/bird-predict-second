@@ -11,9 +11,6 @@ from urllib.parse import quote
 
 import pandas as pd
 import requests
-from dotenv import load_dotenv
-
-from src.next_dutch_firsts_probability import ProbabilityModel
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "inputs/next_dutch_firsts"
@@ -163,6 +160,9 @@ def _read_previous(path: Path, species: pd.Series) -> pd.DataFrame:
 
 
 def refresh(adapter: EBirdAdapter, input_dir: Path = INPUT, output_dir: Path = OUTPUT) -> None:
+    # Imported here so EBirdAdapter also works when src/ scripts run directly.
+    from src.next_dutch_firsts_probability import ProbabilityModel
+
     model = ProbabilityModel()
     master, dutch, western, _, traits = model.load_data(str(input_dir))
     previous = _read_previous(output_dir / "probabilities.csv", master["species"])
@@ -221,6 +221,8 @@ def refresh(adapter: EBirdAdapter, input_dir: Path = INPUT, output_dir: Path = O
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
+    from dotenv import load_dotenv
+
     load_dotenv(ROOT / ".env")
     refresh(EBirdAdapter(os.environ.get("EBIRD_API_KEY", "")))
     print("eBird records, activity summary, probabilities and influence report updated.")

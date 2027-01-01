@@ -9,3 +9,6 @@ data/raw/
 
 logs/
 .env
+.streamlit/secrets.toml
+# Raw exports can contain observer details; only normalized records are cached.
+inputs/sightings/

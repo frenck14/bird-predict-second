@@ -7,3 +7,5 @@ altair
 pydeck
 pyproj
 xgboost
+requests
+python-dotenv

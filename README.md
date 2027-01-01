@@ -606,6 +606,11 @@ analyses without retraining models or downloading data. Use the sidebar
 forecast button to refresh the existing daily products. Forecast dates and a
 stale-output warning are shown so previously generated data is not mistaken
 for current conditions.
+The sidebar **Local Patch** selector (All Netherlands, Kennemerland or AW
+Duinen) controls the Dashboard's Local Patch Briefing: weather, wind and the
+top seabird and eastern targets for the forecast date. All Netherlands averages
+the four coastal stations and shows the national targets. Patch values show as
+unavailable until a forecast run has generated them successfully.
 The Ship Assistance Audit follows Species Explorer and defaults to Netherlands
 records from the saved audit. Its region selector also offers Netherlands +
 Belgium, Belgium, Atlantic (all records), UK, Ireland, and Iceland. Region
@@ -778,6 +783,66 @@ map the relative-humidity variable to `RH`. Likewise, Open-Meteo daily maximum
 pressure is used for KNMI `PX`. These forecasts are therefore source-mismatched
 model inputs and have not been validated or recalibrated against Open-Meteo.
 The generated report repeats this caveat.
+
+#### Local patches
+
+The daily runner also forecasts two local patches: **Kennemerland** (52.42,
+4.63) and **AW Duinen** (Amsterdamse Waterleidingduinen, 52.34, 4.53). They are
+configured in `PATCH_LOCATIONS` in `src/download_open_meteo_forecast.py` and
+fetched in a separate Open-Meteo request.
+
+There are no patch-trained models. Each patch's weather replaces the IJmuiden
+(station 225) inputs of the national models; the other three stations are
+unchanged. Patch values are therefore a local sensitivity of the national
+forecast, not a validated site-level probability.
+
+Seabird targets in `target_species.csv` also get a coastal wind weighting:
+`patch_score = target_score × factor`. The factor rises linearly from 0.5 with
+no onshore wind to 1.0 with 10 m/s or more from 290° (WNW), using the patch's
+daily mean wind on the target date. `target_score` and ranks are unchanged. The
++14-day rows have no same-day weather, so their patch score is blank. This is a
+heuristic that has not been fitted or validated. The models already use wind,
+so it adds extra emphasis on onshore conditions.
+
+For habitat targets, the briefing shows the leading eastern passerine
+(dune/woodland) and the leading rare goose from the national goose forecast
+(wetland). Neither is wind-weighted, and no other wetland species are modelled.
+
+Results are written to `outputs/local_patches/`: `weather.csv`,
+`daily_forecast.csv`, `rarity_index.csv`, `target_species.csv` and
+`eastern_target_species.csv`. National files are not changed. A patch failure
+does not stop the national run: `local_patches.status` in
+`outputs/yellow_browed_run.json` becomes `failed`, and any files from the last
+successful run remain, so check their dates.
+
+#### Local patch sightings
+
+The daily runner also caches the last 7 days of observations within 15 km of
+52.38, 4.58 in `outputs/local_patches/sightings.csv`, with the outcome in
+`sightings_status.json`. To refresh only the sightings:
+
+```bash
+python src/local_sightings.py
+```
+
+- **Key:** set `EBIRD_API_KEY` in the environment, `.env` or
+  `.streamlit/secrets.toml`. For the scheduled workflow, add it as a GitHub
+  Actions repository secret.
+- **eBird queries:** recent observations for the region and for AW Duinen
+  alone (latest report per species), plus all notable observations.
+- **Patch tag:** AW Duinen if within 4 km of 52.34, 4.53 or named as such;
+  otherwise Kennemerland.
+- **Export fallback:** without a key, or if eBird fails, CSV or JSON exports
+  from Waarneming.nl / Observation.org in `inputs/sightings/` are parsed. They
+  need species and date, plus coordinates or a recognisable location name.
+  Dutch species names match forecast targets only if the scientific name is
+  included. The folder is gitignored, so exports are only available to local
+  runs unless force-added.
+- **48-hour flag:** the Dashboard marks forecast species reported anywhere in
+  the region in the last 48 hours. It does not change any forecast score.
+
+The workflow commits the cached records. Check that the eBird and
+Waarneming.nl terms of use allow this before using it in a public repository.
 
 Run the full download → prediction → chart → report pipeline manually with:
 
