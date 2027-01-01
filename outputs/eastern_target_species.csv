@@ -1,37 +1,37 @@
 date,horizon_days,rank,species,index_score,historical_percentile,historical_label,star_rating
-2027-01-01,1,1,Siberian Chiffchaff,3.9719559738727135,88.4,Strong,3
-2027-01-01,1,2,Dusky Warbler,3.7805320231279813,88.0,Strong,3
-2027-01-01,1,3,Olive-backed Pipit,1.272586569161124,85.3,Strong,3
-2027-01-01,1,4,Rustic Bunting,1.2137865553039056,84.2,Strong,3
-2027-01-01,1,5,Pallas's Leaf Warbler,1.0854150001707852,86.3,Strong,3
-2027-01-01,1,6,Red-flanked Bluetail,0.9570354178116772,85.9,Strong,3
-2027-01-01,1,7,Yellow-browed Warbler,0.19481993848925297,81.7,Strong,3
-2027-01-01,1,8,Radde's Warbler,0.14925674367699562,81.0,Strong,3
-2027-01-01,1,9,Two-barred Warbler,0.11943180380521835,79.2,Strong,3
-2027-01-03,3,1,Dusky Warbler,4.044037415080576,88.2,Strong,3
-2027-01-03,3,2,Siberian Chiffchaff,3.93465109427127,88.3,Strong,3
-2027-01-03,3,3,Rustic Bunting,1.1954728365295295,84.1,Strong,3
-2027-01-03,3,4,Pallas's Leaf Warbler,1.1284815910520192,86.4,Strong,3
-2027-01-03,3,5,Red-flanked Bluetail,1.0953413017027458,86.2,Strong,3
-2027-01-03,3,6,Olive-backed Pipit,0.9463694835968945,84.6,Strong,3
-2027-01-03,3,7,Yellow-browed Warbler,0.20060231795781466,81.8,Strong,3
-2027-01-03,3,8,Radde's Warbler,0.1536867785947504,81.1,Strong,3
-2027-01-03,3,9,Two-barred Warbler,0.1229766155712619,79.4,Strong,3
-2027-01-07,7,1,Siberian Chiffchaff,1.4159504783875927,82.3,Strong,3
-2027-01-07,7,2,Dusky Warbler,1.2367253586372549,82.9,Strong,3
-2027-01-07,7,3,Red-flanked Bluetail,0.5759784602593956,83.8,Strong,3
-2027-01-07,7,4,Rustic Bunting,0.3271229017914661,71.5,Above Average,2
-2027-01-07,7,5,Pallas's Leaf Warbler,0.24745259001614392,71.4,Above Average,2
-2027-01-07,7,6,Olive-backed Pipit,0.07240154699232751,68.9,Above Average,2
-2027-01-07,7,7,Yellow-browed Warbler,0.07103639997833078,73.7,Above Average,2
-2027-01-07,7,8,Radde's Warbler,0.05442287799452897,73.4,Above Average,2
-2027-01-07,7,9,Two-barred Warbler,0.043547931751908596,69.5,Above Average,2
-2027-01-14,14,1,Siberian Chiffchaff,0.3191105295555407,63.6,Above Average,2
-2027-01-14,14,2,Dusky Warbler,0.15077190882208713,62.7,Above Average,2
-2027-01-14,14,3,Red-flanked Bluetail,0.10423980202693087,67.2,Above Average,2
-2027-01-14,14,4,Olive-backed Pipit,0.0484696908289557,60.0,Above Average,2
-2027-01-14,14,5,Pallas's Leaf Warbler,0.024665049643895886,31.4,Common Conditions,1
-2027-01-14,14,6,Rustic Bunting,0.019194501476683133,22.0,Common Conditions,1
-2027-01-14,14,7,Yellow-browed Warbler,0.016402573989165586,32.0,Common Conditions,1
-2027-01-14,14,8,Radde's Warbler,0.012566448796404355,31.9,Common Conditions,1
-2027-01-14,14,9,Two-barred Warbler,0.01005538249198589,30.5,Common Conditions,1
+2027-01-02,1,1,Dusky Warbler,4.224938959069373,88.4,Strong,3
+2027-01-02,1,2,Siberian Chiffchaff,4.130321434970917,88.5,Strong,3
+2027-01-02,1,3,Olive-backed Pipit,1.300179613677003,85.3,Strong,3
+2027-01-02,1,4,Rustic Bunting,1.2807638290920702,84.5,Strong,3
+2027-01-02,1,5,Pallas's Leaf Warbler,1.1586520773595317,86.4,Strong,3
+2027-01-02,1,6,Red-flanked Bluetail,1.0624020428912238,86.2,Strong,3
+2027-01-02,1,7,Yellow-browed Warbler,0.20557018803071458,81.9,Strong,3
+2027-01-02,1,8,Radde's Warbler,0.15749279617098708,81.1,Strong,3
+2027-01-02,1,9,Two-barred Warbler,0.1260221030530739,79.5,Strong,3
+2027-01-04,3,1,Siberian Chiffchaff,2.782595698984175,86.6,Strong,3
+2027-01-04,3,2,Dusky Warbler,2.6077456039060958,86.7,Strong,3
+2027-01-04,3,3,Rustic Bunting,0.8133600756511152,81.2,Strong,3
+2027-01-04,3,4,Red-flanked Bluetail,0.7552035840315259,85.1,Strong,3
+2027-01-04,3,5,Pallas's Leaf Warbler,0.7101978446566044,83.6,Strong,3
+2027-01-04,3,6,Olive-backed Pipit,0.4351485989290582,80.9,Strong,3
+2027-01-04,3,7,Yellow-browed Warbler,0.1364831650910764,80.3,Strong,3
+2027-01-04,3,8,Radde's Warbler,0.10456338784516972,79.9,Strong,3
+2027-01-04,3,9,Two-barred Warbler,0.08366921128440796,77.2,Strong,3
+2027-01-08,7,1,Siberian Chiffchaff,0.7358421734917087,75.4,Strong,3
+2027-01-08,7,2,Dusky Warbler,0.6498769295716129,77.8,Strong,3
+2027-01-08,7,3,Red-flanked Bluetail,0.3211082455333588,80.5,Strong,3
+2027-01-08,7,4,Rustic Bunting,0.1656732397244576,60.4,Above Average,2
+2027-01-08,7,5,Pallas's Leaf Warbler,0.12943473034290648,60.4,Above Average,2
+2027-01-08,7,6,Olive-backed Pipit,0.03895993282552567,53.8,Above Average,2
+2027-01-08,7,7,Yellow-browed Warbler,0.03822533476551576,58.0,Above Average,2
+2027-01-08,7,8,Radde's Warbler,0.0292854470507836,57.8,Above Average,2
+2027-01-08,7,9,Two-barred Warbler,0.02343353928507534,54.8,Above Average,2
+2027-01-15,14,1,Siberian Chiffchaff,0.3729629054718515,66.1,Above Average,2
+2027-01-15,14,2,Dusky Warbler,0.16433092390364415,63.8,Above Average,2
+2027-01-15,14,3,Red-flanked Bluetail,0.09483607206351219,65.7,Above Average,2
+2027-01-15,14,4,Olive-backed Pipit,0.053284020389407535,62.4,Above Average,2
+2027-01-15,14,5,Rustic Bunting,0.0244224838358003,26.4,Common Conditions,1
+2027-01-15,14,6,Pallas's Leaf Warbler,0.0220430849038761,29.2,Common Conditions,1
+2027-01-15,14,7,Yellow-browed Warbler,0.01803178588371234,35.0,Common Conditions,1
+2027-01-15,14,8,Radde's Warbler,0.01381463142096304,34.9,Common Conditions,1
+2027-01-15,14,9,Two-barred Warbler,0.011054149439843076,33.2,Common Conditions,1
