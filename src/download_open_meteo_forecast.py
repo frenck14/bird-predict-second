@@ -260,7 +260,7 @@ def download_patch_forecast() -> pd.DataFrame:
             "Open-Meteo returned an unexpected number of patch forecasts."
         )
     frames = []
-    for patch_id, location_payload in zip(PATCH_LOCATIONS, payload, strict=True):
+    for patch_id, location_payload in zip(PATCH_LOCATIONS, payload):
         frame = normalize_hourly_forecast(location_payload, PATCH_REFERENCE_STATION)
         frame = frame.drop(columns="station_id")
         frame.insert(1, "patch_id", patch_id)
