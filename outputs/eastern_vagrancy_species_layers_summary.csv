@@ -1,10 +1,10 @@
 species,slug,records,records_since_start,record_years,top_cell,top_index_score,status,data_quality
-Yellow-browed Warbler,eastern_yellow_browed_warbler,70826,67198,27,3660000-4100000,0.20557018803071458,OK,sufficient
-Pallas's Leaf Warbler,eastern_pallass_leaf_warbler,13814,12169,27,4200000-3600000,1.1586520773595317,OK,sufficient
-Dusky Warbler,eastern_dusky_warbler,11519,10914,27,3670000-3430000,4.224938959069373,OK,sufficient
-Radde's Warbler,eastern_raddes_warbler,3179,2668,27,3670000-3430000,0.15749279617098708,OK,sufficient
-Two-barred Warbler,eastern_two_barred_warbler,1397,1355,10,3660000-3430000,0.1260221030530739,OK,sufficient
-Siberian Chiffchaff,eastern_siberian_chiffchaff,9590,9473,27,4200000-3600000,4.130321434970918,OK,sufficient
-Red-flanked Bluetail,eastern_red_flanked_bluetail,6499,6262,26,3660000-4100000,1.0624020428912238,OK,sufficient
-Olive-backed Pipit,eastern_olive_backed_pipit,4978,4428,26,3660000-4100000,1.300179613677003,OK,sufficient
-Rustic Bunting,eastern_rustic_bunting,1130,706,27,3660000-4100000,1.2807638290920702,OK,sufficient
+Yellow-browed Warbler,eastern_yellow_browed_warbler,70882,67254,27,3660000-4100000,0.19677626724398253,OK,sufficient
+Pallas's Leaf Warbler,eastern_pallass_leaf_warbler,13814,12169,27,4200000-3600000,1.1090870373832102,OK,sufficient
+Dusky Warbler,eastern_dusky_warbler,11519,10914,27,3670000-3430000,4.044203712919367,OK,sufficient
+Radde's Warbler,eastern_raddes_warbler,3179,2668,27,3670000-3430000,0.1507555392405139,OK,sufficient
+Two-barred Warbler,eastern_two_barred_warbler,1397,1355,10,3660000-3430000,0.12063110544664793,OK,sufficient
+Siberian Chiffchaff,eastern_siberian_chiffchaff,9590,9473,27,4200000-3600000,3.953633755347602,OK,sufficient
+Red-flanked Bluetail,eastern_red_flanked_bluetail,6499,6262,26,3660000-4100000,1.0169544052821564,OK,sufficient
+Olive-backed Pipit,eastern_olive_backed_pipit,4978,4428,26,3660000-4100000,1.2445602817070818,OK,sufficient
+Rustic Bunting,eastern_rustic_bunting,1130,706,27,3660000-4100000,1.225975069265356,OK,sufficient
