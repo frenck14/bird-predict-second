@@ -1,253 +1,253 @@
 patch_id,patch,date,indicator,probability,risk_level
-kennemerland,Kennemerland,2027-01-02,Yellow-browed Warbler,0.18419966101646423,Very Low
-kennemerland,Kennemerland,2027-01-03,Yellow-browed Warbler,0.11685483157634735,Very Low
-kennemerland,Kennemerland,2027-01-04,Yellow-browed Warbler,0.19501037895679474,Very Low
-kennemerland,Kennemerland,2027-01-05,Yellow-browed Warbler,0.38612601161003113,Low
-kennemerland,Kennemerland,2027-01-06,Yellow-browed Warbler,0.3800285756587982,Low
-kennemerland,Kennemerland,2027-01-07,Yellow-browed Warbler,0.21949529647827148,Low
-kennemerland,Kennemerland,2027-01-08,Yellow-browed Warbler,0.06271636486053467,Very Low
-kennemerland,Kennemerland,2027-01-09,Yellow-browed Warbler,0.054118938744068146,Very Low
-kennemerland,Kennemerland,2027-01-10,Yellow-browed Warbler,0.047888416796922684,Very Low
-kennemerland,Kennemerland,2027-01-11,Yellow-browed Warbler,0.04791312292218208,Very Low
-kennemerland,Kennemerland,2027-01-12,Yellow-browed Warbler,0.053854357451200485,Very Low
-kennemerland,Kennemerland,2027-01-13,Yellow-browed Warbler,0.05950084328651428,Very Low
-kennemerland,Kennemerland,2027-01-14,Yellow-browed Warbler,0.042151954025030136,Very Low
-kennemerland,Kennemerland,2027-01-15,Yellow-browed Warbler,0.059647608548402786,Very Low
-kennemerland,Kennemerland,2027-01-02,Atlantic Vagrancy Index,0.13765873015873017,HIGH
-kennemerland,Kennemerland,2027-01-03,Atlantic Vagrancy Index,0.1038611111111111,HIGH
-kennemerland,Kennemerland,2027-01-04,Atlantic Vagrancy Index,0.05734126984126984,MODERATE
-kennemerland,Kennemerland,2027-01-05,Atlantic Vagrancy Index,0.09563095238095236,MODERATE
-kennemerland,Kennemerland,2027-01-06,Atlantic Vagrancy Index,0.06266666666666666,MODERATE
-kennemerland,Kennemerland,2027-01-07,Atlantic Vagrancy Index,0.07709523809523809,MODERATE
-kennemerland,Kennemerland,2027-01-08,Atlantic Vagrancy Index,0.011666666666666667,LOW
-kennemerland,Kennemerland,2027-01-09,Atlantic Vagrancy Index,0.024907407407407406,LOW
-kennemerland,Kennemerland,2027-01-10,Atlantic Vagrancy Index,0.046841269841269836,LOW
-kennemerland,Kennemerland,2027-01-11,Atlantic Vagrancy Index,0.026403439153439155,LOW
-kennemerland,Kennemerland,2027-01-12,Atlantic Vagrancy Index,0.029583333333333333,LOW
-kennemerland,Kennemerland,2027-01-13,Atlantic Vagrancy Index,0.01799074074074074,LOW
-kennemerland,Kennemerland,2027-01-14,Atlantic Vagrancy Index,0.04215007215007215,LOW
-kennemerland,Kennemerland,2027-01-15,Atlantic Vagrancy Index,0.027916666666666666,LOW
-kennemerland,Kennemerland,2027-01-02,Eastern Vagrancy Index,0.12628479853479851,MODERATE
-kennemerland,Kennemerland,2027-01-03,Eastern Vagrancy Index,0.12259271284271284,MODERATE
-kennemerland,Kennemerland,2027-01-04,Eastern Vagrancy Index,0.08752922077922075,LOW
-kennemerland,Kennemerland,2027-01-05,Eastern Vagrancy Index,0.10258080808080805,MODERATE
-kennemerland,Kennemerland,2027-01-06,Eastern Vagrancy Index,0.06679004329004327,LOW
-kennemerland,Kennemerland,2027-01-07,Eastern Vagrancy Index,0.046172077922077934,LOW
-kennemerland,Kennemerland,2027-01-08,Eastern Vagrancy Index,0.029404761904761902,LOW
-kennemerland,Kennemerland,2027-01-09,Eastern Vagrancy Index,0.016805555555555553,LOW
-kennemerland,Kennemerland,2027-01-10,Eastern Vagrancy Index,0.014650793650793652,LOW
-kennemerland,Kennemerland,2027-01-11,Eastern Vagrancy Index,0.011944444444444445,LOW
-kennemerland,Kennemerland,2027-01-12,Eastern Vagrancy Index,0.03569444444444445,LOW
-kennemerland,Kennemerland,2027-01-13,Eastern Vagrancy Index,0.018301587301587305,LOW
-kennemerland,Kennemerland,2027-01-14,Eastern Vagrancy Index,0.01566666666666667,LOW
-kennemerland,Kennemerland,2027-01-15,Eastern Vagrancy Index,0.009037037037037038,LOW
-kennemerland,Kennemerland,2027-01-02,Seabird Index,0.039414021164021165,LOW
-kennemerland,Kennemerland,2027-01-03,Seabird Index,0.049224867724867734,LOW
-kennemerland,Kennemerland,2027-01-04,Seabird Index,0.023285714285714285,LOW
-kennemerland,Kennemerland,2027-01-05,Seabird Index,0.016388888888888887,LOW
-kennemerland,Kennemerland,2027-01-06,Seabird Index,0.012023809523809522,LOW
-kennemerland,Kennemerland,2027-01-07,Seabird Index,0.015912698412698417,LOW
-kennemerland,Kennemerland,2027-01-08,Seabird Index,0.0,LOW
-kennemerland,Kennemerland,2027-01-09,Seabird Index,0.0025,LOW
+kennemerland,Kennemerland,2027-01-03,Yellow-browed Warbler,0.11241689324378967,Very Low
+kennemerland,Kennemerland,2027-01-04,Yellow-browed Warbler,0.1293783187866211,Very Low
+kennemerland,Kennemerland,2027-01-05,Yellow-browed Warbler,0.10296866297721863,Very Low
+kennemerland,Kennemerland,2027-01-06,Yellow-browed Warbler,0.19165931642055511,Very Low
+kennemerland,Kennemerland,2027-01-07,Yellow-browed Warbler,0.16430136561393738,Very Low
+kennemerland,Kennemerland,2027-01-08,Yellow-browed Warbler,0.07805994153022766,Very Low
+kennemerland,Kennemerland,2027-01-09,Yellow-browed Warbler,0.03622137010097504,Very Low
+kennemerland,Kennemerland,2027-01-10,Yellow-browed Warbler,0.03240634873509407,Very Low
+kennemerland,Kennemerland,2027-01-11,Yellow-browed Warbler,0.08596832305192947,Very Low
+kennemerland,Kennemerland,2027-01-12,Yellow-browed Warbler,0.08237670361995697,Very Low
+kennemerland,Kennemerland,2027-01-13,Yellow-browed Warbler,0.07594470679759979,Very Low
+kennemerland,Kennemerland,2027-01-14,Yellow-browed Warbler,0.07616887241601944,Very Low
+kennemerland,Kennemerland,2027-01-15,Yellow-browed Warbler,0.04302208125591278,Very Low
+kennemerland,Kennemerland,2027-01-16,Yellow-browed Warbler,0.06256274878978729,Very Low
+kennemerland,Kennemerland,2027-01-03,Atlantic Vagrancy Index,0.0993174603174603,MODERATE
+kennemerland,Kennemerland,2027-01-04,Atlantic Vagrancy Index,0.07830952380952381,MODERATE
+kennemerland,Kennemerland,2027-01-05,Atlantic Vagrancy Index,0.074489417989418,MODERATE
+kennemerland,Kennemerland,2027-01-06,Atlantic Vagrancy Index,0.061503968253968255,MODERATE
+kennemerland,Kennemerland,2027-01-07,Atlantic Vagrancy Index,0.10064682539682539,HIGH
+kennemerland,Kennemerland,2027-01-08,Atlantic Vagrancy Index,0.04908333333333334,LOW
+kennemerland,Kennemerland,2027-01-09,Atlantic Vagrancy Index,0.03100793650793651,LOW
+kennemerland,Kennemerland,2027-01-10,Atlantic Vagrancy Index,0.02032936507936508,LOW
+kennemerland,Kennemerland,2027-01-11,Atlantic Vagrancy Index,0.02373941798941799,LOW
+kennemerland,Kennemerland,2027-01-12,Atlantic Vagrancy Index,0.016626984126984126,LOW
+kennemerland,Kennemerland,2027-01-13,Atlantic Vagrancy Index,0.07571825396825398,MODERATE
+kennemerland,Kennemerland,2027-01-14,Atlantic Vagrancy Index,0.04211904761904761,LOW
+kennemerland,Kennemerland,2027-01-15,Atlantic Vagrancy Index,0.03518253968253968,LOW
+kennemerland,Kennemerland,2027-01-16,Atlantic Vagrancy Index,0.06593783068783068,MODERATE
+kennemerland,Kennemerland,2027-01-03,Eastern Vagrancy Index,0.10419841269841269,MODERATE
+kennemerland,Kennemerland,2027-01-04,Eastern Vagrancy Index,0.07211652236652237,LOW
+kennemerland,Kennemerland,2027-01-05,Eastern Vagrancy Index,0.11555723905723904,MODERATE
+kennemerland,Kennemerland,2027-01-06,Eastern Vagrancy Index,0.08184559884559883,LOW
+kennemerland,Kennemerland,2027-01-07,Eastern Vagrancy Index,0.06198556998557,LOW
+kennemerland,Kennemerland,2027-01-08,Eastern Vagrancy Index,0.07950841750841751,LOW
+kennemerland,Kennemerland,2027-01-09,Eastern Vagrancy Index,0.012277777777777776,LOW
+kennemerland,Kennemerland,2027-01-10,Eastern Vagrancy Index,0.011507936507936507,LOW
+kennemerland,Kennemerland,2027-01-11,Eastern Vagrancy Index,0.009722222222222222,LOW
+kennemerland,Kennemerland,2027-01-12,Eastern Vagrancy Index,0.0067619047619047615,LOW
+kennemerland,Kennemerland,2027-01-13,Eastern Vagrancy Index,0.04888492063492063,LOW
+kennemerland,Kennemerland,2027-01-14,Eastern Vagrancy Index,0.04828835978835978,LOW
+kennemerland,Kennemerland,2027-01-15,Eastern Vagrancy Index,0.0414431216931217,LOW
+kennemerland,Kennemerland,2027-01-16,Eastern Vagrancy Index,0.02793386243386244,LOW
+kennemerland,Kennemerland,2027-01-03,Seabird Index,0.052886243386243384,LOW
+kennemerland,Kennemerland,2027-01-04,Seabird Index,0.026084656084656085,LOW
+kennemerland,Kennemerland,2027-01-05,Seabird Index,0.017734126984126984,LOW
+kennemerland,Kennemerland,2027-01-06,Seabird Index,0.01403968253968254,LOW
+kennemerland,Kennemerland,2027-01-07,Seabird Index,0.025984126984126988,LOW
+kennemerland,Kennemerland,2027-01-08,Seabird Index,0.01696031746031746,LOW
+kennemerland,Kennemerland,2027-01-09,Seabird Index,0.0027777777777777775,LOW
 kennemerland,Kennemerland,2027-01-10,Seabird Index,0.0,LOW
-kennemerland,Kennemerland,2027-01-11,Seabird Index,0.013166666666666667,LOW
-kennemerland,Kennemerland,2027-01-12,Seabird Index,0.010388888888888888,LOW
-kennemerland,Kennemerland,2027-01-13,Seabird Index,0.0,LOW
-kennemerland,Kennemerland,2027-01-14,Seabird Index,0.0008333333333333334,LOW
-kennemerland,Kennemerland,2027-01-15,Seabird Index,0.013285714285714286,LOW
-kennemerland,Kennemerland,2027-01-02,European Storm-petrel,0.018341269841269842,LOW
-kennemerland,Kennemerland,2027-01-03,European Storm-petrel,0.020952380952380948,LOW
-kennemerland,Kennemerland,2027-01-04,European Storm-petrel,0.016,LOW
-kennemerland,Kennemerland,2027-01-05,European Storm-petrel,0.017527777777777778,LOW
-kennemerland,Kennemerland,2027-01-06,European Storm-petrel,0.011861111111111112,LOW
-kennemerland,Kennemerland,2027-01-07,European Storm-petrel,0.01175974025974026,LOW
-kennemerland,Kennemerland,2027-01-08,European Storm-petrel,0.002333333333333333,LOW
+kennemerland,Kennemerland,2027-01-11,Seabird Index,0.0033333333333333335,LOW
+kennemerland,Kennemerland,2027-01-12,Seabird Index,0.010856421356421356,LOW
+kennemerland,Kennemerland,2027-01-13,Seabird Index,0.014222222222222221,LOW
+kennemerland,Kennemerland,2027-01-14,Seabird Index,0.0038888888888888883,LOW
+kennemerland,Kennemerland,2027-01-15,Seabird Index,0.0011111111111111111,LOW
+kennemerland,Kennemerland,2027-01-16,Seabird Index,0.0011111111111111111,LOW
+kennemerland,Kennemerland,2027-01-03,European Storm-petrel,0.01883597883597883,LOW
+kennemerland,Kennemerland,2027-01-04,European Storm-petrel,0.024285714285714282,LOW
+kennemerland,Kennemerland,2027-01-05,European Storm-petrel,0.019435185185185187,LOW
+kennemerland,Kennemerland,2027-01-06,European Storm-petrel,0.016472222222222225,LOW
+kennemerland,Kennemerland,2027-01-07,European Storm-petrel,0.012474025974025974,LOW
+kennemerland,Kennemerland,2027-01-08,European Storm-petrel,0.013444444444444445,LOW
 kennemerland,Kennemerland,2027-01-09,European Storm-petrel,0.0,LOW
-kennemerland,Kennemerland,2027-01-10,European Storm-petrel,0.0016666666666666668,LOW
-kennemerland,Kennemerland,2027-01-11,European Storm-petrel,0.0,LOW
+kennemerland,Kennemerland,2027-01-10,European Storm-petrel,0.0,LOW
+kennemerland,Kennemerland,2027-01-11,European Storm-petrel,0.003666666666666667,LOW
 kennemerland,Kennemerland,2027-01-12,European Storm-petrel,0.0,LOW
-kennemerland,Kennemerland,2027-01-13,European Storm-petrel,0.0,LOW
-kennemerland,Kennemerland,2027-01-14,European Storm-petrel,0.0,LOW
-kennemerland,Kennemerland,2027-01-15,European Storm-petrel,0.0010317460317460319,LOW
-kennemerland,Kennemerland,2027-01-02,Northern Fulmar,0.07432539682539682,LOW
-kennemerland,Kennemerland,2027-01-03,Northern Fulmar,0.044854497354497355,LOW
-kennemerland,Kennemerland,2027-01-04,Northern Fulmar,0.014150793650793652,LOW
-kennemerland,Kennemerland,2027-01-05,Northern Fulmar,0.0290542328042328,LOW
-kennemerland,Kennemerland,2027-01-06,Northern Fulmar,0.011341269841269841,LOW
-kennemerland,Kennemerland,2027-01-07,Northern Fulmar,0.035190476190476196,LOW
-kennemerland,Kennemerland,2027-01-08,Northern Fulmar,0.010444444444444444,LOW
-kennemerland,Kennemerland,2027-01-09,Northern Fulmar,0.024927609427609423,LOW
-kennemerland,Kennemerland,2027-01-10,Northern Fulmar,0.013002645502645502,LOW
-kennemerland,Kennemerland,2027-01-11,Northern Fulmar,0.011296296296296297,LOW
-kennemerland,Kennemerland,2027-01-12,Northern Fulmar,0.014388888888888889,LOW
-kennemerland,Kennemerland,2027-01-13,Northern Fulmar,0.010753968253968255,LOW
-kennemerland,Kennemerland,2027-01-14,Northern Fulmar,0.025933862433862434,LOW
-kennemerland,Kennemerland,2027-01-15,Northern Fulmar,0.010859788359788361,LOW
-kennemerland,Kennemerland,2027-01-02,Sooty Shearwater,0.047402116402116404,LOW
-kennemerland,Kennemerland,2027-01-03,Sooty Shearwater,0.03619444444444444,LOW
-kennemerland,Kennemerland,2027-01-04,Sooty Shearwater,0.03377248677248677,LOW
-kennemerland,Kennemerland,2027-01-05,Sooty Shearwater,0.030096681096681094,LOW
-kennemerland,Kennemerland,2027-01-06,Sooty Shearwater,0.0396058201058201,LOW
-kennemerland,Kennemerland,2027-01-07,Sooty Shearwater,0.026488095238095234,LOW
-kennemerland,Kennemerland,2027-01-08,Sooty Shearwater,0.007222222222222222,LOW
-kennemerland,Kennemerland,2027-01-09,Sooty Shearwater,0.022460317460317455,LOW
-kennemerland,Kennemerland,2027-01-10,Sooty Shearwater,0.016484126984126986,LOW
-kennemerland,Kennemerland,2027-01-11,Sooty Shearwater,0.010277777777777778,LOW
-kennemerland,Kennemerland,2027-01-12,Sooty Shearwater,0.02561111111111111,LOW
-kennemerland,Kennemerland,2027-01-13,Sooty Shearwater,0.0016666666666666668,LOW
-kennemerland,Kennemerland,2027-01-14,Sooty Shearwater,0.0025555555555555557,LOW
-kennemerland,Kennemerland,2027-01-15,Sooty Shearwater,0.015055555555555555,LOW
-kennemerland,Kennemerland,2027-01-02,Manx Shearwater,0.013333333333333334,LOW
-kennemerland,Kennemerland,2027-01-03,Manx Shearwater,0.015119047619047622,LOW
-kennemerland,Kennemerland,2027-01-04,Manx Shearwater,0.0021428571428571425,LOW
-kennemerland,Kennemerland,2027-01-05,Manx Shearwater,0.015694444444444445,LOW
-kennemerland,Kennemerland,2027-01-06,Manx Shearwater,0.0008333333333333334,LOW
-kennemerland,Kennemerland,2027-01-07,Manx Shearwater,0.004642857142857143,LOW
-kennemerland,Kennemerland,2027-01-08,Manx Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-09,Manx Shearwater,0.004555555555555556,LOW
-kennemerland,Kennemerland,2027-01-10,Manx Shearwater,0.006805555555555555,LOW
-kennemerland,Kennemerland,2027-01-11,Manx Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-12,Manx Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-13,Manx Shearwater,0.002666666666666667,LOW
-kennemerland,Kennemerland,2027-01-14,Manx Shearwater,0.004,LOW
-kennemerland,Kennemerland,2027-01-15,Manx Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-02,Great Shearwater,0.0004761904761904762,LOW
+kennemerland,Kennemerland,2027-01-13,European Storm-petrel,0.009333333333333332,LOW
+kennemerland,Kennemerland,2027-01-14,European Storm-petrel,0.006428571428571428,LOW
+kennemerland,Kennemerland,2027-01-15,European Storm-petrel,0.004365079365079365,LOW
+kennemerland,Kennemerland,2027-01-16,European Storm-petrel,0.0015,LOW
+kennemerland,Kennemerland,2027-01-03,Northern Fulmar,0.050325396825396836,LOW
+kennemerland,Kennemerland,2027-01-04,Northern Fulmar,0.012388888888888889,LOW
+kennemerland,Kennemerland,2027-01-05,Northern Fulmar,0.07177380952380953,LOW
+kennemerland,Kennemerland,2027-01-06,Northern Fulmar,0.015043650793650795,LOW
+kennemerland,Kennemerland,2027-01-07,Northern Fulmar,0.03256349206349207,LOW
+kennemerland,Kennemerland,2027-01-08,Northern Fulmar,0.019398148148148147,LOW
+kennemerland,Kennemerland,2027-01-09,Northern Fulmar,0.030753968253968256,LOW
+kennemerland,Kennemerland,2027-01-10,Northern Fulmar,0.01351190476190476,LOW
+kennemerland,Kennemerland,2027-01-11,Northern Fulmar,0.0038888888888888883,LOW
+kennemerland,Kennemerland,2027-01-12,Northern Fulmar,0.05583453583453584,LOW
+kennemerland,Kennemerland,2027-01-13,Northern Fulmar,0.06084391534391535,LOW
+kennemerland,Kennemerland,2027-01-14,Northern Fulmar,0.04088624338624338,LOW
+kennemerland,Kennemerland,2027-01-15,Northern Fulmar,0.01650793650793651,LOW
+kennemerland,Kennemerland,2027-01-16,Northern Fulmar,0.05493049543049542,LOW
+kennemerland,Kennemerland,2027-01-03,Sooty Shearwater,0.037420634920634924,LOW
+kennemerland,Kennemerland,2027-01-04,Sooty Shearwater,0.03776851851851852,LOW
+kennemerland,Kennemerland,2027-01-05,Sooty Shearwater,0.07342063492063491,LOW
+kennemerland,Kennemerland,2027-01-06,Sooty Shearwater,0.04271693121693122,LOW
+kennemerland,Kennemerland,2027-01-07,Sooty Shearwater,0.02911111111111111,LOW
+kennemerland,Kennemerland,2027-01-08,Sooty Shearwater,0.021297619047619048,LOW
+kennemerland,Kennemerland,2027-01-09,Sooty Shearwater,0.0033333333333333335,LOW
+kennemerland,Kennemerland,2027-01-10,Sooty Shearwater,0.004388888888888888,LOW
+kennemerland,Kennemerland,2027-01-11,Sooty Shearwater,0.0115,LOW
+kennemerland,Kennemerland,2027-01-12,Sooty Shearwater,0.016111111111111114,LOW
+kennemerland,Kennemerland,2027-01-13,Sooty Shearwater,0.012055555555555555,LOW
+kennemerland,Kennemerland,2027-01-14,Sooty Shearwater,0.02365620490620491,LOW
+kennemerland,Kennemerland,2027-01-15,Sooty Shearwater,0.008444444444444444,LOW
+kennemerland,Kennemerland,2027-01-16,Sooty Shearwater,0.009263347763347762,LOW
+kennemerland,Kennemerland,2027-01-03,Manx Shearwater,0.006666666666666667,LOW
+kennemerland,Kennemerland,2027-01-04,Manx Shearwater,0.008055555555555555,LOW
+kennemerland,Kennemerland,2027-01-05,Manx Shearwater,0.005833333333333334,LOW
+kennemerland,Kennemerland,2027-01-06,Manx Shearwater,0.0033333333333333335,LOW
+kennemerland,Kennemerland,2027-01-07,Manx Shearwater,0.005277777777777778,LOW
+kennemerland,Kennemerland,2027-01-08,Manx Shearwater,0.0038095238095238095,LOW
+kennemerland,Kennemerland,2027-01-09,Manx Shearwater,0.0,LOW
+kennemerland,Kennemerland,2027-01-10,Manx Shearwater,0.0016666666666666668,LOW
+kennemerland,Kennemerland,2027-01-11,Manx Shearwater,0.002666666666666667,LOW
+kennemerland,Kennemerland,2027-01-12,Manx Shearwater,0.009722222222222222,LOW
+kennemerland,Kennemerland,2027-01-13,Manx Shearwater,0.020297619047619044,LOW
+kennemerland,Kennemerland,2027-01-14,Manx Shearwater,0.01472222222222222,LOW
+kennemerland,Kennemerland,2027-01-15,Manx Shearwater,0.005,LOW
+kennemerland,Kennemerland,2027-01-16,Manx Shearwater,0.0011111111111111111,LOW
 kennemerland,Kennemerland,2027-01-03,Great Shearwater,0.006944444444444443,LOW
-kennemerland,Kennemerland,2027-01-04,Great Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-05,Great Shearwater,0.005694444444444444,LOW
-kennemerland,Kennemerland,2027-01-06,Great Shearwater,0.009000000000000001,LOW
+kennemerland,Kennemerland,2027-01-04,Great Shearwater,0.002666666666666667,LOW
+kennemerland,Kennemerland,2027-01-05,Great Shearwater,0.026761904761904768,LOW
+kennemerland,Kennemerland,2027-01-06,Great Shearwater,0.01627777777777778,LOW
 kennemerland,Kennemerland,2027-01-07,Great Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-08,Great Shearwater,0.0,LOW
-kennemerland,Kennemerland,2027-01-09,Great Shearwater,0.0011111111111111111,LOW
-kennemerland,Kennemerland,2027-01-10,Great Shearwater,0.0016666666666666668,LOW
-kennemerland,Kennemerland,2027-01-11,Great Shearwater,0.0005555555555555556,LOW
-kennemerland,Kennemerland,2027-01-12,Great Shearwater,0.002444444444444445,LOW
-kennemerland,Kennemerland,2027-01-13,Great Shearwater,0.006611111111111111,LOW
-kennemerland,Kennemerland,2027-01-14,Great Shearwater,0.012277777777777778,LOW
-kennemerland,Kennemerland,2027-01-15,Great Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-02,Yellow-browed Warbler,0.17733608186244965,Very Low
-aw_duinen,AW Duinen,2027-01-03,Yellow-browed Warbler,0.11685483157634735,Very Low
-aw_duinen,AW Duinen,2027-01-04,Yellow-browed Warbler,0.18783676624298096,Very Low
-aw_duinen,AW Duinen,2027-01-05,Yellow-browed Warbler,0.359744668006897,Low
-aw_duinen,AW Duinen,2027-01-06,Yellow-browed Warbler,0.36393287777900696,Low
-aw_duinen,AW Duinen,2027-01-07,Yellow-browed Warbler,0.24075841903686523,Low
-aw_duinen,AW Duinen,2027-01-08,Yellow-browed Warbler,0.06218228489160538,Very Low
-aw_duinen,AW Duinen,2027-01-09,Yellow-browed Warbler,0.053390663117170334,Very Low
-aw_duinen,AW Duinen,2027-01-10,Yellow-browed Warbler,0.04347079247236252,Very Low
-aw_duinen,AW Duinen,2027-01-11,Yellow-browed Warbler,0.04843644052743912,Very Low
-aw_duinen,AW Duinen,2027-01-12,Yellow-browed Warbler,0.0672021135687828,Very Low
-aw_duinen,AW Duinen,2027-01-13,Yellow-browed Warbler,0.05950084328651428,Very Low
-aw_duinen,AW Duinen,2027-01-14,Yellow-browed Warbler,0.042151954025030136,Very Low
-aw_duinen,AW Duinen,2027-01-15,Yellow-browed Warbler,0.05710020661354065,Very Low
-aw_duinen,AW Duinen,2027-01-02,Atlantic Vagrancy Index,0.14444576719576718,HIGH
-aw_duinen,AW Duinen,2027-01-03,Atlantic Vagrancy Index,0.10708333333333334,HIGH
-aw_duinen,AW Duinen,2027-01-04,Atlantic Vagrancy Index,0.049507936507936515,LOW
-aw_duinen,AW Duinen,2027-01-05,Atlantic Vagrancy Index,0.062214285714285694,MODERATE
-aw_duinen,AW Duinen,2027-01-06,Atlantic Vagrancy Index,0.06283333333333332,MODERATE
-aw_duinen,AW Duinen,2027-01-07,Atlantic Vagrancy Index,0.06573809523809522,MODERATE
-aw_duinen,AW Duinen,2027-01-08,Atlantic Vagrancy Index,0.011,LOW
-aw_duinen,AW Duinen,2027-01-09,Atlantic Vagrancy Index,0.026657407407407407,LOW
-aw_duinen,AW Duinen,2027-01-10,Atlantic Vagrancy Index,0.04113227513227513,LOW
-aw_duinen,AW Duinen,2027-01-11,Atlantic Vagrancy Index,0.022768518518518518,LOW
-aw_duinen,AW Duinen,2027-01-12,Atlantic Vagrancy Index,0.028694444444444446,LOW
-aw_duinen,AW Duinen,2027-01-13,Atlantic Vagrancy Index,0.019157407407407408,LOW
-aw_duinen,AW Duinen,2027-01-14,Atlantic Vagrancy Index,0.05116594516594517,MODERATE
-aw_duinen,AW Duinen,2027-01-15,Atlantic Vagrancy Index,0.024805555555555556,LOW
-aw_duinen,AW Duinen,2027-01-02,Eastern Vagrancy Index,0.1327967032967033,MODERATE
-aw_duinen,AW Duinen,2027-01-03,Eastern Vagrancy Index,0.10702525252525251,MODERATE
-aw_duinen,AW Duinen,2027-01-04,Eastern Vagrancy Index,0.08830699855699851,LOW
-aw_duinen,AW Duinen,2027-01-05,Eastern Vagrancy Index,0.07803318903318904,LOW
-aw_duinen,AW Duinen,2027-01-06,Eastern Vagrancy Index,0.06792893217893217,LOW
-aw_duinen,AW Duinen,2027-01-07,Eastern Vagrancy Index,0.04935461760461761,LOW
-aw_duinen,AW Duinen,2027-01-08,Eastern Vagrancy Index,0.026690476190476195,LOW
-aw_duinen,AW Duinen,2027-01-09,Eastern Vagrancy Index,0.01736111111111111,LOW
-aw_duinen,AW Duinen,2027-01-10,Eastern Vagrancy Index,0.014984126984126983,LOW
-aw_duinen,AW Duinen,2027-01-11,Eastern Vagrancy Index,0.005079365079365079,LOW
-aw_duinen,AW Duinen,2027-01-12,Eastern Vagrancy Index,0.020813492063492065,LOW
-aw_duinen,AW Duinen,2027-01-13,Eastern Vagrancy Index,0.008857142857142857,LOW
-aw_duinen,AW Duinen,2027-01-14,Eastern Vagrancy Index,0.016685185185185185,LOW
-aw_duinen,AW Duinen,2027-01-15,Eastern Vagrancy Index,0.0016666666666666668,LOW
-aw_duinen,AW Duinen,2027-01-02,Seabird Index,0.039414021164021165,LOW
-aw_duinen,AW Duinen,2027-01-03,Seabird Index,0.051605820105820106,LOW
-aw_duinen,AW Duinen,2027-01-04,Seabird Index,0.023063492063492064,LOW
-aw_duinen,AW Duinen,2027-01-05,Seabird Index,0.022706349206349206,LOW
-aw_duinen,AW Duinen,2027-01-06,Seabird Index,0.015833333333333335,LOW
-aw_duinen,AW Duinen,2027-01-07,Seabird Index,0.019523809523809527,LOW
-aw_duinen,AW Duinen,2027-01-08,Seabird Index,0.0,LOW
+kennemerland,Kennemerland,2027-01-08,Great Shearwater,0.002333333333333333,LOW
+kennemerland,Kennemerland,2027-01-09,Great Shearwater,0.0,LOW
+kennemerland,Kennemerland,2027-01-10,Great Shearwater,0.0,LOW
+kennemerland,Kennemerland,2027-01-11,Great Shearwater,0.0022222222222222222,LOW
+kennemerland,Kennemerland,2027-01-12,Great Shearwater,0.0,LOW
+kennemerland,Kennemerland,2027-01-13,Great Shearwater,0.005833333333333334,LOW
+kennemerland,Kennemerland,2027-01-14,Great Shearwater,0.03278174603174604,LOW
+kennemerland,Kennemerland,2027-01-15,Great Shearwater,0.009767195767195768,LOW
+kennemerland,Kennemerland,2027-01-16,Great Shearwater,0.010095238095238095,LOW
+aw_duinen,AW Duinen,2027-01-03,Yellow-browed Warbler,0.11241689324378967,Very Low
+aw_duinen,AW Duinen,2027-01-04,Yellow-browed Warbler,0.12424639612436295,Very Low
+aw_duinen,AW Duinen,2027-01-05,Yellow-browed Warbler,0.09814069420099258,Very Low
+aw_duinen,AW Duinen,2027-01-06,Yellow-browed Warbler,0.1706874519586563,Very Low
+aw_duinen,AW Duinen,2027-01-07,Yellow-browed Warbler,0.16430136561393738,Very Low
+aw_duinen,AW Duinen,2027-01-08,Yellow-browed Warbler,0.07072244584560394,Very Low
+aw_duinen,AW Duinen,2027-01-09,Yellow-browed Warbler,0.03818001598119736,Very Low
+aw_duinen,AW Duinen,2027-01-10,Yellow-browed Warbler,0.03172914311289787,Very Low
+aw_duinen,AW Duinen,2027-01-11,Yellow-browed Warbler,0.08239531517028809,Very Low
+aw_duinen,AW Duinen,2027-01-12,Yellow-browed Warbler,0.08425029367208481,Very Low
+aw_duinen,AW Duinen,2027-01-13,Yellow-browed Warbler,0.07594470679759979,Very Low
+aw_duinen,AW Duinen,2027-01-14,Yellow-browed Warbler,0.07480384409427643,Very Low
+aw_duinen,AW Duinen,2027-01-15,Yellow-browed Warbler,0.04465728625655174,Very Low
+aw_duinen,AW Duinen,2027-01-16,Yellow-browed Warbler,0.0667387992143631,Very Low
+aw_duinen,AW Duinen,2027-01-03,Atlantic Vagrancy Index,0.09859523809523808,MODERATE
+aw_duinen,AW Duinen,2027-01-04,Atlantic Vagrancy Index,0.08269444444444443,MODERATE
+aw_duinen,AW Duinen,2027-01-05,Atlantic Vagrancy Index,0.06740608465608466,MODERATE
+aw_duinen,AW Duinen,2027-01-06,Atlantic Vagrancy Index,0.0633373015873016,MODERATE
+aw_duinen,AW Duinen,2027-01-07,Atlantic Vagrancy Index,0.09472619047619048,MODERATE
+aw_duinen,AW Duinen,2027-01-08,Atlantic Vagrancy Index,0.04825000000000001,LOW
+aw_duinen,AW Duinen,2027-01-09,Atlantic Vagrancy Index,0.026452380952380946,LOW
+aw_duinen,AW Duinen,2027-01-10,Atlantic Vagrancy Index,0.01557936507936508,LOW
+aw_duinen,AW Duinen,2027-01-11,Atlantic Vagrancy Index,0.026136243386243388,LOW
+aw_duinen,AW Duinen,2027-01-12,Atlantic Vagrancy Index,0.018571428571428572,LOW
+aw_duinen,AW Duinen,2027-01-13,Atlantic Vagrancy Index,0.07163888888888889,MODERATE
+aw_duinen,AW Duinen,2027-01-14,Atlantic Vagrancy Index,0.0435952380952381,LOW
+aw_duinen,AW Duinen,2027-01-15,Atlantic Vagrancy Index,0.02846031746031746,LOW
+aw_duinen,AW Duinen,2027-01-16,Atlantic Vagrancy Index,0.04799338624338624,LOW
+aw_duinen,AW Duinen,2027-01-03,Eastern Vagrancy Index,0.09871031746031746,LOW
+aw_duinen,AW Duinen,2027-01-04,Eastern Vagrancy Index,0.07082287157287158,LOW
+aw_duinen,AW Duinen,2027-01-05,Eastern Vagrancy Index,0.10160485810485811,MODERATE
+aw_duinen,AW Duinen,2027-01-06,Eastern Vagrancy Index,0.08145670995670996,LOW
+aw_duinen,AW Duinen,2027-01-07,Eastern Vagrancy Index,0.06146969696969698,LOW
+aw_duinen,AW Duinen,2027-01-08,Eastern Vagrancy Index,0.07634175084175085,LOW
+aw_duinen,AW Duinen,2027-01-09,Eastern Vagrancy Index,0.008333333333333333,LOW
+aw_duinen,AW Duinen,2027-01-10,Eastern Vagrancy Index,0.010317460317460315,LOW
+aw_duinen,AW Duinen,2027-01-11,Eastern Vagrancy Index,0.005888888888888889,LOW
+aw_duinen,AW Duinen,2027-01-12,Eastern Vagrancy Index,0.012873015873015873,LOW
+aw_duinen,AW Duinen,2027-01-13,Eastern Vagrancy Index,0.021174603174603176,LOW
+aw_duinen,AW Duinen,2027-01-14,Eastern Vagrancy Index,0.04863888888888889,LOW
+aw_duinen,AW Duinen,2027-01-15,Eastern Vagrancy Index,0.04130423280423281,LOW
+aw_duinen,AW Duinen,2027-01-16,Eastern Vagrancy Index,0.031685185185185184,LOW
+aw_duinen,AW Duinen,2027-01-03,Seabird Index,0.047164021164021165,LOW
+aw_duinen,AW Duinen,2027-01-04,Seabird Index,0.026417989417989417,LOW
+aw_duinen,AW Duinen,2027-01-05,Seabird Index,0.014539682539682542,LOW
+aw_duinen,AW Duinen,2027-01-06,Seabird Index,0.019817460317460314,LOW
+aw_duinen,AW Duinen,2027-01-07,Seabird Index,0.021539682539682543,LOW
+aw_duinen,AW Duinen,2027-01-08,Seabird Index,0.017793650793650792,LOW
 aw_duinen,AW Duinen,2027-01-09,Seabird Index,0.0016666666666666668,LOW
 aw_duinen,AW Duinen,2027-01-10,Seabird Index,0.0,LOW
-aw_duinen,AW Duinen,2027-01-11,Seabird Index,0.013166666666666667,LOW
-aw_duinen,AW Duinen,2027-01-12,Seabird Index,0.010388888888888888,LOW
-aw_duinen,AW Duinen,2027-01-13,Seabird Index,0.0,LOW
-aw_duinen,AW Duinen,2027-01-14,Seabird Index,0.0008333333333333334,LOW
-aw_duinen,AW Duinen,2027-01-15,Seabird Index,0.012174603174603175,LOW
-aw_duinen,AW Duinen,2027-01-02,European Storm-petrel,0.01584126984126984,LOW
-aw_duinen,AW Duinen,2027-01-03,European Storm-petrel,0.025026455026455022,LOW
-aw_duinen,AW Duinen,2027-01-04,European Storm-petrel,0.016999999999999998,LOW
-aw_duinen,AW Duinen,2027-01-05,European Storm-petrel,0.017244708994708993,LOW
-aw_duinen,AW Duinen,2027-01-06,European Storm-petrel,0.012416666666666666,LOW
-aw_duinen,AW Duinen,2027-01-07,European Storm-petrel,0.01033116883116883,LOW
-aw_duinen,AW Duinen,2027-01-08,European Storm-petrel,0.0019444444444444442,LOW
+aw_duinen,AW Duinen,2027-01-11,Seabird Index,0.0027777777777777775,LOW
+aw_duinen,AW Duinen,2027-01-12,Seabird Index,0.0186024531024531,LOW
+aw_duinen,AW Duinen,2027-01-13,Seabird Index,0.016583333333333332,LOW
+aw_duinen,AW Duinen,2027-01-14,Seabird Index,0.0027777777777777775,LOW
+aw_duinen,AW Duinen,2027-01-15,Seabird Index,0.0011111111111111111,LOW
+aw_duinen,AW Duinen,2027-01-16,Seabird Index,0.0011111111111111111,LOW
+aw_duinen,AW Duinen,2027-01-03,European Storm-petrel,0.01772486772486772,LOW
+aw_duinen,AW Duinen,2027-01-04,European Storm-petrel,0.02261904761904762,LOW
+aw_duinen,AW Duinen,2027-01-05,European Storm-petrel,0.01749074074074074,LOW
+aw_duinen,AW Duinen,2027-01-06,European Storm-petrel,0.017583333333333336,LOW
+aw_duinen,AW Duinen,2027-01-07,European Storm-petrel,0.012474025974025974,LOW
+aw_duinen,AW Duinen,2027-01-08,European Storm-petrel,0.01177777777777778,LOW
 aw_duinen,AW Duinen,2027-01-09,European Storm-petrel,0.0,LOW
 aw_duinen,AW Duinen,2027-01-10,European Storm-petrel,0.0,LOW
-aw_duinen,AW Duinen,2027-01-11,European Storm-petrel,0.0,LOW
+aw_duinen,AW Duinen,2027-01-11,European Storm-petrel,0.0014444444444444446,LOW
 aw_duinen,AW Duinen,2027-01-12,European Storm-petrel,0.0,LOW
-aw_duinen,AW Duinen,2027-01-13,European Storm-petrel,0.0,LOW
-aw_duinen,AW Duinen,2027-01-14,European Storm-petrel,0.0013333333333333335,LOW
-aw_duinen,AW Duinen,2027-01-15,European Storm-petrel,0.0,LOW
-aw_duinen,AW Duinen,2027-01-02,Northern Fulmar,0.07221428571428572,LOW
-aw_duinen,AW Duinen,2027-01-03,Northern Fulmar,0.04463227513227514,LOW
-aw_duinen,AW Duinen,2027-01-04,Northern Fulmar,0.019388888888888886,LOW
-aw_duinen,AW Duinen,2027-01-05,Northern Fulmar,0.027455026455026448,LOW
-aw_duinen,AW Duinen,2027-01-06,Northern Fulmar,0.018015873015873016,LOW
-aw_duinen,AW Duinen,2027-01-07,Northern Fulmar,0.03907936507936509,LOW
-aw_duinen,AW Duinen,2027-01-08,Northern Fulmar,0.008753968253968252,LOW
-aw_duinen,AW Duinen,2027-01-09,Northern Fulmar,0.028260942760942757,LOW
-aw_duinen,AW Duinen,2027-01-10,Northern Fulmar,0.010972222222222222,LOW
-aw_duinen,AW Duinen,2027-01-11,Northern Fulmar,0.014563492063492065,LOW
-aw_duinen,AW Duinen,2027-01-12,Northern Fulmar,0.014851851851851852,LOW
-aw_duinen,AW Duinen,2027-01-13,Northern Fulmar,0.004111111111111111,LOW
-aw_duinen,AW Duinen,2027-01-14,Northern Fulmar,0.0153015873015873,LOW
-aw_duinen,AW Duinen,2027-01-15,Northern Fulmar,0.007510582010582009,LOW
-aw_duinen,AW Duinen,2027-01-02,Sooty Shearwater,0.047402116402116404,LOW
-aw_duinen,AW Duinen,2027-01-03,Sooty Shearwater,0.03486111111111111,LOW
-aw_duinen,AW Duinen,2027-01-04,Sooty Shearwater,0.026087301587301586,LOW
-aw_duinen,AW Duinen,2027-01-05,Sooty Shearwater,0.01584126984126984,LOW
-aw_duinen,AW Duinen,2027-01-06,Sooty Shearwater,0.03927248677248677,LOW
-aw_duinen,AW Duinen,2027-01-07,Sooty Shearwater,0.024527777777777773,LOW
-aw_duinen,AW Duinen,2027-01-08,Sooty Shearwater,0.0022222222222222222,LOW
-aw_duinen,AW Duinen,2027-01-09,Sooty Shearwater,0.009642857142857144,LOW
-aw_duinen,AW Duinen,2027-01-10,Sooty Shearwater,0.011063492063492063,LOW
-aw_duinen,AW Duinen,2027-01-11,Sooty Shearwater,0.010277777777777778,LOW
-aw_duinen,AW Duinen,2027-01-12,Sooty Shearwater,0.01922222222222222,LOW
-aw_duinen,AW Duinen,2027-01-13,Sooty Shearwater,0.0016666666666666668,LOW
-aw_duinen,AW Duinen,2027-01-14,Sooty Shearwater,0.0012222222222222224,LOW
-aw_duinen,AW Duinen,2027-01-15,Sooty Shearwater,0.014500000000000002,LOW
-aw_duinen,AW Duinen,2027-01-02,Manx Shearwater,0.013333333333333334,LOW
-aw_duinen,AW Duinen,2027-01-03,Manx Shearwater,0.011785714285714285,LOW
-aw_duinen,AW Duinen,2027-01-04,Manx Shearwater,0.0034761904761904765,LOW
-aw_duinen,AW Duinen,2027-01-05,Manx Shearwater,0.01402777777777778,LOW
-aw_duinen,AW Duinen,2027-01-06,Manx Shearwater,0.0008333333333333334,LOW
-aw_duinen,AW Duinen,2027-01-07,Manx Shearwater,0.004642857142857143,LOW
-aw_duinen,AW Duinen,2027-01-08,Manx Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-09,Manx Shearwater,0.004277777777777778,LOW
-aw_duinen,AW Duinen,2027-01-10,Manx Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-11,Manx Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-12,Manx Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-13,Manx Shearwater,0.002,LOW
-aw_duinen,AW Duinen,2027-01-14,Manx Shearwater,0.0054285714285714284,LOW
-aw_duinen,AW Duinen,2027-01-15,Manx Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-02,Great Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-13,European Storm-petrel,0.00723015873015873,LOW
+aw_duinen,AW Duinen,2027-01-14,European Storm-petrel,0.00865079365079365,LOW
+aw_duinen,AW Duinen,2027-01-15,European Storm-petrel,0.008198412698412698,LOW
+aw_duinen,AW Duinen,2027-01-16,European Storm-petrel,0.0021666666666666666,LOW
+aw_duinen,AW Duinen,2027-01-03,Northern Fulmar,0.048047619047619054,LOW
+aw_duinen,AW Duinen,2027-01-04,Northern Fulmar,0.0189021164021164,LOW
+aw_duinen,AW Duinen,2027-01-05,Northern Fulmar,0.053583333333333344,LOW
+aw_duinen,AW Duinen,2027-01-06,Northern Fulmar,0.015932539682539687,LOW
+aw_duinen,AW Duinen,2027-01-07,Northern Fulmar,0.027674603174603175,LOW
+aw_duinen,AW Duinen,2027-01-08,Northern Fulmar,0.014231481481481482,LOW
+aw_duinen,AW Duinen,2027-01-09,Northern Fulmar,0.03316269841269841,LOW
+aw_duinen,AW Duinen,2027-01-10,Northern Fulmar,0.013095238095238094,LOW
+aw_duinen,AW Duinen,2027-01-11,Northern Fulmar,0.004722222222222221,LOW
+aw_duinen,AW Duinen,2027-01-12,Northern Fulmar,0.03951058201058202,LOW
+aw_duinen,AW Duinen,2027-01-13,Northern Fulmar,0.07400264550264551,LOW
+aw_duinen,AW Duinen,2027-01-14,Northern Fulmar,0.04937962962962962,LOW
+aw_duinen,AW Duinen,2027-01-15,Northern Fulmar,0.015174603174603177,LOW
+aw_duinen,AW Duinen,2027-01-16,Northern Fulmar,0.03607864357864359,LOW
+aw_duinen,AW Duinen,2027-01-03,Sooty Shearwater,0.03575396825396825,LOW
+aw_duinen,AW Duinen,2027-01-04,Sooty Shearwater,0.034666666666666665,LOW
+aw_duinen,AW Duinen,2027-01-05,Sooty Shearwater,0.07036507936507935,LOW
+aw_duinen,AW Duinen,2027-01-06,Sooty Shearwater,0.04271693121693122,LOW
+aw_duinen,AW Duinen,2027-01-07,Sooty Shearwater,0.03411111111111111,LOW
+aw_duinen,AW Duinen,2027-01-08,Sooty Shearwater,0.020742063492063492,LOW
+aw_duinen,AW Duinen,2027-01-09,Sooty Shearwater,0.005555555555555555,LOW
+aw_duinen,AW Duinen,2027-01-10,Sooty Shearwater,0.0019444444444444442,LOW
+aw_duinen,AW Duinen,2027-01-11,Sooty Shearwater,0.0075,LOW
+aw_duinen,AW Duinen,2027-01-12,Sooty Shearwater,0.013944444444444445,LOW
+aw_duinen,AW Duinen,2027-01-13,Sooty Shearwater,0.017055555555555553,LOW
+aw_duinen,AW Duinen,2027-01-14,Sooty Shearwater,0.015173520923520922,LOW
+aw_duinen,AW Duinen,2027-01-15,Sooty Shearwater,0.008444444444444444,LOW
+aw_duinen,AW Duinen,2027-01-16,Sooty Shearwater,0.004841269841269841,LOW
+aw_duinen,AW Duinen,2027-01-03,Manx Shearwater,0.006666666666666667,LOW
+aw_duinen,AW Duinen,2027-01-04,Manx Shearwater,0.009166666666666667,LOW
+aw_duinen,AW Duinen,2027-01-05,Manx Shearwater,0.005833333333333334,LOW
+aw_duinen,AW Duinen,2027-01-06,Manx Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-07,Manx Shearwater,0.0075,LOW
+aw_duinen,AW Duinen,2027-01-08,Manx Shearwater,0.0021428571428571425,LOW
+aw_duinen,AW Duinen,2027-01-09,Manx Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-10,Manx Shearwater,0.0016666666666666668,LOW
+aw_duinen,AW Duinen,2027-01-11,Manx Shearwater,0.0036190476190476194,LOW
+aw_duinen,AW Duinen,2027-01-12,Manx Shearwater,0.0075,LOW
+aw_duinen,AW Duinen,2027-01-13,Manx Shearwater,0.007146825396825396,LOW
+aw_duinen,AW Duinen,2027-01-14,Manx Shearwater,0.0061111111111111106,LOW
+aw_duinen,AW Duinen,2027-01-15,Manx Shearwater,0.005,LOW
+aw_duinen,AW Duinen,2027-01-16,Manx Shearwater,0.0011111111111111111,LOW
 aw_duinen,AW Duinen,2027-01-03,Great Shearwater,0.0,LOW
 aw_duinen,AW Duinen,2027-01-04,Great Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-05,Great Shearwater,0.0017777777777777776,LOW
-aw_duinen,AW Duinen,2027-01-06,Great Shearwater,0.009555555555555555,LOW
-aw_duinen,AW Duinen,2027-01-07,Great Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-08,Great Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-09,Great Shearwater,0.0011111111111111111,LOW
-aw_duinen,AW Duinen,2027-01-10,Great Shearwater,0.0016666666666666668,LOW
-aw_duinen,AW Duinen,2027-01-11,Great Shearwater,0.0005555555555555556,LOW
-aw_duinen,AW Duinen,2027-01-12,Great Shearwater,0.0011111111111111111,LOW
-aw_duinen,AW Duinen,2027-01-13,Great Shearwater,0.0,LOW
-aw_duinen,AW Duinen,2027-01-14,Great Shearwater,0.01027777777777778,LOW
-aw_duinen,AW Duinen,2027-01-15,Great Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-05,Great Shearwater,0.02703968253968254,LOW
+aw_duinen,AW Duinen,2027-01-06,Great Shearwater,0.015166666666666667,LOW
+aw_duinen,AW Duinen,2027-01-07,Great Shearwater,0.0025,LOW
+aw_duinen,AW Duinen,2027-01-08,Great Shearwater,0.002333333333333333,LOW
+aw_duinen,AW Duinen,2027-01-09,Great Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-10,Great Shearwater,0.0008888888888888888,LOW
+aw_duinen,AW Duinen,2027-01-11,Great Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-12,Great Shearwater,0.0,LOW
+aw_duinen,AW Duinen,2027-01-13,Great Shearwater,0.0019047619047619048,LOW
+aw_duinen,AW Duinen,2027-01-14,Great Shearwater,0.045960317460317465,LOW
+aw_duinen,AW Duinen,2027-01-15,Great Shearwater,0.007767195767195766,LOW
+aw_duinen,AW Duinen,2027-01-16,Great Shearwater,0.011206349206349204,LOW

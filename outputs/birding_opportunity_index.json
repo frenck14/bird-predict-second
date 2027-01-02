@@ -20,61 +20,61 @@
     {
       "horizon_days": 1,
       "label": "Tomorrow",
-      "date": "2027-01-02",
-      "boi_score": 84.3,
-      "historical_percentile": 90.1,
+      "date": "2027-01-03",
+      "boi_score": 82.4,
+      "historical_percentile": 88.6,
       "rating_category": "Excellent",
       "recommended_style": "Island and west-coast vagrant hunting: headlands and migration traps for Nearctic passerines",
       "main_module": "Atlantic",
       "module_percentiles": {
-        "Atlantic": 93.9,
-        "Eastern": 84.4,
-        "Seawatch": 61.7,
+        "Atlantic": 90.8,
+        "Eastern": 82.8,
+        "Seawatch": 62.0,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 38.67,
-        "Eastern": 34.75,
-        "Seawatch": 10.89
+        "Atlantic": 37.38,
+        "Eastern": 34.1,
+        "Seawatch": 10.94
       },
       "best_hotspots": [
-        "Scilly Isles (21.2 / 100)",
-        "Fair Isle (20.7 / 100)",
-        "Scilly Isles (SW) (19.6 / 100)"
+        "Scilly Isles (14.4 / 100)",
+        "Fair Isle (14.1 / 100)",
+        "Scilly Isles (SW) (13.3 / 100)"
       ],
       "target_species": [
-        "American Robin (3.2 / 100)",
-        "Bobolink (0.4 / 100)",
-        "Blackpoll Warbler (0.4 / 100)"
+        "American Robin (2.5 / 100)",
+        "Bobolink (0.3 / 100)",
+        "Blackpoll Warbler (0.3 / 100)"
       ]
     },
     {
       "horizon_days": 3,
       "label": "+3 days",
-      "date": "2027-01-04",
-      "boi_score": 75.5,
-      "historical_percentile": 83.9,
+      "date": "2027-01-05",
+      "boi_score": 74.0,
+      "historical_percentile": 82.9,
       "rating_category": "Good",
       "recommended_style": "Island and west-coast vagrant hunting: headlands and migration traps for Nearctic passerines",
       "main_module": "Atlantic",
       "module_percentiles": {
-        "Atlantic": 84.0,
-        "Eastern": 81.9,
-        "Seawatch": 40.5,
+        "Atlantic": 88.4,
+        "Eastern": 83.7,
+        "Seawatch": 17.7,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 34.59,
-        "Eastern": 33.74,
-        "Seawatch": 7.15
+        "Atlantic": 36.38,
+        "Eastern": 34.48,
+        "Seawatch": 3.12
       },
       "best_hotspots": [
-        "Scilly Isles (7.5 / 100)",
-        "Fair Isle (7.3 / 100)",
-        "Scilly Isles (SW) (7.0 / 100)"
+        "Scilly Isles (11.2 / 100)",
+        "Fair Isle (10.9 / 100)",
+        "Scilly Isles (SW) (10.4 / 100)"
       ],
       "target_species": [
-        "American Robin (1.4 / 100)",
+        "American Robin (2.0 / 100)",
         "Bobolink (0.2 / 100)",
         "Blackpoll Warbler (0.2 / 100)"
       ]
@@ -82,63 +82,63 @@
     {
       "horizon_days": 7,
       "label": "+7 days",
-      "date": "2027-01-08",
-      "boi_score": 40.4,
-      "historical_percentile": 38.0,
+      "date": "2027-01-09",
+      "boi_score": 50.7,
+      "historical_percentile": 54.4,
       "rating_category": "Average",
-      "recommended_style": "East-coast bush-bashing: migration traps, coastal scrub and headlands for Siberian vagrants",
-      "main_module": "Eastern",
+      "recommended_style": "Island and west-coast vagrant hunting: headlands and migration traps for Nearctic passerines",
+      "main_module": "Atlantic",
       "module_percentiles": {
-        "Atlantic": 34.0,
-        "Eastern": 61.6,
-        "Seawatch": 6.0,
+        "Atlantic": 76.0,
+        "Eastern": 34.9,
+        "Seawatch": 28.3,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 13.99,
-        "Eastern": 25.34,
-        "Seawatch": 1.06
+        "Atlantic": 31.3,
+        "Eastern": 14.38,
+        "Seawatch": 4.99
       },
       "best_hotspots": [
-        "Shetland Mainland (2.5 / 100)",
-        "Fair Isle (2.5 / 100)",
-        "Shetland Mainland (S) (2.5 / 100)"
+        "Scilly Isles (4.3 / 100)",
+        "Fair Isle (4.2 / 100)",
+        "Scilly Isles (SW) (4.0 / 100)"
       ],
       "target_species": [
-        "Siberian Chiffchaff (0.8 / 100)",
-        "Dusky Warbler (0.7 / 100)",
-        "Red-flanked Bluetail (0.4 / 100)"
+        "American Robin (0.7 / 100)",
+        "Dark-eyed Junco (0.1 / 100)",
+        "Bobolink (0.1 / 100)"
       ]
     },
     {
       "horizon_days": 14,
       "label": "+14 days",
-      "date": "2027-01-15",
-      "boi_score": 48.7,
-      "historical_percentile": 51.3,
-      "rating_category": "Average",
+      "date": "2027-01-16",
+      "boi_score": 62.2,
+      "historical_percentile": 71.4,
+      "rating_category": "Good",
       "recommended_style": "Island and west-coast vagrant hunting: headlands and migration traps for Nearctic passerines",
       "main_module": "Atlantic",
       "module_percentiles": {
-        "Atlantic": 68.9,
-        "Eastern": 35.1,
-        "Seawatch": 33.2,
+        "Atlantic": 85.4,
+        "Eastern": 62.1,
+        "Seawatch": 8.3,
         "Goose": null
       },
       "weighted_contributions": {
-        "Atlantic": 28.36,
-        "Eastern": 14.46,
-        "Seawatch": 5.86
+        "Atlantic": 35.15,
+        "Eastern": 25.57,
+        "Seawatch": 1.46
       },
       "best_hotspots": [
-        "Scilly Isles (3.0 / 100)",
-        "Fair Isle (2.9 / 100)",
-        "Scilly Isles (SW) (2.8 / 100)"
+        "Scilly Isles (8.5 / 100)",
+        "Fair Isle (8.3 / 100)",
+        "Scilly Isles (SW) (7.9 / 100)"
       ],
       "target_species": [
-        "American Robin (0.2 / 100)",
-        "Bobolink (0.1 / 100)",
-        "Blackpoll Warbler (0.1 / 100)"
+        "American Robin (0.5 / 100)",
+        "Bobolink (0.2 / 100)",
+        "Blackpoll Warbler (0.2 / 100)"
       ]
     }
   ]
